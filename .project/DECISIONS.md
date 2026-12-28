@@ -1,0 +1,12 @@
+# Decisions
+| ID | Decision | Reason |
+|---|---|---|
+| D01 | `docs/` holds copies of the six documents; the top-level originals stay untouched. | CLAUDE.md refers to `docs/`, but the files were delivered at the top level. |
+| D02 | The document palette (cream, chocolate, teal) is used. All colors are tokens in one file. | Document 04 is the stated spec. **Open note for the owner:** ninestarbd.com was redesigned to bottle green and red on 2026-12-29; the owner has not said which should win here. |
+| D03 | npm, one package with `packages/contracts` and `worker/` as source folders. | Empty repository; npm is installed, pnpm is not. |
+| D04 | Local database is real PostgreSQL from the `embedded-postgres` npm package, with a small `auth` schema shim that matches Supabase (`auth.users`, `auth.uid()`, the `anon`/`authenticated`/`service_role` roles). | Docker and Supabase CLI are not installed. RLS is tested on a real Postgres server, not a mock. |
+| D05 | Auth sits behind a provider interface: Supabase Auth for staging/production, and a local provider that refuses to start outside `APP_ENV=local`. | No Supabase credentials exist yet. |
+| D06 | The database is the source of truth for jobs (outbox, atomic claim, heartbeat). Delivery has two transports: BullMQ/Redis and a PostgreSQL transport used locally. | Redis is not installed. The transport is replaceable without touching job logic. |
+| D07 | PDFs are printed by Chromium in the worker from the same React view as the web report. | Correct Bengali and Arabic shaping; web and PDF cannot drift apart. |
+| D08 | Provisional prices, FX rates and legal copy are labelled provisional; production refuses rate cards the owner has not approved. | PRD and TRD require owner approval before public release. |
+| D09 | Live scans during development target only ninestarbd.com, the owner's site. | W06 allows live smoke only on owned or authorized domains. |

@@ -1,0 +1,15 @@
+# UI/UX and application flow v1.0
+## Design system
+NST brand: warm cream background #F7F2E9, dark chocolate #30241C, neutral surfaces, restrained teal accent #176B60; verify contrast. Inter/Manrope Latin, Noto Sans Bengali and Noto Sans Arabic; self-host licensed fonts where practical. 4/8px spacing, 12px cards, 44px touch targets, visible focus, minimal line icons, no AI-themed decoration. Responsive 360–1440; RTL uses logical CSS properties. Dark mode optional post-MVP.
+
+## Navigation and pages
+Public: home, tools index, five tool landing pages, report result, privacy/terms, contact, sign-in. Header logo, tools, portfolio link (configurable), language, sign-in. Home hero explains free tools; five cards, how it works, transparent data limitations, service CTA. Each tool page has purpose, input, example labeled demo, privacy note, FAQ and related tools. Dashboard: overview, report history, estimates, proposals, settings. Admin: leads, rate cards, rules, templates, job health, aggregate analytics. No admin links for public users.
+
+## Flows
+Website: URL → validation → scan progress with cancel → report summary → metric evidence/priority recommendations → PDF/save/optional consultation. Partial report shows failed checks and retry. Business: industry/size → questionnaire by domain → review → readiness and coverage → recommendations/roadmap → save/export/consultation. Calculator: type → feature selection → complexity/integrations → currency/review → estimate breakdown/timeline → save/request quote. Competitor: primary and competitors → validation → per-site progress → comparison table → differences and evidence → export. Proposal: sign-in → client/project → import owned report or blank → scope/deliverables/timeline → pricing/terms → preview → publish revision → export/share → acknowledgement status.
+
+## Report layout
+Header title, source URL or project, timestamp, data source and version. Summary score only where defined; coverage and limitations beside it. Findings grouped by priority with evidence, impact explanation and suggested action. Comparison uses same units and unavailable cells. Estimate shows low/high, currency, recurring vs one-time, assumptions and exclusions. PDF mirrors content, includes page numbers and NST branding, no mandatory marketing opt-in.
+
+## States and accessibility
+Every input has label, inline validation and error summary; preserve entered values after recoverable failure. Loading announces status without repeated screen reader noise; skeletons never imply real data. Empty history gives start action; expired report offers rerun; quota error shows retry time; provider unavailable shows partial result. Destructive delete confirmation. Keyboard navigation, focus return, no color-only status, accessible charts with text tables. Arabic RTL, Bengali text wrapping and PDF glyph shaping verified with native-script fixtures. Mobile comparison tables scroll within container; proposal editor uses stacked sections. Test all flows at 360, 768 and 1440 widths.

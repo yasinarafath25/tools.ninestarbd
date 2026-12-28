@@ -1,0 +1,2 @@
+# NST agent instructions
+Read docs/01_PRD.md through docs/06_MASTER_EXECUTION_PLAN.md in full. Follow the mandatory protocol and phase gates in document 06. Begin Phase 00. Persist .project tracking after every task. On every new session verify git state and read SESSION_HANDOFF.md. No fake data, skipped tests, destructive changes, paid services or production deployment without approval. Resolve contradictions before dependent implementation.
