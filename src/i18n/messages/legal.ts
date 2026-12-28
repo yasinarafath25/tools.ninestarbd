@@ -1,0 +1,20 @@
+import type { Tree } from "./types";
+/** Working copy. The owner must approve the legal text before public release (Phase 10). */
+export const legal = { legal: {
+  draft: ["Working draft, awaiting the owner's legal review.", "খসড়া, মালিকের আইনি পর্যালোচনার অপেক্ষায়।", "مسودة بانتظار المراجعة القانونية من المالك."],
+  privacyLead: ["What we keep, why and for how long.", "আমরা কী রাখি, কেন রাখি এবং কতদিন রাখি।", "ما نحتفظ به ولماذا وإلى متى."],
+  privacy: {
+    a: { t: ["Reports", "রিপোর্ট", "التقارير"], b: ["Without an account, a report is deleted after 24 hours. Saved reports are deleted after 180 days, or as soon as you delete them. We store findings and measurements, not copies of the pages we check.", "অ্যাকাউন্ট ছাড়া রিপোর্ট ২৪ ঘণ্টা পর মুছে যায়। সেভ করা রিপোর্ট ১৮০ দিন পর, অথবা আপনি মুছলে সঙ্গে সঙ্গে মুছে যায়। আমরা ফলাফল ও পরিমাপ রাখি, পেজের কপি নয়।", "بدون حساب يُحذف التقرير بعد 24 ساعة. وتُحذف التقارير المحفوظة بعد 180 يومًا أو فور حذفك لها. نخزن النتائج والقياسات لا نسخًا من الصفحات."] },
+    b: { t: ["Contact requests", "যোগাযোগের অনুরোধ", "طلبات التواصل"], b: ["We store your name, email and message only if you tick the consent box, and use them only to answer you. They are deleted 365 days after the last activity.", "আপনি সম্মতির ঘরে টিক দিলেই শুধু আপনার নাম, ইমেইল ও বার্তা রাখি এবং কেবল উত্তর দিতে ব্যবহার করি। শেষ কার্যক্রমের ৩৬৫ দিন পর মুছে যায়।", "نخزن اسمك وبريدك ورسالتك فقط إذا وافقت، ونستخدمها للرد عليك فقط. وتُحذف بعد 365 يومًا من آخر نشاط."] },
+    c: { t: ["Accounts", "অ্যাকাউন্ট", "الحسابات"], b: ["You can delete your account in settings. That removes your reports, clients and proposals.", "সেটিংস থেকে অ্যাকাউন্ট মুছতে পারবেন। এতে আপনার রিপোর্ট, ক্লায়েন্ট ও প্রস্তাব মুছে যায়।", "يمكنك حذف حسابك من الإعدادات، ويؤدي ذلك إلى إزالة تقاريرك وعملائك وعروضك."] },
+    d: { t: ["Cookies and logs", "কুকি ও লগ", "ملفات الارتباط والسجلات"], b: ["We use cookies only to keep you signed in and remember your language. Logs are kept for 30 days without names, emails or access tokens.", "শুধু সাইন ইন রাখা ও ভাষা মনে রাখার জন্য কুকি ব্যবহার করি। লগ ৩০ দিন থাকে, তাতে নাম, ইমেইল বা অ্যাক্সেস টোকেন থাকে না।", "نستخدم ملفات الارتباط فقط لإبقائك مسجلاً ولتذكر لغتك. تُحفظ السجلات 30 يومًا دون أسماء أو عناوين بريد أو رموز وصول."] },
+  },
+  termsLead: ["The short rules for using these tools.", "এই টুল ব্যবহারের সংক্ষিপ্ত নিয়ম।", "القواعد المختصرة لاستخدام هذه الأدوات."],
+  terms: {
+    a: { t: ["Check only what you may check", "অনুমতি আছে এমন সাইটই পরীক্ষা করুন", "افحص ما يحق لك فحصه"], b: ["Enter only public pages. Do not use the tools to overload or probe a site.", "শুধু পাবলিক পেজ দিন। কোনো সাইটে চাপ সৃষ্টি বা অনুসন্ধানের জন্য টুল ব্যবহার করবেন না।", "أدخل صفحات عامة فقط. لا تستخدم الأدوات لإرهاق موقع أو التسلل إليه."] },
+    b: { t: ["Results are information", "ফলাফল শুধু তথ্য", "النتائج معلومات"], b: ["Reports describe what was measured or what you told us at one moment. They are not legal, tax, security or financial advice.", "রিপোর্ট একটি নির্দিষ্ট সময়ে যা মাপা হয়েছে বা আপনি যা বলেছেন তা জানায়। এটি আইনি, কর, নিরাপত্তা বা আর্থিক পরামর্শ নয়।", "تصف التقارير ما تم قياسه أو ما أخبرتنا به في لحظة معينة، وليست استشارة قانونية أو ضريبية أو أمنية أو مالية."] },
+    c: { t: ["Estimates are not quotes", "হিসাব চূড়ান্ত দর নয়", "التقديرات ليست عروض أسعار"], b: ["A price is agreed only in a separate written agreement.", "মূল্য শুধু আলাদা লিখিত চুক্তিতেই চূড়ান্ত হয়।", "لا يُتفق على السعر إلا في اتفاق مكتوب منفصل."] },
+    d: { t: ["Proposal acceptance", "প্রস্তাব গ্রহণ", "قبول العروض"], b: ["Acceptance records an acknowledgement of one exact version. We do not claim that it is a legally binding signature.", "গ্রহণ করলে নির্দিষ্ট একটি সংস্করণ স্বীকার করার রেকর্ড থাকে। এটি আইনত বাধ্যতামূলক স্বাক্ষর বলে আমরা দাবি করি না।", "يسجل القبول إقرارًا بنسخة محددة، ولا ندّعي أنه توقيع ملزم قانونًا."] },
+  },
+  contactLead: ["Tell us what you are trying to do. We answer by email.", "আপনি কী করতে চান জানান। আমরা ইমেইলে উত্তর দিই।", "أخبرنا بما تحاول إنجازه وسنرد عبر البريد."],
+} } as const satisfies Tree;

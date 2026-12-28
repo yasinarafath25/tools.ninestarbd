@@ -1,0 +1,48 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter/index.css";
+@import "@fontsource-variable/manrope/index.css";
+@import "@fontsource-variable/noto-sans-bengali/index.css";
+@import "@fontsource-variable/noto-sans-arabic/index.css";
+@import "./report.css";
+
+/* The whole palette lives here. Changing the brand means changing this block only. */
+@theme {
+  --color-*: initial;
+  --color-cream: #f7f2e9; --color-paper: #fffdf9; --color-sand: #ece4d6; --color-line: #d9cebc;
+  --color-cocoa: #30241c; --color-bark: #66574b; --color-edge: #8c7c6d;
+  --color-teal: #176b60; --color-teal-deep: #10514a; --color-mist: #e3eeea;
+  --color-danger: #9a2f22; --color-blush: #f9e9e4; --color-amber: #7d5300; --color-straw: #f8edd3; --color-white: #ffffff;
+  --font-sans: "Inter Variable", "Noto Sans Bengali Variable", "Noto Sans Arabic Variable", system-ui, sans-serif;
+  --font-display: "Manrope Variable", "Noto Sans Bengali Variable", "Noto Sans Arabic Variable", system-ui, sans-serif;
+  --radius-card: 12px;
+}
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { background: var(--color-cream); color: var(--color-cocoa); font-family: var(--font-sans); line-height: 1.6; overflow-wrap: anywhere; }
+  :lang(bn) body, :lang(ar) body, body:lang(bn), body:lang(ar) { line-height: 1.8; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.2; text-wrap: balance; letter-spacing: -0.015em; }
+  :lang(bn) :is(h1, h2, h3), :lang(ar) :is(h1, h2, h3) { line-height: 1.4 !important; letter-spacing: 0; }
+  :focus-visible { outline: 3px solid var(--color-teal); outline-offset: 3px; border-radius: 4px; }
+  button, select, summary, label:has(input) { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+}
+@layer components {
+  .wrap { width: 100%; max-width: 1120px; margin-inline: auto; padding-inline: 20px; }
+  .btn { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 8px; border-radius: 8px; padding: 10px 20px; font-weight: 600; text-align: center; transition: background-color .15s, border-color .15s; border: 1px solid transparent; }
+  .btn:disabled { opacity: .6; }
+  .btn-primary { background: var(--color-teal); color: #fff; } .btn-primary:hover:not(:disabled) { background: var(--color-teal-deep); }
+  .btn-secondary { background: var(--color-paper); border-color: var(--color-edge); } .btn-secondary:hover:not(:disabled) { background: var(--color-sand); }
+  .btn-quiet { padding-inline: 10px; color: var(--color-teal); text-decoration: underline; text-underline-offset: 4px; } .btn-quiet:hover:not(:disabled) { color: var(--color-teal-deep); }
+  .btn-danger { color: var(--color-danger); border-color: var(--color-danger); background: var(--color-paper); } .btn-danger:hover:not(:disabled) { background: var(--color-blush); }
+  .card { background: var(--color-paper); border: 1px solid var(--color-line); border-radius: var(--radius-card); padding: 24px; }
+  .input { width: 100%; min-height: 44px; border: 1px solid var(--color-edge); border-radius: 8px; background: #fff; padding: 9px 12px; }
+  .input[aria-invalid="true"] { border-color: var(--color-danger); border-width: 2px; }
+  .choice { display: flex; min-height: 44px; align-items: center; gap: 10px; border: 1px solid var(--color-line); border-radius: 8px; background: #fff; padding: 8px 12px; }
+  .choice:has(input:checked) { border-color: var(--color-teal); background: var(--color-mist); }
+  .choice:has(input:focus-visible) { outline: 3px solid var(--color-teal); outline-offset: 2px; }
+  .choice input { accent-color: var(--color-teal); width: 18px; height: 18px; flex: none; outline: none; }
+  .choice:has(input:disabled) { opacity: .6; }
+  .link { color: var(--color-teal); text-decoration: underline; text-underline-offset: 4px; } .link:hover { color: var(--color-teal-deep); }
+  .table-scroll { overflow-x: auto; } .table { width: 100%; border-collapse: collapse; } .table :is(th, td) { padding: 10px 12px; text-align: start; border-bottom: 1px solid var(--color-line); vertical-align: top; } .table th { font-weight: 600; }
+}

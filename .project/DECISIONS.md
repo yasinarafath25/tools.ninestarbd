@@ -10,3 +10,4 @@
 | D07 | PDFs are printed by Chromium in the worker from the same React view as the web report. | Correct Bengali and Arabic shaping; web and PDF cannot drift apart. |
 | D08 | Provisional prices, FX rates and legal copy are labelled provisional; production refuses rate cards the owner has not approved. | PRD and TRD require owner approval before public release. |
 | D09 | Live scans during development target only ninestarbd.com, the owner's site. | W06 allows live smoke only on owned or authorized domains. |
+| D10 | The toolkit is added as a new section beside what already exists; nothing existing is removed or changed. Built standalone with a configurable base URL, then joined by link or approved subdomain. | Owner instruction, 2026-12-29: everything that exists stays, these tools are added new. Joining the live site still needs approval. |
