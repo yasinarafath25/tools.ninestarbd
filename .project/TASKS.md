@@ -7,10 +7,10 @@ A phase may start only when every task of the phase it depends on is `[x]` and i
 - [x] 00.2 Tracking files and requirement backlog
 - [x] 00.3 Deployment boundaries, cost and credential assumptions, toolchain
 ## 01 Core (depends on 00) — S01 S02 S03 S05 S08 N01 N02 N04 N05 N08
-- [~] 01.1 Scaffold app, worker, contracts
+- [x] 01.1 Scaffold app, worker, contracts
 - [x] 01.2 Auth, migrations with RLS, private storage
-- [~] 01.3 Locales, design system, navigation
-- [ ] 01.4 Queue and outbox, rate limits, error contracts, CI
+- [x] 01.3 Locales, design system, navigation
+- [x] 01.4 Queue and outbox, rate limits, error contracts, CI
 ## 02 Website Auditor (depends on 01) — W01-W06 S04 S05 S06 N03
 - [ ] 02.1 Isolated egress and adversarial SSRF tests — W01
 - [ ] 02.2 HTTP checks — W02 W06
