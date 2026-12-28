@@ -3,9 +3,9 @@ Legend: `[ ]` pending, `[~]` in progress, `[x]` done with evidence in PROGRESS.m
 A phase may start only when every task of the phase it depends on is `[x]` and its gate is recorded in `checkpoints/`.
 
 ## 00 Initialization (depends on: none)
-- [ ] 00.1 Inspect repository and documents
-- [ ] 00.2 Tracking files and requirement backlog
-- [ ] 00.3 Deployment boundaries, cost and credential assumptions, toolchain
+- [x] 00.1 Inspect repository and documents
+- [x] 00.2 Tracking files and requirement backlog
+- [x] 00.3 Deployment boundaries, cost and credential assumptions, toolchain
 ## 01 Core (depends on 00) — S01 S02 S03 S05 S08 N01 N02 N04 N05 N08
 - [ ] 01.1 Scaffold app, worker, contracts
 - [ ] 01.2 Auth, migrations with RLS, private storage
