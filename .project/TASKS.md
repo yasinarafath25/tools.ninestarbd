@@ -39,10 +39,10 @@ A phase may start only when every task of the phase it depends on is `[x]` and i
 - [x] 06.4 Share, revoke, accept — P05 P06
 - [x] 06.5 Isolation and immutability tests — P01 P04
 ## 07 Leads and admin (depends on 06) — S07 S08
-- [ ] 07.1 Consent form and lead lifecycle — S07
-- [ ] 07.2 Staff roles, assignment, notes — S08
-- [ ] 07.3 Publish pricing, rules, templates — S08
-- [ ] 07.4 Aggregate analytics, export, audit — S08
+- [x] 07.1 Consent form and lead lifecycle — S07
+- [x] 07.2 Staff roles, assignment, notes — S08
+- [x] 07.3 Publish pricing, rules, templates — S08
+- [x] 07.4 Aggregate analytics, export, audit — S08
 ## 08 Integration (depends on 07) — S01-S09
 - [ ] 08.1 Dashboard, history, claim, delete — S03 S09
 - [ ] 08.2 Cross-tool imports — P02

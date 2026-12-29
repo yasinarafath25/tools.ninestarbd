@@ -28,3 +28,7 @@
 - 2026-12-29T00:49:00.759Z **06.3 done** (HEAD c7369aa): Published revisions immutable in API and database trigger; PDF tied to a revision, drafts refused
 - 2026-12-29T00:49:00.939Z **06.4 done** (HEAD c7369aa): Hashed tokens, expiry, revoke, noindex, one acceptance per link under concurrency
 - 2026-12-29T00:49:01.123Z **06.5 done** (HEAD c7369aa): Isolation and immutability tests at RLS and API level
+- 2026-12-29T00:57:19.961Z **07.1 done** (HEAD a8778e8): Consent is separate and required; report attached only by choice; 10 requests an hour per address
+- 2026-12-29T00:57:20.147Z **07.2 done** (HEAD a8778e8): Admin and support roles enforced in handler and RLS; assignment limits support access; notes; deactivation is immediate
+- 2026-12-29T00:57:20.337Z **07.3 done** (HEAD a8778e8): Rate cards (form), rules and templates (validated JSON), FX; stale-version check, publish freezes
+- 2026-12-29T00:57:20.519Z **07.4 done** (HEAD a8778e8): Counts without personal data; CSV export admin-only, formula-safe and audited

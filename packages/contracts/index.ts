@@ -4,3 +4,4 @@ export * from "./business";
 export * from "./estimate";
 export * from "./proposal";
 export * from "./account";
+export * from "./admin";
