@@ -1,9 +1,12 @@
 import pg from "pg";
 import { BUSINESS_RULES_VERSION, DEFAULT_BUSINESS_RULES } from "../src/features/business-audit/default-rules";
 
+import { DEFAULT_RATE_CARD, PROVISIONAL_FX, RATE_CARD_CURRENCY, RATE_CARD_VERSION } from "../src/features/cost-calculator/default-rates";
+
 /** Inserts the default configuration as unpublished drafts. Safe to repeat. */
 export async function seedDrafts(c: pg.Client) {
   await c.query("insert into rule_sets (kind, version, config_json) values ('business_rules',$1,$2) on conflict do nothing", [BUSINESS_RULES_VERSION, JSON.stringify(DEFAULT_BUSINESS_RULES)]);
+  await c.query("insert into rate_cards (version, base_currency, config_json) values ($1,$2,$3) on conflict do nothing", [RATE_CARD_VERSION, RATE_CARD_CURRENCY, JSON.stringify(DEFAULT_RATE_CARD)]);
 }
 /** Local development also publishes them, so the tools work. Nothing here counts as owner approval. */
 export async function seedDev(adminUrl: string) {
@@ -12,5 +15,7 @@ export async function seedDev(adminUrl: string) {
   try {
     await seedDrafts(c);
     await c.query("update rule_sets set status='published', published_at=now() where version=$1 and status='draft' and not exists (select 1 from rule_sets where kind='business_rules' and status='published')", [BUSINESS_RULES_VERSION]);
+    await c.query("update rate_cards set status='published', published_at=now() where version=$1 and status='draft' and not exists (select 1 from rate_cards where status='published')", [RATE_CARD_VERSION]);
+    for (const f of PROVISIONAL_FX) await c.query("insert into fx_rates (base, quote, decimal_rate, effective_at, source_label) select $1,$2,$3,now(),$4 where not exists (select 1 from fx_rates where base=$1 and quote=$2)", [f.base, f.quote, f.rate, f.source]);
   } finally { await c.end(); }
 }

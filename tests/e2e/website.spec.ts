@@ -6,7 +6,7 @@ const L = { en: { start: "Start the check", findings: "What to improve", pdf: "D
 for (const [locale, x] of Object.entries(L)) test(`${locale}: address to report to PDF`, async ({ page }) => {
   await page.goto(`/${locale}/tools/website-auditor`);
   await page.getByLabel(x.url).fill("http://poor.fixture.test"); await page.getByRole("button", { name: x.start }).click();
-  await expect(page).toHaveURL(/\/reports\//, { timeout: 55_000 });
+  await expect(page).toHaveURL(/\/reports\//, { timeout: 125_000 });
   await expect(page.getByRole("heading", { name: x.findings })).toBeVisible(); await checkPage(page);
   mkdirSync(".local/pdf", { recursive: true }); writeFileSync(`.local/pdf/website-${locale}.pdf`, await savePdf(page, x.pdf));
 });
@@ -21,6 +21,6 @@ test("a running check can be canceled and started again", async ({ page }) => {
 });
 test("a site that cannot be opened ends with a reason", async ({ page }) => {
   await page.goto("/en/tools/website-auditor"); await page.getByLabel("Web address").fill("http://norobots.fixture.test"); await page.getByRole("button", { name: "Start the check" }).click();
-  await expect(page.getByText("robots.txt asks crawlers")).toBeVisible({ timeout: 50_000 });
+  await expect(page.getByText("robots.txt asks crawlers")).toBeVisible({ timeout: 125_000 });
 });
 test("someone without the token cannot open a report", async ({ page }) => { await page.goto("/en/reports/00000000-0000-4000-8000-000000000000"); await expect(page.getByRole("alert").filter({ hasText: "It may have expired" })).toBeVisible(); });

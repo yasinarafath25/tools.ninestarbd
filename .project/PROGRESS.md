@@ -15,3 +15,7 @@
 - 2026-12-29T00:11:33.949Z **03.2 done** (HEAD e66f132): All-zero, all-max, mixed, unknown, N/A, zero denominator and the exact 60% boundary tested
 - 2026-12-29T00:11:34.158Z **03.3 done** (HEAD e66f132): Rule-based recommendations list the triggering answers; report and PDF in EN/BN/AR
 - 2026-12-29T00:11:34.365Z **03.4 done** (HEAD e66f132): Editing answers creates a linked new report; original unchanged
+- 2026-12-29T00:27:58.897Z **04.1 done** (HEAD 292360c): Rate card and FX are versioned drafts labelled provisional; outside local they need owner approval to be served
+- 2026-12-29T00:27:59.109Z **04.2 done** (HEAD 292360c): Integer minor units, BigInt FX, explicit rounding; hand-calculated case and 36 option/currency combinations add up
+- 2026-12-29T00:27:59.304Z **04.3 done** (HEAD 292360c): Wizard, estimate report and PDF in EN/BN/AR; quote request links to contact (form in 07.1)
+- 2026-12-29T00:27:59.495Z **04.4 done** (HEAD 292360c): Old estimates unchanged after rate and FX changes; missing rate or FX gives no estimate

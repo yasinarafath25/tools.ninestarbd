@@ -23,10 +23,10 @@ A phase may start only when every task of the phase it depends on is `[x]` and i
 - [x] 03.3 Recommendations, report, PDF — B04
 - [x] 03.4 Tests and answer revisions — B03 B05
 ## 04 Software Cost Calculator (depends on 03) — C01-C05
-- [ ] 04.1 Rate card and FX draft configuration — C04
-- [ ] 04.2 Pure estimate engine — C01 C02 C03
-- [ ] 04.3 Wizard, report, quote CTA
-- [ ] 04.4 Rounding and snapshot tests — C04 C05
+- [x] 04.1 Rate card and FX draft configuration — C04
+- [x] 04.2 Pure estimate engine — C01 C02 C03
+- [x] 04.3 Wizard, report, quote CTA
+- [x] 04.4 Rounding and snapshot tests — C04 C05
 ## 05 Competitor Analyzer (depends on 04) — A01-A05
 - [ ] 05.1 Reuse scan engine and quotas — A01 A02 N04
 - [ ] 05.2 Aggregation and comparison — A03

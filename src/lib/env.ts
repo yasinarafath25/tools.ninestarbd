@@ -13,6 +13,7 @@ const Base = z.object({
   QUEUE_DRIVER: z.enum(["postgres", "bullmq"]).default("postgres"), REDIS_URL: optional,
   PAGESPEED_API_KEY: optional, CHROME_PATH: optional, TRUSTED_IP_HEADER: optional,
   SCANS_PER_HOUR_ANONYMOUS: int(3, 1, 10_000), SCANS_PER_HOUR_USER: int(10, 1, 10_000),
+  SCAN_CONCURRENCY: int(2, 1, 16),
   RETENTION_LEAD_DAYS: int(365, 1, 3650), RETENTION_LOG_DAYS: int(30, 1, 3650),
   SCAN_FIXTURE_MAP: optional,
 });

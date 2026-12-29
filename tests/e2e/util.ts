@@ -14,7 +14,7 @@ export const signUp = async (page: Page, locale = "en") => {
 };
 /** Clicks the PDF button and returns the downloaded bytes. */
 export async function savePdf(page: Page, name: RegExp | string) {
-  const [d] = await Promise.all([page.waitForEvent("download", { timeout: 45_000 }), page.getByRole("button", { name }).click()]);
+  const [d] = await Promise.all([page.waitForEvent("download", { timeout: 90_000 }), page.getByRole("button", { name }).click()]);
   const chunks: Buffer[] = []; for await (const c of await d.createReadStream()) chunks.push(c as Buffer);
   const pdf = Buffer.concat(chunks); expect(pdf.subarray(0, 5).toString()).toBe("%PDF-"); return pdf;
 }

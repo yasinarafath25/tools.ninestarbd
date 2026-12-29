@@ -98,10 +98,18 @@ describe("jobs", () => {
   it("delivers through outbox and transport exactly once in effect", async () => {
     const { jobId } = (await call<Started>(start, { body: { n: 1 } })).data;
     const t = postgresTransport(20); let runs = 0;
-    t.consume((id) => { runs++; return runJob(id, ok); }, 2);
+    t.consume("scan", (id) => { runs++; return runJob(id, ok); }, 2);
     expect(await dispatch(t)).toBe(1); expect(await dispatch(t)).toBe(0);
     await expect.poll(async () => (await state(jobId)).status).toBe("succeeded");
     await t.close(); expect(runs).toBe(1);
+  });
+  it("prints a PDF while every scan slot is busy", async () => {
+    const scan = (await call<Started>(start, { body: { n: 1 } })).data, u = await newUser();
+    const print = (await admin.query("insert into jobs (owner_id, kind, input_json, idempotency_scope, idempotency_key, payload_hash) values ($1,'report_pdf','{}','t',$2,'h') returning id", [u.id, randomUUID()])).rows[0].id as string;
+    await admin.query("insert into job_outbox (job_id) values ($1)", [print]);
+    let release = () => {}; const busy = new Promise<void>((r) => { release = r; }), t = postgresTransport(20), done: string[] = [];
+    t.consume("scan", () => busy, 1); t.consume("print", async (id) => { done.push(id); await claim(id); }, 1); await dispatch(t);
+    await expect.poll(() => done).toEqual([print]); expect((await state(scan.jobId)).status).toBe("queued"); release(); await t.close();
   });
   it("lets only one worker claim, and discards a late result from a lost one", async () => {
     const { jobId } = (await call<Started>(start, { body: { n: 1 } })).data;

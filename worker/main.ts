@@ -10,7 +10,8 @@ import { runRetention } from "./retention";
 const e = env();
 if (!e.WORKER_DATABASE_URL) throw new Error("Invalid environment: WORKER_DATABASE_URL is required by the worker");
 const transport = createTransport(e);
-transport.consume((id) => runJob(id, handlers), 2);
+transport.consume("scan", (id) => runJob(id, handlers), e.SCAN_CONCURRENCY);
+transport.consume("print", (id) => runJob(id, handlers), 1);
 /** Runs `fn` forever, one run at a time. */
 function every(ms: number, name: string, fn: () => Promise<unknown>) {
   let stop = false, t: NodeJS.Timeout;
