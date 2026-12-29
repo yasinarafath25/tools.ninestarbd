@@ -6,3 +6,4 @@ const url = process.argv[2]; if (!url) throw new Error("usage: live-smoke.ts <ur
 const t = Date.now(), s = await scanSite(new URL(url), { egress: defaultEgress(), lab: defaultLab, signal: new AbortController().signal });
 console.log(JSON.stringify({ finalUrl: s.finalUrl, coverage: s.coverage, seconds: Math.round((Date.now() - t) / 1000), metrics: Object.fromEntries(s.metrics.map((m) => [m.key, m.value ?? `unavailable: ${m.unavailableReason}`])), findings: findingsFor(s.metrics).map((f) => `${f.severity}: ${f.key}`) }, null, 1));
 process.exit(0);
+export {};

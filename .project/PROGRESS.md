@@ -11,3 +11,7 @@
 - 2026-12-29T00:05:11.803Z **02.3 done** (HEAD cda9164): Local Lighthouse through verified proxy; PageSpeed adapter contract-tested, no key available; links capped at 20 with concurrency 2
 - 2026-12-29T00:05:11.982Z **02.4 done** (HEAD cda9164): 31 deterministic rules, EN/BN/AR report and tagged PDFs rendered and inspected; hostile text escaped
 - 2026-12-29T00:05:12.158Z **02.5 done** (HEAD cda9164): Cancel, timeout, partial and retry tested in queue, API and browser; live smoke on ninestarbd.com
+- 2026-12-29T00:11:33.737Z **03.1 done** (HEAD e66f132): 24 questions in 8 equally weighted areas, versioned rule set, input validated
+- 2026-12-29T00:11:33.949Z **03.2 done** (HEAD e66f132): All-zero, all-max, mixed, unknown, N/A, zero denominator and the exact 60% boundary tested
+- 2026-12-29T00:11:34.158Z **03.3 done** (HEAD e66f132): Rule-based recommendations list the triggering answers; report and PDF in EN/BN/AR
+- 2026-12-29T00:11:34.365Z **03.4 done** (HEAD e66f132): Editing answers creates a linked new report; original unchanged

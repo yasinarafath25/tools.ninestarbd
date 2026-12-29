@@ -28,7 +28,7 @@ export function ReportScreen({ id }: { id: string }) {
       <div className="flex flex-wrap items-center gap-3">
         <PdfButton path={`/reports/${id}/pdf`} token={tokenFor(id)} />
         {!report.owned && (signedIn ? <button type="button" className="btn btn-secondary" onClick={() => api(`/reports/${id}/claim`, { body: {}, token: tokenFor(id) }).then(() => { forgetToken(id); setClaimed(true); return load(); }).catch((e) => setError(asFailure(e)))}>{t("report.claim")}</button> : <Link className="btn btn-secondary" href={`/sign-in?next=/reports/${id}`}>{t("report.signInToSave")}</Link>)}
-        <Link className="btn btn-secondary" href={`/tools/${tool.slug}`}>{t("report.rerun")}</Link>
+        <Link className="btn btn-secondary" href={report.kind === "business" ? `/tools/${tool.slug}?from=${id}` : `/tools/${tool.slug}`}>{t(report.kind === "business" ? "business.editAnswers" : "report.rerun")}</Link>
         <button type="button" className="btn btn-danger" onClick={() => { if (confirm(t("report.deleteConfirm"))) api(`/reports/${id}`, { method: "DELETE", body: {}, token: tokenFor(id) }).then(() => { forgetToken(id); router.push("/tools"); }).catch((e) => setError(asFailure(e))); }}>{t("common.delete")}</button>
         <p className="text-sm text-bark">{t("report.expires", { date: kit.date(report.expiresAt, true) })}</p>
       </div>

@@ -18,10 +18,10 @@ A phase may start only when every task of the phase it depends on is `[x]` and i
 - [x] 02.4 Findings, report UI, PDF — W04 S04 S06
 - [x] 02.5 Cancel, partial, retry, live authorized smoke — W05 W06
 ## 03 Business Auditor (depends on 02) — B01-B05
-- [ ] 03.1 Versioned questionnaire and rules — B01 B03
-- [ ] 03.2 Scoring and coverage — B02
-- [ ] 03.3 Recommendations, report, PDF — B04
-- [ ] 03.4 Tests and answer revisions — B03 B05
+- [x] 03.1 Versioned questionnaire and rules — B01 B03
+- [x] 03.2 Scoring and coverage — B02
+- [x] 03.3 Recommendations, report, PDF — B04
+- [x] 03.4 Tests and answer revisions — B03 B05
 ## 04 Software Cost Calculator (depends on 03) — C01-C05
 - [ ] 04.1 Rate card and FX draft configuration — C04
 - [ ] 04.2 Pure estimate engine — C01 C02 C03

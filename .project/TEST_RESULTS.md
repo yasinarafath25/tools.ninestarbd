@@ -8,3 +8,4 @@ Every row is a command that was actually run.
 | 2026-12-28T23:48:24.882Z | `npm audit --audit-level=high; npm run scan:secrets` | 0 | 0 vulnerabilities; no secrets in 120 files | 4a6cca0 |
 | 2026-12-29T00:05:11.154Z | `node scripts/verify.mjs` | 0 | lint, typecheck, unit 108, integration 34, build, e2e 20 passed | cda9164 |
 | 2026-12-29T00:05:11.308Z | `npx tsx scripts/live-smoke.ts https://ninestarbd.com` | 0 | Live authorized scan: 33/33 metrics, Lighthouse perf 66, a11y 100, 1 broken link, 18 s | cda9164 |
+| 2026-12-29T00:11:33.547Z | `node scripts/verify.mjs` | 0 | lint, typecheck, unit 119, integration 37, build, e2e 23 passed | e66f132 |
