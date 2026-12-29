@@ -20,3 +20,4 @@
 | D17 | First release runs on Vercel without a worker. | Vercel cannot keep a browser running; the owner has not chosen a worker host. Cleanup runs from a daily cron instead. |
 | D18 | On Vercel the web app connects as the Supabase `postgres` user through the transaction pooler and drops to `authenticated` or `service_role` in every transaction. | Simplest safe setup for the owner. Separate login roles remain documented in RUNBOOK. |
 | D19 | The GitHub repository must be private before the first push. | It was public on 2026-12-30; the code, plan and pricing logic are the owner's business. |
+| D20 | The repository is public by owner decision (replaces D19). Commit emails use the GitHub noreply address; see COMMIT_MAP.md. | Owner instruction, 2026-12-30, after being told that code and pricing logic become visible. |
