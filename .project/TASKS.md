@@ -49,11 +49,11 @@ A phase may start only when every task of the phase it depends on is `[x]` and i
 - [x] 08.3 Locale, PDF, SEO — S02 S06
 - [x] 08.4 Privacy retention and error flows — S09 N06 N08
 ## 09 QA and security (depends on 08) — all, N01-N08
-- [ ] 09.1 Full requirement traceability
-- [ ] 09.2 SSRF, RLS, CSRF, XSS, rate limit, share tests — N05
-- [ ] 09.3 Accessibility and responsive review — N01 N02
-- [ ] 09.4 Load, queue recovery, backup and restore — N03 N07
-- [ ] 09.5 Dependency and secret scan — N05
+- [x] 09.1 Full requirement traceability
+- [x] 09.2 SSRF, RLS, CSRF, XSS, rate limit, share tests — N05
+- [x] 09.3 Accessibility and responsive review — N01 N02
+- [x] 09.4 Load, queue recovery, backup and restore — N03 N07
+- [x] 09.5 Dependency and secret scan — N05
 ## 10 Release (depends on 09 and owner approval)
 - [ ] 10.1 Owner approval: hosting, domain, pricing, legal copy, credentials, budget
 - [ ] 10.2 Staging smoke and migration plan
