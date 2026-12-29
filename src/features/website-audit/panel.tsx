@@ -21,7 +21,7 @@ export function WebsitePanel() {
     <form onSubmit={submit} noValidate className="card grid gap-5">
       <Failure error={error} />
       <Field id="url" label={t("audit.url")} hint={t("audit.urlHint")} error={error?.fieldErrors.url && t(url ? "errors.UNSAFE_URL" : "errors.required")}>{(a) => <input {...a} dir="ltr" type="url" inputMode="url" autoComplete="url" className="input" value={url} onChange={(e) => { setUrl(e.target.value); setKey(crypto.randomUUID()); }} required />}</Field>
-      <div className="flex flex-wrap items-center gap-4"><button className="btn btn-primary" disabled={busy}>{t("audit.start")}</button><p className="text-sm text-bark">{t("audit.permission")}</p></div>
+      <div className="flex flex-wrap items-center gap-4"><button className="btn btn-primary" disabled={busy}>{t("audit.start")}</button><p className="text-sm text-muted">{t("audit.permission")}</p></div>
     </form>
   );
 }

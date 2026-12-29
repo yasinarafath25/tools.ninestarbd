@@ -1,28 +1,28 @@
 /* Shared by the web page and the PDF. Plain CSS so the worker can inline it. */
-.rd { color: #30241c; }
-.rd-head { border-bottom: 2px solid #30241c; padding-bottom: 16px; margin-bottom: 24px; }
-.rd-brand { font-weight: 600; color: #66574b; margin: 0 0 8px; }
+.rd { color: #0d211a; }
+.rd-head { border-bottom: 2px solid #0d211a; padding-bottom: 16px; margin-bottom: 24px; }
+.rd-brand { font-weight: 600; color: #47554e; margin: 0 0 8px; }
 .rd h1 { font-size: 1.75rem; margin: 0; overflow-wrap: anywhere; }
 .rd h2 { font-size: 1.25rem; margin: 32px 0 12px; break-after: avoid; }
 .rd h3 { font-size: 1rem; margin: 0; break-after: avoid; }
 .rd p { margin: 4px 0; white-space: pre-wrap; }
 .rd-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px 24px; margin: 16px 0 0; }
-.rd-meta dt { color: #66574b; font-size: .875rem; } .rd-meta dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.rd-meta dt { color: #47554e; font-size: .875rem; } .rd-meta dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
 .rd-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 12px; }
-.rd-stat { background: #fffdf9; border: 1px solid #d9cebc; border-radius: 12px; padding: 16px; break-inside: avoid; }
-.rd-stat b { display: block; font-size: 1.6rem; line-height: 1.3; font-weight: 700; } .rd-stat.is-na b { font-size: 1rem; color: #66574b; font-weight: 600; }
-.rd-stat span { color: #66574b; font-size: .875rem; }
-.rd-item { background: #fffdf9; border: 1px solid #d9cebc; border-radius: 12px; padding: 16px; margin-bottom: 12px; break-inside: avoid; }
+.rd-stat { background: #ffffff; border: 1px solid #e0e7e3; border-radius: 12px; padding: 16px; break-inside: avoid; }
+.rd-stat b { display: block; font-size: 1.6rem; line-height: 1.3; font-weight: 700; } .rd-stat.is-na b { font-size: 1rem; color: #47554e; font-weight: 600; }
+.rd-stat span { color: #47554e; font-size: .875rem; }
+.rd-item { background: #ffffff; border: 1px solid #e0e7e3; border-radius: 12px; padding: 16px; margin-bottom: 12px; break-inside: avoid; }
 .rd-item-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
 .rd-tag { font-size: .8125rem; font-weight: 600; border: 1px solid currentColor; border-radius: 6px; padding: 1px 8px; white-space: nowrap; }
-.rd-critical, .rd-high { color: #9a2f22; } .rd-medium { color: #7d5300; } .rd-low, .rd-info { color: #66574b; } .rd-good { color: #176b60; }
-.rd-evidence { font-size: .875rem; color: #66574b; overflow-wrap: anywhere; } .rd-evidence bdi { display: inline-block; max-width: 100%; }
+.rd-critical, .rd-high { color: #b01c2e; } .rd-medium { color: #7d5300; } .rd-low, .rd-info { color: #47554e; } .rd-good { color: #0b6b4e; }
+.rd-evidence { font-size: .875rem; color: #47554e; overflow-wrap: anywhere; } .rd-evidence bdi { display: inline-block; max-width: 100%; }
 .rd-action { font-weight: 600; }
 .rd-scroll { overflow-x: auto; }
 .rd table { width: 100%; border-collapse: collapse; font-size: .9375rem; }
-.rd th, .rd td { padding: 8px 10px; text-align: start; vertical-align: top; border-bottom: 1px solid #d9cebc; }
-.rd thead th { border-bottom: 2px solid #30241c; } .rd tbody th { font-weight: 500; } .rd tfoot :is(th, td) { font-weight: 700; border-top: 2px solid #30241c; }
-.rd td.is-na { color: #66574b; } .rd td.is-best { font-weight: 700; color: #176b60; } .rd .num { font-variant-numeric: tabular-nums; }
+.rd th, .rd td { padding: 8px 10px; text-align: start; vertical-align: top; border-bottom: 1px solid #e0e7e3; }
+.rd thead th { border-bottom: 2px solid #0d211a; } .rd tbody th { font-weight: 500; } .rd tfoot :is(th, td) { font-weight: 700; border-top: 2px solid #0d211a; }
+.rd td.is-na { color: #47554e; } .rd td.is-best { font-weight: 700; color: #0b6b4e; } .rd .num { font-variant-numeric: tabular-nums; }
 .rd ul { margin: 0; padding-inline-start: 20px; list-style: disc; } .rd li { margin: 4px 0; }
 .rd-notice { border: 1px solid #7d5300; background: #f8edd3; border-radius: 12px; padding: 12px 16px; margin: 16px 0; font-weight: 600; }
 @media print { .rd-scroll { overflow: visible; } .rd tr { break-inside: avoid; } .rd thead { display: table-header-group; } .rd tfoot { display: table-row-group; } }

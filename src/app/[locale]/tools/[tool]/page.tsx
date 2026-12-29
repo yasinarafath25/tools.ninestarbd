@@ -21,8 +21,8 @@ export default async function ToolPage({ params }: Props) {
       <Panel />
       <Demo tool={key} />
       <div className="mt-14 grid gap-10 md:grid-cols-[2fr_1fr]">
-        <section><h2 className="text-xl">{t("faq")}</h2>{(["1", "2"] as const).map((n) => <details key={n} className="border-b border-line"><summary className="min-h-11 py-3 font-semibold">{t(`${key}.q${n}`)}</summary><p className="pb-4 text-bark">{t(`${key}.a${n}`)}</p></details>)}
-          <h2 className="mt-8 text-xl">{t("privacyTitle")}</h2><p className="mt-2 text-bark">{t("privacyAnon")}</p></section>
+        <section><h2 className="text-xl">{t("faq")}</h2>{(["1", "2"] as const).map((n) => <details key={n} className="border-b border-line"><summary className="min-h-11 py-3 font-semibold">{t(`${key}.q${n}`)}</summary><p className="pb-4 text-muted">{t(`${key}.a${n}`)}</p></details>)}
+          <h2 className="mt-8 text-xl">{t("privacyTitle")}</h2><p className="mt-2 text-muted">{t("privacyAnon")}</p></section>
         <nav aria-labelledby="related"><h2 id="related" className="text-xl">{t("related")}</h2><ul>{TOOLS.filter((x) => x.key !== key).map((x) => <li key={x.key}><Link className="link flex min-h-11 items-center" href={`/tools/${x.slug}`}>{t(`${x.key}.name`)}</Link></li>)}</ul></nav>
       </div></div>
   );

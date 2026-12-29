@@ -14,7 +14,7 @@ export default async function Tools() {
   return (
     <div className="wrap"><PageTitle title={t("indexTitle")} lead={t("indexLead")} />
       <ul className="grid gap-4 md:grid-cols-2">{TOOLS.map(({ key, slug }) => (
-        <li key={key} className="card flex flex-col gap-3"><ToolIcon tool={key} /><h2 className="text-xl">{t(`${key}.name`)}</h2><p className="flex-1 text-bark">{t(`${key}.short`)}</p>
+        <li key={key} className="card flex flex-col gap-3"><ToolIcon tool={key} /><h2 className="text-xl">{t(`${key}.name`)}</h2><p className="flex-1 text-muted">{t(`${key}.short`)}</p>
           <div className="flex flex-wrap items-center justify-between gap-2"><span className="text-sm">{t(key === "proposal" ? "account" : "free")}</span><Link className="btn btn-secondary" href={`/tools/${slug}`}>{t("open")}<span className="sr-only">: {t(`${key}.name`)}</span></Link></div></li>))}</ul></div>
   );
 }

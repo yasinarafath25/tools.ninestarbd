@@ -34,12 +34,12 @@ export function BusinessPanel() {
   return (
     <Wizard step={step} total={total} title={step === 0 ? b("about") : domain ? b(`domains.${domain}`) : b("review")} error={error} busy={busy} onBack={() => setStep(step - 1)} onNext={step < total - 1 ? next : submit} nextLabel={step < total - 1 ? undefined : b("show")}>
       {step === 0 && <div className="mt-5 grid gap-5 md:grid-cols-3">{select("industry", INDUSTRIES, "industries", true)}{select("region", REGIONS, "regions", true)}{select("size", SIZES, "sizes", false)}</div>}
-      {domain && <><p className="mt-1 text-bark">{b("howOften")}</p>{([1, 2, 3] as const).map((n) => { const q = `${domain}_${n}` as const; return (
+      {domain && <><p className="mt-1 text-muted">{b("howOften")}</p>{([1, 2, 3] as const).map((n) => { const q = `${domain}_${n}` as const; return (
         <fieldset key={q} className="mt-6"><legend className="mb-2 font-semibold">{b(`q.${q}`)}</legend><div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">{CHOICES.map((c) => (
           <label key={c} className="choice"><input type="radio" name={q} checked={answers[q] === c} onChange={() => setAnswers({ ...answers, [q]: c })} /><span>{b(`levels.${c}`)}</span></label>))}</div></fieldset>); })}</>}
       {step === total - 1 && <div className="mt-4"><p>{b("answered", { n: count, total: QUESTION_IDS.length })}</p>
         <div className="mt-4 divide-y divide-line">{DOMAINS.map((d, i) => <section key={d} className="py-4"><div className="flex items-center justify-between gap-3"><h3 className="text-lg">{b(`domains.${d}`)}</h3><button type="button" className="btn btn-quiet" onClick={() => setStep(i + 1)}>{t("common.edit")}<span className="sr-only">: {b(`domains.${d}`)}</span></button></div>
-          <dl className="grid gap-1">{([1, 2, 3] as const).map((n) => { const a = answers[`${d}_${n}`]; return <div key={n} className="grid gap-x-4 sm:grid-cols-[2fr_1fr]"><dt>{b(`q.${d}_${n}`)}</dt><dd className={a === undefined ? "text-bark" : "font-semibold"}>{a === undefined ? b("skipped") : b(`levels.${a}`)}</dd></div>; })}</dl></section>)}</div></div>}
+          <dl className="grid gap-1">{([1, 2, 3] as const).map((n) => { const a = answers[`${d}_${n}`]; return <div key={n} className="grid gap-x-4 sm:grid-cols-[2fr_1fr]"><dt>{b(`q.${d}_${n}`)}</dt><dd className={a === undefined ? "text-muted" : "font-semibold"}>{a === undefined ? b("skipped") : b(`levels.${a}`)}</dd></div>; })}</dl></section>)}</div></div>}
     </Wizard>
   );
 }

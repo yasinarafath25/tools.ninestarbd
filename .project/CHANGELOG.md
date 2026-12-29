@@ -6,3 +6,4 @@
 - Tools: Website Auditor, Business Auditor, Software Cost Calculator, Competitor Analyzer, Proposal Generator.
 - Staff area: leads, rate cards, exchange rates, rules, templates, job health, usage.
 - Dashboard, retention, OpenAPI description, operations drills and runbook.
+- Palette of ninestarbd.com applied to pages and PDFs (D16).

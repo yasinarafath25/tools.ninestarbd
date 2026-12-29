@@ -32,6 +32,6 @@ export async function renderPdf(node: ReactElement, o: { locale: Locale; title: 
     await page.setContent(html, { waitUntil: "load", timeout: 20_000 });
     await page.evaluateHandle("document.fonts.ready").catch(() => undefined);
     return await page.pdf({ format: "A4", printBackground: true, tagged: true, outline: true, timeout: 30_000, margin: { top: "16mm", bottom: "18mm", left: "15mm", right: "15mm" }, displayHeaderFooter: true, headerTemplate: "<span></span>",
-      footerTemplate: `<div style="font:8px sans-serif;color:#66574b;width:100%;padding:0 15mm;display:flex;justify-content:space-between"><span>Nine Star Technologies</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>` });
+      footerTemplate: `<div style="font:8px sans-serif;color:#47554e;width:100%;padding:0 15mm;display:flex;justify-content:space-between"><span>Nine Star Technologies</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>` });
   } finally { await page.close().catch(() => undefined); }
 }

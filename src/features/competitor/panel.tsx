@@ -22,7 +22,7 @@ export function CompetitorPanel() {
     <form onSubmit={submit} noValidate className="card grid gap-5"><Failure error={error} />
       {urls.map((u, i) => <div key={i} className="flex items-end gap-2"><div className="flex-1"><Field id={`url-${i}`} label={i === 0 ? t("compare.yours") : t("compare.other", { n: i })} hint={i === 0 ? t("audit.urlHint") : undefined} error={problem(i)}>{(a) => <input {...a} dir="ltr" type="url" inputMode="url" className="input" value={u} onChange={(e) => change(urls.map((x, j) => (j === i ? e.target.value : x)))} />}</Field></div>
         {i > 1 && <button type="button" className="btn btn-quiet" onClick={() => change(urls.filter((_, j) => j !== i))}>{t("common.remove")}<span className="sr-only">: {t("compare.other", { n: i })}</span></button>}</div>)}
-      <div className="flex flex-wrap items-center gap-3"><button className="btn btn-primary" disabled={busy}>{t("compare.start")}</button>{urls.length < 4 && <button type="button" className="btn btn-secondary" onClick={() => change([...urls, ""])}>{t("compare.addSite")}</button>}<p className="text-sm text-bark">{t("compare.quota")} {t("audit.permission")}</p></div>
+      <div className="flex flex-wrap items-center gap-3"><button className="btn btn-primary" disabled={busy}>{t("compare.start")}</button>{urls.length < 4 && <button type="button" className="btn btn-secondary" onClick={() => change([...urls, ""])}>{t("compare.addSite")}</button>}<p className="text-sm text-muted">{t("compare.quota")} {t("audit.permission")}</p></div>
     </form>
   );
 }

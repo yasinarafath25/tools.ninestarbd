@@ -30,7 +30,7 @@ export function ProposalList() {
   }
   const err = (k: string) => (error?.fieldErrors[k] ? all("errors.required") : undefined);
   return (
-    <div className="grid gap-8"><div><h1 className="text-3xl">{t("title")}</h1><p className="mt-1 text-bark">{t("lead")}</p></div>
+    <div className="grid gap-8"><div><h1 className="text-3xl">{t("title")}</h1><p className="mt-1 text-muted">{t("lead")}</p></div>
       <form onSubmit={create} noValidate className="card grid gap-5"><h2 className="text-xl">{t("new")}</h2><Failure error={error} />
         <div className="grid gap-5 md:grid-cols-2"><Field id="title" label={t("name")} error={err("title")}>{(a) => <input {...a} name="title" className="input" maxLength={200} />}</Field>
           <Field id="currency" label={t("currency")}>{(a) => <select {...a} name="currency" className="input" defaultValue="USD">{CURRENCIES.map((c) => <option key={c}>{c}</option>)}</select>}</Field>

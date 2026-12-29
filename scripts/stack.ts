@@ -1,6 +1,6 @@
 import { type ChildProcess, spawn } from "node:child_process";
 import { randomBytes } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, globSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { startPg, stopLeftover } from "./local-pg";
 
@@ -8,8 +8,10 @@ import { startPg, stopLeftover } from "./local-pg";
 const mode = process.argv[2] === "e2e" ? "e2e" : "dev";
 const port = Number(process.env.PORT ?? (mode === "e2e" ? 3100 : 3000));
 mkdirSync(".local", { recursive: true });
-const dbDir = mode === "e2e" ? ".local/e2e-pg" : ".local/pg", files = mode === "e2e" ? ".local/e2e-storage" : ".local/storage";
-if (mode === "e2e") { stopLeftover(dbDir); for (const d of [dbDir, files]) rmSync(d, { recursive: true, force: true }); }
+// Each e2e run gets its own folders, so one interrupted run can never block the next.
+const dbDir = mode === "e2e" ? `.local/e2e-pg-${process.pid}` : ".local/pg", files = mode === "e2e" ? `.local/e2e-storage-${process.pid}` : ".local/storage";
+const clear = (d: string) => { try { rmSync(d, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 }); } catch { /* still held by a dying process; the next run removes it */ } };
+if (mode === "e2e") for (const d of globSync(".local/e2e-{pg,storage}*")) { stopLeftover(d); clear(d); }
 const secretFile = ".local/token-secret";
 if (!existsSync(secretFile)) writeFileSync(secretFile, randomBytes(32).toString("hex"));
 const pg = await startPg(dbDir, { persistent: true });
@@ -33,7 +35,7 @@ async function close(code = 0) {
   if (worker.connected) worker.send("stop");
   await Promise.race([new Promise((r) => worker.once("exit", r)), new Promise((r) => setTimeout(r, 5000))]);
   for (const c of children) c.kill();
-  await fixtures?.stop(); await pg.stop(); process.exit(code);
+  await fixtures?.stop(); await pg.stop(); if (mode === "e2e") { clear(dbDir); clear(files); } process.exit(code);
 }
 for (const c of children) c.on("exit", (code) => { if (!closing) { console.error("a process stopped, shutting down", code); void close(1); } });
 process.on("message", (m) => { if (m === "stop") void close(); });

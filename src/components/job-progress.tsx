@@ -38,10 +38,10 @@ export function JobProgress({ jobId, title, maxMs, onDone, onStop }: { jobId: st
   const at = STEPS.indexOf((job?.progress.step ?? "") as "page");
   return (
     <div ref={box} tabIndex={-1} className="card outline-none">
-      <h2 className="text-xl">{title}</h2><p className="mt-1 text-bark">{t("audit.usually")}</p>
+      <h2 className="text-xl">{title}</h2><p className="mt-1 text-muted">{t("audit.usually")}</p>
       {job?.progress.sites ? <ul className="mt-4 grid gap-2">{job.progress.sites.map((s) => <li key={s.url} className="flex flex-wrap justify-between gap-2 border-b border-line py-2"><bdi className="font-semibold">{s.url}</bdi><span>{t(`jobStatus.${s.state as "queued"}`)}</span></li>)}</ul>
-        : <ol className="mt-4 grid gap-1">{STEPS.map((s, i) => <li key={s} aria-current={i === at ? "step" : undefined} className={`flex items-center gap-3 py-1 ${i > at ? "text-bark" : ""}`}>
-          <span aria-hidden="true" className={`grid size-6 place-items-center rounded-full border text-sm ${i < at ? "border-teal bg-teal text-white" : i === at ? "border-2 border-teal" : "border-edge"}`}>{i < at ? "✓" : ""}</span><span className={i === at ? "font-semibold" : ""}>{t(`audit.steps.${s}`)}</span></li>)}</ol>}
+        : <ol className="mt-4 grid gap-1">{STEPS.map((s, i) => <li key={s} aria-current={i === at ? "step" : undefined} className={`flex items-center gap-3 py-1 ${i > at ? "text-muted" : ""}`}>
+          <span aria-hidden="true" className={`grid size-6 place-items-center rounded-full border text-sm ${i < at ? "border-action bg-action text-white" : i === at ? "border-2 border-action" : "border-edge"}`}>{i < at ? "✓" : ""}</span><span className={i === at ? "font-semibold" : ""}>{t(`audit.steps.${s}`)}</span></li>)}</ol>}
       <p className="sr-only" role="status">{at >= 0 ? t(`audit.steps.${STEPS[at]!}`) : t("jobStatus.queued")}</p>
       <button type="button" className="btn btn-secondary mt-6" onClick={async () => { const r = await api<{ status: JobView["status"] }>(`/jobs/${jobId}/cancel`, { body: {}, token: tokenFor(jobId) }).catch(() => null); if (r?.status === "canceled") setJob((j) => ({ ...(j ?? { id: jobId, progress: {}, errorCode: null, reportId: null, fileUrl: null }), status: "canceled" })); }}>{t("audit.cancel")}</button>
     </div>

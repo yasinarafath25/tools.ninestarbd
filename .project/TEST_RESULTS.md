@@ -19,3 +19,6 @@ Every row is a command that was actually run.
 | 2026-12-29T01:13:46.882Z | `npx tsx scripts/ops-drill.ts` | 0 | p95 64-273 ms at 20 callers; killed worker recovered on attempt 2; backup and restore checksums match | cf997f3 |
 | 2026-12-29T01:13:47.028Z | `npm audit --audit-level=high; npm run scan:secrets` | 0 | 0 vulnerabilities; no secrets in 292 files | cf997f3 |
 | 2026-12-29T01:17:41.268Z | `unit website+egress, integration audits+competitors, e2e website+competitor, live link check` | 0 | Fixed a false broken-link finding for Cloudflare email placeholders; live site now shows 0 broken links | 4e2a770 |
+| 2026-12-29T20:58:36.464Z | `node scripts/verify.mjs (green palette)` | 1 | lint, typecheck, unit 158, integration 72, build passed; e2e stack blocked by an orphaned database from an interrupted run, fixed with per-run folders | b3d0bc8 |
+| 2026-12-29T20:58:36.678Z | `npx playwright test` | 1 | 39 passed, 2 comparison tests hit the 140 s limit with 6 workers while the owner's dev server was running | b3d0bc8 |
+| 2026-12-29T20:58:36.971Z | `E2E_WORKERS=2 npx playwright test competitor` | 0 | 4 passed, 37 s per comparison; default workers lowered to 4 | b3d0bc8 |

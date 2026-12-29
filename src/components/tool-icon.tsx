@@ -7,5 +7,5 @@ const P: Record<ToolKey, string> = {
   proposal: "M8 4h12l5 5v19H8zM20 4v5h5M12 14h9M12 18h9M12 23l2 1.5 3-3",
 };
 export const ToolIcon = ({ tool }: { tool: ToolKey }) => (
-  <svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="text-teal"><path d={P[tool]} /></svg>
+  <svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="text-action"><path d={P[tool]} /></svg>
 );

@@ -9,8 +9,8 @@ export function Wizard({ step, total, title, children, error, onBack, onNext, ne
   useEffect(() => { if (shown.current !== step) { shown.current = step; top.current?.focus({ preventScroll: true }); top.current?.scrollIntoView({ block: "center" }); } }, [step]);
   return (
     <div className="card md:p-8">
-      <p className="text-sm text-bark">{t("business.step", { n: step + 1, total })}</p>
-      <div aria-hidden="true" className="my-3 h-1.5 overflow-hidden rounded-full bg-sand"><div className="h-full bg-teal transition-[width]" style={{ width: `${((step + 1) / total) * 100}%` }} /></div>
+      <p className="text-sm text-muted">{t("business.step", { n: step + 1, total })}</p>
+      <div aria-hidden="true" className="my-3 h-1.5 overflow-hidden rounded-full bg-track"><div className="h-full bg-action transition-[width]" style={{ width: `${((step + 1) / total) * 100}%` }} /></div>
       <h2 ref={top} tabIndex={-1} className="text-2xl outline-none">{title}</h2>
       {children}
       <div className="mt-6"><Failure error={error ?? null} /></div>

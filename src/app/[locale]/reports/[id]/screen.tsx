@@ -30,11 +30,11 @@ export function ReportScreen({ id }: { id: string }) {
         {!report.owned && (signedIn ? <button type="button" className="btn btn-secondary" onClick={() => api(`/reports/${id}/claim`, { body: {}, token: tokenFor(id) }).then(() => { forgetToken(id); setClaimed(true); return load(); }).catch((e) => setError(asFailure(e)))}>{t("report.claim")}</button> : <Link className="btn btn-secondary" href={`/sign-in?next=/reports/${id}`}>{t("report.signInToSave")}</Link>)}
         <Link className="btn btn-secondary" href={report.kind === "business" ? `/tools/${tool.slug}?from=${id}` : `/tools/${tool.slug}`}>{t(report.kind === "business" ? "business.editAnswers" : "report.rerun")}</Link>
         <button type="button" className="btn btn-danger" onClick={() => { if (confirm(t("report.deleteConfirm"))) api(`/reports/${id}`, { method: "DELETE", body: {}, token: tokenFor(id) }).then(() => { forgetToken(id); router.push("/tools"); }).catch((e) => setError(asFailure(e))); }}>{t("common.delete")}</button>
-        <p className="text-sm text-bark">{t("report.expires", { date: kit.date(report.expiresAt, true) })}</p>
+        <p className="text-sm text-muted">{t("report.expires", { date: kit.date(report.expiresAt, true) })}</p>
       </div>
       <Failure error={error} />{claimed && <Alert tone="ok">{t("report.claimed")}</Alert>}
       <ReportView doc={doc} />
-      <div className="border-t border-line pt-8"><h2 className="text-xl">{t("home.serviceTitle")}</h2><p className="mt-1 text-bark">{t("home.serviceBody")}</p><Link className="btn btn-secondary mt-4" href={`/contact?report=${id}`}>{t("report.consult")}</Link></div>
+      <div className="border-t border-line pt-8"><h2 className="text-xl">{t("home.serviceTitle")}</h2><p className="mt-1 text-muted">{t("home.serviceBody")}</p><Link className="btn btn-secondary mt-4" href={`/contact?report=${id}`}>{t("report.consult")}</Link></div>
     </div>
   );
 }

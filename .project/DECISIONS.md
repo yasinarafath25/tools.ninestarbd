@@ -16,3 +16,4 @@
 | D13 | Scans and prints use separate queue lanes. | Under load, PDFs waited minutes behind scans. |
 | D14 | ESLint 9 and TypeScript 6.0 are pinned. | The Next.js lint preset does not support newer majors yet. |
 | D15 | Sign-up tells people when an email already has an account. | Clearer for users; attempts are rate limited. Can be made neutral once email confirmation is on. |
+| D16 | Replaces D02: the toolkit uses the palette of ninestarbd.com (bottle green, small red touches) instead of the one in document 04. | Owner decision, 2026-12-29. The tools become a section of that site. |

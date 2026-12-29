@@ -17,5 +17,5 @@ const DEMOS: Record<ToolKey, (k: Kit) => Block> = {
 };
 export async function Demo({ tool }: { tool: ToolKey }) {
   const t = await getTranslations("tools"), k = makeKit((await getLocale()) as Locale, await getMessages());
-  return <section aria-labelledby="demo" className="mt-14"><h2 id="demo" className="text-xl">{t("exampleTitle")}</h2><p className="mb-4 mt-1"><strong className="rounded border border-amber bg-straw px-2 py-0.5">{t("demo")}</strong> <span className="text-bark">{t("demoNote")}</span></p><div className="rd"><BlockView b={DEMOS[tool](k)} /></div></section>;
+  return <section aria-labelledby="demo" className="mt-14"><h2 id="demo" className="text-xl">{t("exampleTitle")}</h2><p className="mb-4 mt-1"><strong className="rounded border border-warn bg-warn-tint px-2 py-0.5">{t("demo")}</strong> <span className="text-muted">{t("demoNote")}</span></p><div className="rd"><BlockView b={DEMOS[tool](k)} /></div></section>;
 }

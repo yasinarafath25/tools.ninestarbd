@@ -8,7 +8,7 @@ Status: **not deployed**. Phase 10 waits for the owner. Nothing below has been r
 4. The business questions and recommendation rules.
 5. Privacy and terms text, and the retention periods, after legal review.
 6. Supabase project; Redis only if BullMQ is wanted; PageSpeed key is optional.
-7. Colors: the documents ask for cream, chocolate and teal, while ninestarbd.com is now bottle green and red.
+7. Colors: decided on 2026-12-29, the green of ninestarbd.com.
 
 ## First deployment
 1. Create separate staging and production Supabase projects with email confirmation on, and a **private** bucket named as in `STORAGE_BUCKET`.
