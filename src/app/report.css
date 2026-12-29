@@ -8,7 +8,7 @@
 .rd p { margin: 4px 0; white-space: pre-wrap; }
 .rd-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px 24px; margin: 16px 0 0; }
 .rd-meta dt { color: #66574b; font-size: .875rem; } .rd-meta dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
-.rd-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.rd-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 12px; }
 .rd-stat { background: #fffdf9; border: 1px solid #d9cebc; border-radius: 12px; padding: 16px; break-inside: avoid; }
 .rd-stat b { display: block; font-size: 1.6rem; line-height: 1.3; font-weight: 700; } .rd-stat.is-na b { font-size: 1rem; color: #66574b; font-weight: 600; }
 .rd-stat span { color: #66574b; font-size: .875rem; }

@@ -16,7 +16,7 @@ const styles = () => (css ??= [
   face("NST", "@fontsource-variable/noto-sans-bengali", "noto-sans-bengali-bengali-wght-normal.woff2", "U+0964-0965,U+0980-09FF,U+200C-200D,U+25CC"),
   face("NST", "@fontsource-variable/noto-sans-arabic", "noto-sans-arabic-arabic-wght-normal.woff2", "U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF"),
   readFileSync(path.resolve("src/app/report.css"), "utf8"),
-  `body{margin:0;font:10.5pt/1.55 "NST",sans-serif;background:#fff} html:lang(bn) body,html:lang(ar) body{line-height:1.75} *{box-sizing:border-box} dl,dd{margin:0} .rd h1,.rd h2,.rd h3{line-height:1.35} .rd-stats{grid-template-columns:repeat(4,1fr)}`,
+  `body{margin:0;font:10.5pt/1.55 "NST",sans-serif;background:#fff} html:lang(bn) body,html:lang(ar) body{line-height:1.75} *{box-sizing:border-box} dl,dd{margin:0} .rd h1,.rd h2,.rd h3{line-height:1.35}`,
 ].join("\n"));
 
 let browser: Promise<Browser> | undefined;

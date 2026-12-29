@@ -28,10 +28,10 @@ A phase may start only when every task of the phase it depends on is `[x]` and i
 - [x] 04.3 Wizard, report, quote CTA
 - [x] 04.4 Rounding and snapshot tests — C04 C05
 ## 05 Competitor Analyzer (depends on 04) — A01-A05
-- [ ] 05.1 Reuse scan engine and quotas — A01 A02 N04
-- [ ] 05.2 Aggregation and comparison — A03
-- [ ] 05.3 UI and PDF — A05
-- [ ] 05.4 Partial failure and authorization tests — A04
+- [x] 05.1 Reuse scan engine and quotas — A01 A02 N04
+- [x] 05.2 Aggregation and comparison — A03
+- [x] 05.3 UI and PDF — A05
+- [x] 05.4 Partial failure and authorization tests — A04
 ## 06 Proposal Generator (depends on 05) — P01-P06
 - [ ] 06.1 Clients and drafts — P01
 - [ ] 06.2 Owned snapshot import and totals — P02 P03

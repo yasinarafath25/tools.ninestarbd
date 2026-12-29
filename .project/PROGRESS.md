@@ -19,3 +19,7 @@
 - 2026-12-29T00:27:59.109Z **04.2 done** (HEAD 292360c): Integer minor units, BigInt FX, explicit rounding; hand-calculated case and 36 option/currency combinations add up
 - 2026-12-29T00:27:59.304Z **04.3 done** (HEAD 292360c): Wizard, estimate report and PDF in EN/BN/AR; quote request links to contact (form in 07.1)
 - 2026-12-29T00:27:59.495Z **04.4 done** (HEAD 292360c): Old estimates unchanged after rate and FX changes; missing rate or FX gives no estimate
+- 2026-12-29T00:36:29.154Z **05.1 done** (HEAD cb05417): Shares the scan engine; one quota unit per address, all or nothing
+- 2026-12-29T00:36:29.370Z **05.2 done** (HEAD cb05417): Same engine/profile/unit only; direction, ties, missing values and noise margins tested
+- 2026-12-29T00:36:29.584Z **05.3 done** (HEAD cb05417): Report and PDF with per-site provenance in EN/BN/AR
+- 2026-12-29T00:36:29.822Z **05.4 done** (HEAD cb05417): One failed site keeps the rest; stale results rescanned; other users denied
