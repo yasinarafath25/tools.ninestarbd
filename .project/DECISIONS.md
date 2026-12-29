@@ -17,3 +17,6 @@
 | D14 | ESLint 9 and TypeScript 6.0 are pinned. | The Next.js lint preset does not support newer majors yet. |
 | D15 | Sign-up tells people when an email already has an account. | Clearer for users; attempts are rate limited. Can be made neutral once email confirmation is on. |
 | D16 | Replaces D02: the toolkit uses the palette of ninestarbd.com (bottle green, small red touches) instead of the one in document 04. | Owner decision, 2026-12-29. The tools become a section of that site. |
+| D17 | First release runs on Vercel without a worker. | Vercel cannot keep a browser running; the owner has not chosen a worker host. Cleanup runs from a daily cron instead. |
+| D18 | On Vercel the web app connects as the Supabase `postgres` user through the transaction pooler and drops to `authenticated` or `service_role` in every transaction. | Simplest safe setup for the owner. Separate login roles remain documented in RUNBOOK. |
+| D19 | The GitHub repository must be private before the first push. | It was public on 2026-12-30; the code, plan and pricing logic are the owner's business. |

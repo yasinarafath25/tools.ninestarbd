@@ -6,6 +6,8 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { Shell } from "@/components/shell";
 import { dirOf, routing } from "@/i18n/routing";
+import { FeatureProvider } from "@/lib/client/features";
+import { env } from "@/lib/env";
 import { siteUrl } from "@/lib/seo";
 import "../globals.css";
 
@@ -17,5 +19,5 @@ export default async function Layout({ children, params }: { children: ReactNode
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   await headers(); // The CSP nonce is per request, so pages are rendered per request.
-  return <html lang={locale} dir={dirOf(locale)}><body><NextIntlClientProvider><Shell portfolio={process.env.PORTFOLIO_URL}>{children}</Shell></NextIntlClientProvider></body></html>;
+  return <html lang={locale} dir={dirOf(locale)}><body><NextIntlClientProvider><FeatureProvider worker={env().WORKER_ENABLED}><Shell portfolio={process.env.PORTFOLIO_URL}>{children}</Shell></FeatureProvider></NextIntlClientProvider></body></html>;
 }

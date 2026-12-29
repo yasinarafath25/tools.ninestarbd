@@ -5,7 +5,7 @@ import { POST as assess } from "@/app/api/v1/business-assessments/route";
 import { POST } from "@/app/api/v1/estimates/route";
 import { GET as pricing } from "@/app/api/v1/pricing/route";
 import { GET as getReport } from "@/app/api/v1/reports/[id]/route";
-import { DEFAULT_RATE_CARD } from "@/features/cost-calculator/default-rates";
+import { DEFAULT_RATE_CARD, RATE_CARD_VERSION } from "@/features/cost-calculator/default-rates";
 import { closePool } from "@/lib/db";
 import { seedDev } from "../../scripts/seed-dev";
 import { call } from "./helpers";
@@ -25,11 +25,11 @@ it("gives no estimate and no pricing without a published rate card or a rate for
 });
 it("rejects incompatible features with a field error", async () => { const r = await call(POST, { body: { ...body, features: ["pos"] } }); expect(r.status).toBe(400); expect(r.error?.fieldErrors?.features).toContain("pos"); });
 it("keeps an old estimate unchanged after prices and exchange rates change (C04)", async () => {
-  const first = (await call<Made>(POST, { body })).data, before = await read(first); expect(before.rateCard).toMatchObject({ version: "2026.12-provisional", ownerApproved: false }); expect(before.fx).toMatchObject({ rate: "122" });
+  const first = (await call<Made>(POST, { body })).data, before = await read(first); expect(before.rateCard).toMatchObject({ version: RATE_CARD_VERSION, ownerApproved: false }); expect(before.fx).toMatchObject({ rate: "125.34" });
   await admin.query("update rate_cards set status='archived' where status='published'");
-  await admin.query("insert into rate_cards (version, base_currency, config_json, status, published_at) values ('v2','USD',$1,'published',now())", [JSON.stringify({ ...DEFAULT_RATE_CARD, hourlyRateMinor: { low: 2400, high: 4000 } })]);
-  await admin.query("insert into fx_rates (base, quote, decimal_rate, effective_at, source_label) values ('USD','BDT',244,now(),'t'),('USD','BDT',999,now() + interval '1 day','future')");
-  const second = await read((await call<Made>(POST, { body })).data); expect(second.fx?.rate).toBe("244"); expect(second.total.low).toBe(before.total.low * 4); expect(await read(first)).toEqual(before);
+  await admin.query("insert into rate_cards (version, base_currency, config_json, status, published_at) values ('v2','USD',$1,'published',now())", [JSON.stringify({ ...DEFAULT_RATE_CARD, hourlyRateMinor: { low: 2000, high: 16000 } })]);
+  await admin.query("insert into fx_rates (base, quote, decimal_rate, effective_at, source_label) values ('USD','BDT',250.68,now(),'t'),('USD','BDT',999,now() + interval '1 day','future')");
+  const second = await read((await call<Made>(POST, { body })).data); expect(second.fx?.rate).toBe("250.68"); expect(second.total.low / before.total.low).toBeCloseTo(4, 3); expect(await read(first)).toEqual(before);
 });
 it("prices business suggestions in the region's currency", async () => {
   const r = await read((await call<Made>(assess, { body: { industry: "retail", region: "bangladesh", locale: "en", answers: Object.fromEntries(QUESTION_IDS.map((q) => [q, 0])) } })).data); expect(r.recommendations.length).toBeGreaterThan(3); for (const x of r.recommendations) expect(x.estimate?.currency).toBe("BDT");

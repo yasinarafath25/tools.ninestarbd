@@ -2,7 +2,8 @@ import { getTranslations } from "next-intl/server";
 import { ToolIcon } from "@/components/tool-icon";
 import { Link } from "@/i18n/routing";
 import { pageMeta } from "@/lib/seo";
-import { TOOLS } from "@/lib/tools";
+import { env } from "@/lib/env";
+import { NEEDS_WORKER, TOOLS } from "@/lib/tools";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const t = await getTranslations();
@@ -15,13 +16,13 @@ export default async function Home() {
       <section className="wrap py-14 md:py-24">
         <h1 className="max-w-4xl text-4xl md:text-6xl">{t("home.title")}</h1>
         <p className="mt-6 max-w-2xl text-lg text-muted md:text-xl">{t("home.lead")}</p>
-        <div className="mt-8 flex flex-wrap gap-3"><Link className="btn btn-primary" href="/tools/website-auditor">{t("home.ctaPrimary")}</Link><Link className="btn btn-secondary" href="/tools">{t("home.ctaSecondary")}</Link></div>
+        <div className="mt-8 flex flex-wrap gap-3">{env().WORKER_ENABLED && <Link className="btn btn-primary" href="/tools/website-auditor">{t("home.ctaPrimary")}</Link>}<Link className={`btn ${env().WORKER_ENABLED ? "btn-secondary" : "btn-primary"}`} href="/tools">{t("home.ctaSecondary")}</Link></div>
       </section>
       <section className="border-y border-line bg-paper py-14"><div className="wrap">
         <h2 className="text-2xl md:text-3xl">{t("home.toolsTitle")}</h2>
         <ul className="mt-6 divide-y divide-line">{TOOLS.map(({ key, slug }) => (
           <li key={key} className="grid items-center gap-x-6 gap-y-2 py-6 md:grid-cols-[32px_1fr_2fr_auto]">
-            <ToolIcon tool={key} /><h3 className="text-xl">{t(`tools.${key}.name`)}</h3><p className="text-muted">{t(`tools.${key}.short`)}</p>
+            <ToolIcon tool={key} /><h3 className="text-xl">{t(`tools.${key}.name`)}</h3><p className="text-muted">{t(`tools.${key}.short`)}{!env().WORKER_ENABLED && NEEDS_WORKER.includes(key) && <strong className="block text-ink">{t("tools.soon")}</strong>}</p>
             <Link className="btn btn-quiet justify-self-start" href={`/tools/${slug}`}>{t("tools.open")}<span className="sr-only">: {t(`tools.${key}.name`)}</span></Link>
           </li>))}</ul>
       </div></section>

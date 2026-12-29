@@ -25,7 +25,7 @@ export function ReportScreen({ id }: { id: string }) {
   const tool = TOOLS.find((x) => x.key === TOOL[report.kind])!;
   return (
     <div className="grid gap-8">
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="no-print flex flex-wrap items-center gap-3">
         <PdfButton path={`/reports/${id}/pdf`} token={tokenFor(id)} />
         {!report.owned && (signedIn ? <button type="button" className="btn btn-secondary" onClick={() => api(`/reports/${id}/claim`, { body: {}, token: tokenFor(id) }).then(() => { forgetToken(id); setClaimed(true); return load(); }).catch((e) => setError(asFailure(e)))}>{t("report.claim")}</button> : <Link className="btn btn-secondary" href={`/sign-in?next=/reports/${id}`}>{t("report.signInToSave")}</Link>)}
         <Link className="btn btn-secondary" href={report.kind === "business" ? `/tools/${tool.slug}?from=${id}` : `/tools/${tool.slug}`}>{t(report.kind === "business" ? "business.editAnswers" : "report.rerun")}</Link>
@@ -34,7 +34,7 @@ export function ReportScreen({ id }: { id: string }) {
       </div>
       <Failure error={error} />{claimed && <Alert tone="ok">{t("report.claimed")}</Alert>}
       <ReportView doc={doc} />
-      <div className="border-t border-line pt-8"><h2 className="text-xl">{t("home.serviceTitle")}</h2><p className="mt-1 text-muted">{t("home.serviceBody")}</p><Link className="btn btn-secondary mt-4" href={`/contact?report=${id}`}>{t("report.consult")}</Link></div>
+      <div className="no-print border-t border-line pt-8"><h2 className="text-xl">{t("home.serviceTitle")}</h2><p className="mt-1 text-muted">{t("home.serviceBody")}</p><Link className="btn btn-secondary mt-4" href={`/contact?report=${id}`}>{t("report.consult")}</Link></div>
     </div>
   );
 }

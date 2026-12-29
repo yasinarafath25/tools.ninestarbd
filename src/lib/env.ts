@@ -13,6 +13,9 @@ const Base = z.object({
   QUEUE_DRIVER: z.enum(["postgres", "bullmq"]).default("postgres"), REDIS_URL: optional,
   PAGESPEED_API_KEY: optional, CHROME_PATH: optional, TRUSTED_IP_HEADER: optional,
   SCANS_PER_HOUR_ANONYMOUS: int(3, 1, 10_000), SCANS_PER_HOUR_USER: int(10, 1, 10_000),
+  /** `false` when the site runs without a worker: scans close and reports are printed by the visitor's browser. */
+  WORKER_ENABLED: z.enum(["true", "false", ""]).default("true").transform((v) => v !== "false"),
+  DATABASE_CA_CERT: optional, CRON_SECRET: optional,
   SCAN_CONCURRENCY: int(2, 1, 16),
   RETENTION_LEAD_DAYS: int(365, 1, 3650), RETENTION_LOG_DAYS: int(30, 1, 3650),
   SCAN_FIXTURE_MAP: optional,
@@ -23,7 +26,8 @@ export function parseEnv(source: Record<string, string | undefined>): Env {
   const parsed = Base.superRefine((e, ctx) => {
     const need = (k: keyof Env) => { if (!e[k]) ctx.addIssue({ code: "custom", path: [k], message: `required when APP_ENV=${e.APP_ENV}` }); };
     if (e.APP_ENV !== "local") {
-      (["SUPABASE_URL", "SUPABASE_PUBLISHABLE_KEY", "SUPABASE_SECRET_KEY", "TRUSTED_IP_HEADER"] as const).forEach(need);
+      (["SUPABASE_URL", "SUPABASE_PUBLISHABLE_KEY", "SUPABASE_SECRET_KEY", "TRUSTED_IP_HEADER", "DATABASE_CA_CERT"] as const).forEach(need);
+      if (!e.WORKER_ENABLED) need("CRON_SECRET"); // otherwise nothing would delete expired data
       if (!e.APP_URL.startsWith("https://")) ctx.addIssue({ code: "custom", path: ["APP_URL"], message: "must use https" });
       if (e.SCAN_FIXTURE_MAP) ctx.addIssue({ code: "custom", path: ["SCAN_FIXTURE_MAP"], message: "fixtures are allowed only locally" });
     }

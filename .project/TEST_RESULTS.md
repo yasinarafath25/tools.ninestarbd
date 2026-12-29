@@ -22,3 +22,5 @@ Every row is a command that was actually run.
 | 2026-12-29T20:58:36.464Z | `node scripts/verify.mjs (green palette)` | 1 | lint, typecheck, unit 158, integration 72, build passed; e2e stack blocked by an orphaned database from an interrupted run, fixed with per-run folders | b3d0bc8 |
 | 2026-12-29T20:58:36.678Z | `npx playwright test` | 1 | 39 passed, 2 comparison tests hit the 140 s limit with 6 workers while the owner's dev server was running | b3d0bc8 |
 | 2026-12-29T20:58:36.971Z | `E2E_WORKERS=2 npx playwright test competitor` | 0 | 4 passed, 37 s per comparison; default workers lowered to 4 | b3d0bc8 |
+| 2026-12-29T21:30:43.999Z | `unit, integration, typecheck, lint` | 0 | 159 + 76 passed, including the Supabase setup file run without superuser rights | ff91182 |
+| 2026-12-29T21:30:44.458Z | `E2E_WORKERS=3 npx playwright test` | 0 | 41 passed; pages without a worker also checked with axe and printed | ff91182 |

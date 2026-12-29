@@ -50,4 +50,4 @@ export const metrics = () => asService(async (tx) => ({
   returning: (await tx.one<{ n: number }>("select count(*)::int as n from (select owner_id from public.reports where owner_id is not null group by 1 having count(distinct created_at::date) > 1) x"))!.n,
 }));
 export const listAudit = (u: string) => asUser(u, async (tx) => ({ items: await tx.query(`select id, action, target_type as "targetType", actor_id as "actorId", created_at as "createdAt" from public.audit_events order by id desc limit 50`) }));
-export const listStaff = () => asService(async (tx) => ({ items: await tx.query(`select s.user_id as id, s.role, coalesce(nullif(p.display_name,''), u.email) as name from public.staff_members s join auth.users u on u.id=s.user_id left join public.profiles p on p.user_id=s.user_id where s.active order by 3`) }));
+export const listStaff = () => asService(async (tx) => ({ items: await tx.query("select * from public.staff_directory()") }));

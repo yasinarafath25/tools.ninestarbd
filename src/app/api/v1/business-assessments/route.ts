@@ -15,8 +15,8 @@ export const POST = route({ auth: "optional", idempotent: true, body: BusinessRe
   const rules = row && BusinessRules.safeParse(row.config_json);
   if (!rules?.success) throw new ApiError("RULES_UNAVAILABLE");
   const a = assess(rules.data, input);
-  const currency = CURRENCY_FOR[input.region] ?? "USD", card = await publishedCard(tx);
-  const fx = card && currency !== card.baseCurrency ? await latestFx(tx, card.baseCurrency, currency) : null;
+  const card = await publishedCard(tx), local = CURRENCY_FOR[input.region] ?? "USD";
+  const fx = card && local !== card.baseCurrency ? await latestFx(tx, card.baseCurrency, local) : null, currency = fx ? local : card?.baseCurrency ?? local; // no rate: show the base currency
   const result = BusinessResult.parse({ ...a, rulesVersion: row!.version, answers: input.answers, limitations: ["self_reported", "equal_weights"], recommendations: priceSolutions(a.recommendations, rules.data, card, fx, currency) });
   return { previousReportId, kind: "business", schemaVersion: 1, engineVersion: row!.version, sourceType: "self_reported", status: "succeeded", title: input.industry, input, result };
 }));

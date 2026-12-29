@@ -1,5 +1,6 @@
 import pg from "pg";
 import { env } from "@/lib/env";
+import { poolOptions, TIMEOUTS } from "./options";
 
 pg.types.setTypeParser(pg.types.builtins.INT8, (v) => {
   const n = Number(v);
@@ -14,7 +15,7 @@ export interface Tx {
   one<T extends object = Row>(sql: string, params?: unknown[]): Promise<T | null>;
 }
 const g = globalThis as unknown as { nstPool?: pg.Pool };
-const pool = () => (g.nstPool ??= new pg.Pool({ connectionString: env().DATABASE_URL, max: 10, connectionTimeoutMillis: 5000, statement_timeout: 15_000, idle_in_transaction_session_timeout: 15_000 }));
+const pool = () => (g.nstPool ??= new pg.Pool({ ...poolOptions(env().DATABASE_URL, env().DATABASE_CA_CERT), max: 5, connectionTimeoutMillis: 5000 }));
 
 export const wrap = (c: pg.ClientBase): Tx => ({
   query: async <T extends object>(sql: string, params?: unknown[]) => (await c.query(sql, params)).rows as T[],
@@ -25,6 +26,7 @@ async function run<T>(role: "authenticated" | "service_role", userId: string | n
   const c = await pool().connect();
   try {
     await c.query("begin");
+    await c.query(TIMEOUTS);
     await c.query(`set local role ${role}`);
     await c.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify(userId ? { sub: userId, role } : { role })]);
     const out = await fn(wrap(c));

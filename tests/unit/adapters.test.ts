@@ -48,6 +48,10 @@ it("env: names the missing variables without printing values", () => {
   expect(() => parseEnv({ ...base, APP_ENV: "local", QUEUE_DRIVER: "bullmq" })).toThrow(/REDIS_URL/);
   expect(() => parseEnv({ ...base, APP_ENV: "staging", SCAN_FIXTURE_MAP: "{}" })).toThrow(/SCAN_FIXTURE_MAP/);
 });
+it("env: a hosted site without a worker still has to clean up", () => {
+  const base = { APP_ENV: "production", APP_URL: "https://x.example", TOKEN_HASH_SECRET: "s".repeat(32), SUPABASE_URL: "u", SUPABASE_PUBLISHABLE_KEY: "p", SUPABASE_SECRET_KEY: "k", TRUSTED_IP_HEADER: "x-real-ip", DATABASE_CA_CERT: "c" };
+  expect(parseEnv(base).WORKER_ENABLED).toBe(true); expect(() => parseEnv({ ...base, WORKER_ENABLED: "false" })).toThrow(/CRON_SECRET/); expect(() => parseEnv({ ...base, DATABASE_CA_CERT: "" })).toThrow(/DATABASE_CA_CERT/);
+});
 it("logs redact personal data and tokens", () => { expect(redact({ email: "a", accessToken: "b", jobId: "c" })).toEqual({ email: "[redacted]", accessToken: "[redacted]", jobId: "c" }); });
 it("signed file links expire and cannot be moved to another file", () => {
   const q = new URL(signFile("a", 0), "http://x").searchParams, exp = q.get("exp"), sig = q.get("sig");

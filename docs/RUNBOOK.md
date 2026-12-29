@@ -1,14 +1,19 @@
 # Release and operations runbook
 Status: **not deployed**. Phase 10 waits for the owner. Nothing below has been run against a hosted environment.
 
-## Decisions needed from the owner
-1. Hosting for the web app and for the worker, and a monthly budget. The worker needs a container host with about 2 GB of memory for two scans at a time.
-2. Address: a subdomain such as `tools.ninestarbd.com`, or only a link from the existing site.
-3. Real hourly rates, hours, contingency and exchange rates (Admin, Rate cards). Unapproved cards are refused outside local use.
-4. The business questions and recommendation rules.
-5. Privacy and terms text, and the retention periods, after legal review.
-6. Supabase project; Redis only if BullMQ is wanted; PageSpeed key is optional.
-7. Colors: decided on 2026-12-29, the green of ninestarbd.com.
+## Owner decisions
+| Topic | State |
+|---|---|
+| Address | `tools.ninestarbd.com` (2026-12-30) |
+| Web hosting | Vercel (2026-12-30) |
+| Worker hosting | Open. Until then `WORKER_ENABLED=false`: Website Auditor and Competitor Analyzer say "opening soon" and reports are printed by the browser |
+| Tools | Free for everyone |
+| Hourly rate | USD 10 to 80. Hours per item and contingency still need the owner's look, then approval in Admin |
+| Exchange rate | USD to BDT only, 125.34 dated 2026-12-28; update in Admin |
+| Terms | To be added to the terms page of ninestarbd.com; text awaits approval |
+| Colors | Green of ninestarbd.com |
+
+The short path without a worker is in `SETUP_BN.md`. The steps below are the full version with separate database roles.
 
 ## First deployment
 1. Create separate staging and production Supabase projects with email confirmation on, and a **private** bucket named as in `STORAGE_BUCKET`.

@@ -1,9 +1,12 @@
 import type { Currency, RateCardConfig } from "@contracts";
-export const RATE_CARD_VERSION = "2026.12-provisional";
+export const RATE_CARD_VERSION = "2026.12-owner";
 export const RATE_CARD_CURRENCY: Currency = "USD";
-/** PROVISIONAL planning figures written by the developer, not prices from Nine Star Technologies. The owner must replace or approve them. */
+/**
+ * Hourly rates: given by the owner on 2026-12-30. Everything else (hours per item, contingency, weekly capacity) is still a
+ * developer estimate, so the card is seeded without owner approval.
+ */
 export const DEFAULT_RATE_CARD: RateCardConfig = {
-  hourlyRateMinor: { low: 1200, high: 2000 }, contingencyBps: { low: 1000, high: 2000 }, weeklyCapacityHours: 60,
+  hourlyRateMinor: { low: 1000, high: 8000 }, contingencyBps: { low: 1000, high: 2000 }, weeklyCapacityHours: 60,
   base: { website: { low: 24, high: 40 }, ecommerce: { low: 60, high: 100 }, mobile: { low: 80, high: 130 }, custom: { low: 70, high: 120 } },
   features: {
     cms: { hours: { low: 12, high: 24 }, projectTypes: ["website", "ecommerce", "custom"] }, blog: { hours: { low: 6, high: 12 }, projectTypes: ["website", "ecommerce"], requires: ["cms"] },
@@ -20,7 +23,5 @@ export const DEFAULT_RATE_CARD: RateCardConfig = {
   design: { template: { low: 6, high: 12 }, custom: { low: 24, high: 44 }, premium: { low: 48, high: 90 } }, complexityBps: { simple: 8500, standard: 10000, complex: 14000 },
   maintenanceMonthly: { basic: { low: 3, high: 6 }, active: { low: 10, high: 20 } },
 };
-export const PROVISIONAL_FX = [
-  { base: "USD", quote: "BDT", rate: "122", source: "Provisional value entered for development; owner must confirm" },
-  { base: "USD", quote: "IQD", rate: "1310", source: "Provisional value entered for development; owner must confirm" },
-] as const;
+/** Currencies offered besides the base currency. The owner asked for taka only. */
+export const DEFAULT_FX = [{ base: "USD", quote: "BDT", rate: "125.34", effectiveAt: "2026-12-28T00:00:00Z", source: "Bangladesh Bank interbank average for 28 December 2026, as reported by the press" }] as const;

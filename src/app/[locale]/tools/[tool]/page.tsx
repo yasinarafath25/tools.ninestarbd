@@ -4,8 +4,9 @@ import { Demo } from "@/features/demo";
 import { TOOL_PANELS } from "@/features/panels";
 import { Link } from "@/i18n/routing";
 import { pageMeta } from "@/lib/seo";
-import { TOOLS } from "@/lib/tools";
-import { PageTitle } from "@/components/ui";
+import { env } from "@/lib/env";
+import { NEEDS_WORKER, TOOLS } from "@/lib/tools";
+import { Alert, PageTitle } from "@/components/ui";
 
 type Props = { params: Promise<{ locale: string; tool: string }> };
 const find = (slug: string) => TOOLS.find((x) => x.slug === slug) ?? notFound();
@@ -18,7 +19,7 @@ export default async function ToolPage({ params }: Props) {
   const Panel = TOOL_PANELS[key];
   return (
     <div className="wrap"><PageTitle title={t(`${key}.name`)} lead={t(`${key}.purpose`)} />
-      <Panel />
+      {env().WORKER_ENABLED || !NEEDS_WORKER.includes(key) ? <Panel /> : <Alert tone="notice"><strong>{t("soon")}.</strong> {t("soonText")}</Alert>}
       <Demo tool={key} />
       <div className="mt-14 grid gap-10 md:grid-cols-[2fr_1fr]">
         <section><h2 className="text-xl">{t("faq")}</h2>{(["1", "2"] as const).map((n) => <details key={n} className="border-b border-line"><summary className="min-h-11 py-3 font-semibold">{t(`${key}.q${n}`)}</summary><p className="pb-4 text-muted">{t(`${key}.a${n}`)}</p></details>)}

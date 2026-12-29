@@ -2,11 +2,13 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { api, rememberToken } from "@/lib/client/api";
+import { useWorker } from "@/lib/client/features";
 import { waitForJob } from "./job-progress";
 
-export function PdfButton({ path, token }: { path: string; token?: string }) {
-  const t = useTranslations("report"), locale = useLocale(), [state, setState] = useState<"idle" | "busy" | "failed">("idle"), stop = useRef<AbortController | null>(null);
+export function PdfButton({ path, token, onPrint }: { path: string; token?: string; onPrint?: () => void }) {
+  const worker = useWorker(), t = useTranslations("report"), locale = useLocale(), [state, setState] = useState<"idle" | "busy" | "failed">("idle"), stop = useRef<AbortController | null>(null);
   useEffect(() => () => stop.current?.abort(), []);
+  if (!worker) return <button type="button" className="btn btn-primary" onClick={() => { onPrint?.(); setTimeout(() => window.print(), 50); }}>{t("print")}</button>;
   async function go() {
     setState("busy"); const c = (stop.current = new AbortController());
     try {
