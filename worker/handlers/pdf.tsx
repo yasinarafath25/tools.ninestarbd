@@ -1,5 +1,7 @@
 import { randomUUID } from "node:crypto";
-import type { Locale } from "@contracts";
+import type { Currency, Locale, ProposalContent } from "@contracts";
+import { proposalDoc } from "@/features/proposal/doc";
+import { totals } from "@/features/proposal/totals";
 import { buildDoc } from "@/features/docs";
 import { messagesFor } from "@/i18n/messages";
 import type { Tx } from "@/lib/db";
@@ -28,5 +30,16 @@ export const reportPdfHandler: Handler = {
     if (!row) throw new JobError("REPORT_GONE");
     const k = makeKit(locale, messagesFor(locale)), doc = buildDoc(k, toView(row));
     return storePdf(job, await renderPdf(<ReportView doc={doc} />, { locale, title: doc.title }), "report_id", reportId, locale, row.expires_at);
+  },
+};
+/** Prints one published revision. Drafts are never printed. */
+export const revisionPdfHandler: Handler = {
+  deadlineMs: () => 60_000,
+  async run(job) {
+    const { revisionId, locale } = job.input_json as { revisionId: string; locale: Locale };
+    const r = await tx((t) => t.one<{ title: string; name: string; company: string; revision_no: number; content_json: ProposalContent; currency: Currency; published_at: string }>("select p.title, c.name, c.company, r.revision_no, r.content_json, r.currency, r.published_at from public.proposal_revisions r join public.proposals p on p.id=r.proposal_id join public.clients c on c.id=p.client_id where r.id=$1 and r.state='published'", [revisionId]));
+    if (!r) throw new JobError("REPORT_GONE");
+    const doc = proposalDoc(makeKit(locale, messagesFor(locale)), { title: r.title, client: r, revisionNo: r.revision_no, publishedAt: r.published_at, currency: r.currency, content: r.content_json, totals: totals(r.content_json.pricing) });
+    return storePdf(job, await renderPdf(<ReportView doc={doc} />, { locale, title: doc.title }), "revision_id", revisionId, locale, new Date(Date.now() + 180 * 86_400_000).toISOString());
   },
 };

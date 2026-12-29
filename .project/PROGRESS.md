@@ -23,3 +23,8 @@
 - 2026-12-29T00:36:29.370Z **05.2 done** (HEAD cb05417): Same engine/profile/unit only; direction, ties, missing values and noise margins tested
 - 2026-12-29T00:36:29.584Z **05.3 done** (HEAD cb05417): Report and PDF with per-site provenance in EN/BN/AR
 - 2026-12-29T00:36:29.822Z **05.4 done** (HEAD cb05417): One failed site keeps the rest; stale results rescanned; other users denied
+- 2026-12-29T00:49:00.389Z **06.1 done** (HEAD c7369aa): Client and draft CRUD; other users get 404 on every route; concurrent saves give one 200 and one 409
+- 2026-12-29T00:49:00.574Z **06.2 done** (HEAD c7369aa): Owned reports only; snapshot survives report deletion; totals computed on the server
+- 2026-12-29T00:49:00.759Z **06.3 done** (HEAD c7369aa): Published revisions immutable in API and database trigger; PDF tied to a revision, drafts refused
+- 2026-12-29T00:49:00.939Z **06.4 done** (HEAD c7369aa): Hashed tokens, expiry, revoke, noindex, one acceptance per link under concurrency
+- 2026-12-29T00:49:01.123Z **06.5 done** (HEAD c7369aa): Isolation and immutability tests at RLS and API level

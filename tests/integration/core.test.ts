@@ -52,7 +52,8 @@ describe("sessions", () => {
   });
   it("deletes an account only with its password, together with its data", async () => {
     const u = await newUser();
-    await admin.query("insert into clients (owner_id,name) values ($1,'c')", [u.id]);
+    const client = (await admin.query("insert into clients (owner_id,name) values ($1,'c') returning id", [u.id])).rows[0].id;
+    await admin.query("insert into proposals (owner_id,client_id,title) values ($1,$2,'p')", [u.id, client]);
     expect((await call(deleteMe, { method: "DELETE", cookie: u.cookie, body: { password: "nope", confirm: true } })).status).toBe(401);
     expect((await call(deleteMe, { method: "DELETE", cookie: u.cookie, body: { password: u.password, confirm: true } })).status).toBe(200);
     expect((await admin.query("select 1 from clients where owner_id=$1", [u.id])).rowCount).toBe(0);

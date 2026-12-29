@@ -1,9 +1,9 @@
 {
-  "phase": 5,
-  "task": "05.4",
+  "phase": 6,
+  "task": "06.5",
   "status": "done",
-  "lastVerifiedCommit": "cb05417",
-  "nextAction": "06.1 clients and drafts",
+  "lastVerifiedCommit": "c7369aa",
+  "nextAction": "07.1 lead form",
   "blocked": [],
   "completed": [
     "00.1",
@@ -29,7 +29,12 @@
     "05.1",
     "05.2",
     "05.3",
-    "05.4"
+    "05.4",
+    "06.1",
+    "06.2",
+    "06.3",
+    "06.4",
+    "06.5"
   ],
-  "updatedAt": "2026-12-29T00:36:29.822Z"
+  "updatedAt": "2026-12-29T00:49:01.123Z"
 }

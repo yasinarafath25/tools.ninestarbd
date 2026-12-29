@@ -1,0 +1,6 @@
+import { emptyContent } from "./totals";
+/** Starting text only. Seeded as drafts; an admin publishes or replaces them. */
+export const DEFAULT_TEMPLATES = [
+  { version: "website-en-1", config: { ...emptyContent(), name: "Website project", problem: "Describe what the client needs in two or three sentences.", scope: ["Page structure and design", "Development and content entry", "Testing on phones and computers"], deliverables: ["Published website", "Editor access and a short guide"], exclusions: ["Hosting and domain fees", "Text writing and photography"], milestones: [{ title: "Design agreed", weeks: 1 }, { title: "Website ready for review", weeks: 3 }, { title: "Launch", weeks: 1 }], paymentTerms: "Agree the payment schedule with the client and write it here." } },
+  { version: "website-bn-1", config: { ...emptyContent(), name: "ওয়েবসাইট প্রকল্প", problem: "ক্লায়েন্টের কী দরকার দুই-তিন বাক্যে লিখুন।", scope: ["পেজের কাঠামো ও ডিজাইন", "ডেভেলপমেন্ট ও কনটেন্ট বসানো", "ফোন ও কম্পিউটারে পরীক্ষা"], deliverables: ["প্রকাশিত ওয়েবসাইট", "সম্পাদনার অ্যাকসেস ও সংক্ষিপ্ত নির্দেশিকা"], exclusions: ["হোস্টিং ও ডোমেইন ফি", "লেখা ও ছবি তোলা"], milestones: [{ title: "ডিজাইন চূড়ান্ত", weeks: 1 }, { title: "ওয়েবসাইট দেখার জন্য প্রস্তুত", weeks: 3 }, { title: "প্রকাশ", weeks: 1 }], paymentTerms: "ক্লায়েন্টের সঙ্গে পেমেন্টের সময়সূচি ঠিক করে এখানে লিখুন।" } },
+];

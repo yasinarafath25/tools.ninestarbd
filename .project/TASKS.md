@@ -33,11 +33,11 @@ A phase may start only when every task of the phase it depends on is `[x]` and i
 - [x] 05.3 UI and PDF — A05
 - [x] 05.4 Partial failure and authorization tests — A04
 ## 06 Proposal Generator (depends on 05) — P01-P06
-- [ ] 06.1 Clients and drafts — P01
-- [ ] 06.2 Owned snapshot import and totals — P02 P03
-- [ ] 06.3 Revision publishing and PDF — P04
-- [ ] 06.4 Share, revoke, accept — P05 P06
-- [ ] 06.5 Isolation and immutability tests — P01 P04
+- [x] 06.1 Clients and drafts — P01
+- [x] 06.2 Owned snapshot import and totals — P02 P03
+- [x] 06.3 Revision publishing and PDF — P04
+- [x] 06.4 Share, revoke, accept — P05 P06
+- [x] 06.5 Isolation and immutability tests — P01 P04
 ## 07 Leads and admin (depends on 06) — S07 S08
 - [ ] 07.1 Consent form and lead lifecycle — S07
 - [ ] 07.2 Staff roles, assignment, notes — S08

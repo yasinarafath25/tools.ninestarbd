@@ -119,7 +119,7 @@ create table public.proposals (
   client_id uuid not null, title text not null check (length(title) between 1 and 200),
   status text not null default 'draft' check (status in ('draft','published','accepted')),
   created_at timestamptz not null default now(), updated_at timestamptz not null default now(),
-  foreign key (client_id, owner_id) references public.clients (id, owner_id) on delete restrict);
+  foreign key (client_id, owner_id) references public.clients (id, owner_id) on delete no action);
 create index proposals_owner on public.proposals (owner_id, updated_at desc);
 create index proposals_client on public.proposals (client_id);
 
