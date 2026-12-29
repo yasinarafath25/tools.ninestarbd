@@ -9,7 +9,7 @@ type Site = (path: string, res: ServerResponse, host: string, req: IncomingMessa
 
 export const SITES: Record<string, Site> = {
   good: (p, res, host) => (p === "/robots.txt" ? res.writeHead(200, { "content-type": "text/plain" }).end("User-agent: *\nAllow: /") : p === "/" || /^\/(a|b)$/.test(p)
-    ? ok(res, page(goodHead(host), `<main><h1>Riverside Bakery</h1><h2>Today</h2><img src="/p.gif" alt="Loaves on a shelf" width="10" height="10"><p>Fresh bread daily.</p><a href="/a">Bread we bake</a> <a href="/b">Where to find us</a></main>`), SECURE)
+    ? ok(res, page(goodHead(host), `<main><h1>Riverside Bakery</h1><h2>Today</h2><img src="/p.gif" alt="Loaves on a shelf" width="10" height="10"><p>Fresh bread daily.</p><a href="/a">Bread we bake</a> <a href="/b">Where to find us</a> <a href="/cdn-cgi/l/email-protection#0a1b">[email protected]</a></main>`), SECURE)
     : p === "/p.gif" ? res.writeHead(200, { "content-type": "image/gif" }).end(PIXEL) : ok(res, "missing", {}, 404)),
   rival: (p, res) => (p === "/" || p === "/menu" ? ok(res, page(`<title>Hill Bakery</title><meta name="viewport" content="width=device-width">`, `<h1>Hill Bakery</h1><img src="/x.gif" width="9" height="9"><a href="/menu">Menu</a>`), { "x-content-type-options": "nosniff" }) : p === "/x.gif" ? res.writeHead(200, { "content-type": "image/gif" }).end(PIXEL) : ok(res, "missing", {}, 404)),
   poor: (p, res) => (p === "/" ? ok(res, page("", `<h3>Welcome</h3><img src="/x.gif"><img src="/y.gif" alt=""><a href="/gone">Old page</a><a href="/error">Report</a><a href="/private">Staff</a><a href="mailto:x@y.z">Mail</a>`, ""))

@@ -142,7 +142,8 @@ async function checkLinks(hrefs: string[], base: URL, egress: Egress, signal: Ab
   const seen = new Map<string, URL>();
   for (const h of hrefs) {
     let u: URL; try { u = new URL(h, base); } catch { continue; }
-    if (u.origin !== base.origin || u.username) continue;
+    // Cloudflare swaps these placeholders for real addresses in the browser; opened directly they answer 404.
+    if (u.origin !== base.origin || u.username || u.pathname.startsWith("/cdn-cgi/")) continue;
     const c = checkUrl(u.toString(), (x) => egress.allowHost(x)); // drops the fragment
     if (c.ok && c.url.toString() !== base.toString() && allowed(c.url)) seen.set(c.url.toString(), c.url);
   }
