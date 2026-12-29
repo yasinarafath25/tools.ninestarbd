@@ -1,7 +1,7 @@
 import type { Block, Cell, ReportDoc } from "./types";
 
 const Td = ({ c }: { c: Cell }) => <td className={c.na ? "is-na" : c.best ? "is-best num" : "num"}><bdi>{c.text}</bdi></td>;
-function BlockView({ b }: { b: Block }) {
+export function BlockView({ b }: { b: Block }) {
   switch (b.type) {
     case "text": return <p>{b.text}</p>;
     case "list": return <ul>{b.items.map((x, i) => <li key={i}>{x}</li>)}</ul>;

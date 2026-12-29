@@ -14,3 +14,7 @@ Every row is a command that was actually run.
 | 2026-12-29T00:36:28.980Z | `npx vitest run --project unit competitor` | 0 | 8 passed after adding variation margins to the comparison | cb05417 |
 | 2026-12-29T00:49:00.252Z | `node scripts/verify.mjs` | 0 | lint, typecheck, unit 156, integration 55, build, e2e 34 passed | c7369aa |
 | 2026-12-29T00:57:19.801Z | `node scripts/verify.mjs` | 0 | lint, typecheck, unit 156, integration 66, build, e2e 37 passed | a8778e8 |
+| 2026-12-29T01:13:46.571Z | `node scripts/verify.mjs` | 1 | unit 158, integration 72, lint, build, e2e 41 passed; typecheck failed on generated dev files removed by the parallel build | cf997f3 |
+| 2026-12-29T01:13:46.730Z | `npm run typecheck and next build side by side, after a dev run` | 0 | Fixed: separate typecheck config without generated files | cf997f3 |
+| 2026-12-29T01:13:46.882Z | `npx tsx scripts/ops-drill.ts` | 0 | p95 64-273 ms at 20 callers; killed worker recovered on attempt 2; backup and restore checksums match | cf997f3 |
+| 2026-12-29T01:13:47.028Z | `npm audit --audit-level=high; npm run scan:secrets` | 0 | 0 vulnerabilities; no secrets in 292 files | cf997f3 |

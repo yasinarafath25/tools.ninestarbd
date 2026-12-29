@@ -16,7 +16,7 @@ const only = process.argv.slice(2);
 // Side by side needs memory. On a busy machine the same checks run one after another.
 const roomy = freemem() > 2.5e9; if (!roomy) process.env.E2E_WORKERS ??= "2";
 console.log(`free memory ${(freemem() / 1e9).toFixed(1)} GB: running ${roomy ? "in parallel" : "one at a time"}`);
-const checks = [["lint", [bin.eslint, ".", "--max-warnings", "0"]], ["typecheck", [bin.tsc, "--noEmit"]], ["unit", [bin.vitest, "run", "--project", "unit"]], ["integration", [bin.vitest, "run", "--project", "integration"]], ["build", [bin.next, "build"]]];
+const checks = [["lint", [bin.eslint, ".", "--max-warnings", "0"]], ["typecheck", [bin.tsc, "-p", "tsconfig.check.json", "--noEmit"]], ["unit", [bin.vitest, "run", "--project", "unit"]], ["integration", [bin.vitest, "run", "--project", "integration"]], ["build", [bin.next, "build"]]];
 const first = [];
 if (roomy) first.push(...(await Promise.all(checks.map(([n, a]) => run(n, a))))); else for (const [n, a] of checks) first.push(await run(n, a));
 const e2e = first[4] ? await run("e2e", [bin.pw, "test", ...only]) : false;

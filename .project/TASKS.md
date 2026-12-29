@@ -44,10 +44,10 @@ A phase may start only when every task of the phase it depends on is `[x]` and i
 - [x] 07.3 Publish pricing, rules, templates — S08
 - [x] 07.4 Aggregate analytics, export, audit — S08
 ## 08 Integration (depends on 07) — S01-S09
-- [ ] 08.1 Dashboard, history, claim, delete — S03 S09
-- [ ] 08.2 Cross-tool imports — P02
-- [ ] 08.3 Locale, PDF, SEO — S02 S06
-- [ ] 08.4 Privacy retention and error flows — S09 N06 N08
+- [x] 08.1 Dashboard, history, claim, delete — S03 S09
+- [x] 08.2 Cross-tool imports — P02
+- [x] 08.3 Locale, PDF, SEO — S02 S06
+- [x] 08.4 Privacy retention and error flows — S09 N06 N08
 ## 09 QA and security (depends on 08) — all, N01-N08
 - [ ] 09.1 Full requirement traceability
 - [ ] 09.2 SSRF, RLS, CSRF, XSS, rate limit, share tests — N05

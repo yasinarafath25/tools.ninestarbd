@@ -1,0 +1,1 @@
+{ "extends": "./tsconfig.json", "include": ["next-env.d.ts", "packages", "scripts", "src", "tests", "worker", "*.ts"], "exclude": ["node_modules", ".local", ".next"] }

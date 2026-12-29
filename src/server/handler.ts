@@ -47,7 +47,9 @@ async function readBody(req: NextRequest): Promise<unknown> {
     if (size > MAX_BODY) throw new ApiError("PAYLOAD_TOO_LARGE");
     chunks.push(c);
   }
-  try { return JSON.parse(Buffer.concat(chunks).toString("utf8")); } catch { throw new ApiError("VALIDATION", { _: "json" }); }
+  const raw = Buffer.concat(chunks).toString("utf8");
+  if (/\\u0000/i.test(raw)) throw new ApiError("VALIDATION", { _: "null_character" }); // PostgreSQL text cannot hold it
+  try { return JSON.parse(raw); } catch { throw new ApiError("VALIDATION", { _: "json" }); }
 }
 
 export function route<B = undefined>(opts: Options<B>, fn: Handler<B>) {
@@ -68,6 +70,7 @@ export function route<B = undefined>(opts: Options<B>, fn: Handler<B>) {
       }
       const ip = ipKey(clientIp(req));
       if (opts.limit) { const l = opts.limit; await asService((tx) => consume(tx, `${l.name}:${ip}`, l.max, l.window)); }
+      if (user && req.method !== "GET") { const id = user.id; await asService((tx) => consume(tx, `write:${id}`, 600, 3600)); }
       let body = undefined as B;
       if (opts.body) { const p = opts.body.safeParse(await readBody(req)); if (!p.success) throw fromZod(p.error); body = p.data; }
       const token = req.headers.get("x-report-token");

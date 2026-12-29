@@ -11,3 +11,8 @@
 | D08 | Provisional prices, FX rates and legal copy are labelled provisional; production refuses rate cards the owner has not approved. | PRD and TRD require owner approval before public release. |
 | D09 | Live scans during development target only ninestarbd.com, the owner's site. | W06 allows live smoke only on owned or authorized domains. |
 | D10 | The toolkit is added as a new section beside what already exists; nothing existing is removed or changed. Built standalone with a configurable base URL, then joined by link or approved subdomain. | Owner instruction, 2026-12-29: everything that exists stays, these tools are added new. Joining the live site still needs approval. |
+| D11 | Website audits always measure afresh; only the Competitor Analyzer reuses results up to 24 hours old, and labels them. | Someone who has just fixed a page needs the new result. Quotas limit the load. |
+| D12 | Small lab differences count as equal in comparisons. | A single lab sample varies from run to run, so tiny gaps are not findings. |
+| D13 | Scans and prints use separate queue lanes. | Under load, PDFs waited minutes behind scans. |
+| D14 | ESLint 9 and TypeScript 6.0 are pinned. | The Next.js lint preset does not support newer majors yet. |
+| D15 | Sign-up tells people when an email already has an account. | Clearer for users; attempts are rate limited. Can be made neutral once email confirmation is on. |

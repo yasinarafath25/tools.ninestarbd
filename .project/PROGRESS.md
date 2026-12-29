@@ -32,3 +32,7 @@
 - 2026-12-29T00:57:20.147Z **07.2 done** (HEAD a8778e8): Admin and support roles enforced in handler and RLS; assignment limits support access; notes; deactivation is immediate
 - 2026-12-29T00:57:20.337Z **07.3 done** (HEAD a8778e8): Rate cards (form), rules and templates (validated JSON), FX; stale-version check, publish freezes
 - 2026-12-29T00:57:20.519Z **07.4 done** (HEAD a8778e8): Counts without personal data; CSV export admin-only, formula-safe and audited
+- 2026-12-29T01:13:47.178Z **08.1 done** (HEAD cf997f3): Overview, history, estimates, settings, claim, delete and account deletion, in three languages
+- 2026-12-29T01:13:47.397Z **08.2 done** (HEAD cf997f3): Reports and estimates import into proposals; calculator engine prices business suggestions
+- 2026-12-29T01:13:47.607Z **08.3 done** (HEAD cf997f3): PDFs per language, hreflang, canonical, sitemap, noindex on private pages
+- 2026-12-29T01:13:47.829Z **08.4 done** (HEAD cf997f3): Retention and orphan files tested; every error code has text in three languages
