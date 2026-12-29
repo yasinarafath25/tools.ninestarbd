@@ -6,7 +6,7 @@ for (const [locale, x] of Object.entries(L)) test(`${locale}: choices to estimat
   await page.goto(`/${locale}/tools/cost-calculator`); await page.getByLabel(x.type, { exact: true }).check(); await page.getByRole("button", { name: x.next }).click();
   await page.getByLabel(x.feature, { exact: true }).check(); await expect(page.getByLabel(x.dep, { exact: true })).toBeChecked(); await checkPage(page); await page.getByRole("button", { name: x.next }).click();
   await checkPage(page); await page.getByRole("button", { name: x.next }).click(); await checkPage(page); await page.getByRole("button", { name: x.see }).click();
-  await expect(page).toHaveURL(/\/reports\//); await expect(page.getByRole("heading", { name: x.total })).toBeVisible(); await checkPage(page);
+  await expect(page).toHaveURL(/\/reports\//); await expect(page.locator(".rd-plaque").getByText(x.total)).toBeVisible(); await checkPage(page);
   mkdirSync(".local/pdf", { recursive: true }); writeFileSync(`.local/pdf/estimate-${locale}.pdf`, await savePdf(page, x.pdf));
 });
 test("removing a feature removes what depends on it, and an app needs a phone platform", async ({ page }) => {

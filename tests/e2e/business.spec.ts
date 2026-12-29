@@ -12,7 +12,7 @@ for (const [locale, x] of Object.entries(L)) test(`${locale}: questionnaire to r
   await page.getByLabel(x.industry).selectOption("retail"); await page.getByLabel(x.region).selectOption("bangladesh"); await page.getByRole("button", { name: x.next }).click();
   for (let d = 0; d < 8; d++) { for (let q = 0; q < 3; q++) await page.getByRole("group").nth(q).getByLabel(d === 3 ? x.na : x.level, { exact: true }).check(); if (d === 0) await checkPage(page); await page.getByRole("button", { name: x.next }).click(); }
   await checkPage(page); await page.getByRole("button", { name: x.show }).click();
-  await expect(page).toHaveURL(/\/reports\//); await expect(page.getByRole("heading", { name: x.score })).toBeVisible(); await checkPage(page);
+  await expect(page).toHaveURL(/\/reports\//); await expect(page.locator(".rd-head").getByText(x.score)).toBeVisible(); await checkPage(page);
   mkdirSync(".local/pdf", { recursive: true }); writeFileSync(`.local/pdf/business-${locale}.pdf`, await savePdf(page, x.pdf));
   const first = page.url(); await page.getByRole("link", { name: x.edit }).click(); await expect(page.getByLabel(x.industry)).toHaveValue("retail");
   for (let i = 0; i < 9; i++) await page.getByRole("button", { name: x.next }).click(); await page.getByRole("button", { name: x.show }).click(); await expect(page).toHaveURL(/\/reports\//); expect(page.url()).not.toBe(first);

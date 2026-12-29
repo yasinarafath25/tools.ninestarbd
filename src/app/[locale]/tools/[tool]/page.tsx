@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Demo } from "@/features/demo";
+import { ToolGem } from "@/components/tool-icon";
 import { TOOL_PANELS } from "@/features/panels";
 import { Link } from "@/i18n/routing";
 import { pageMeta } from "@/lib/seo";
@@ -18,7 +19,7 @@ export default async function ToolPage({ params }: Props) {
   const { key } = find((await params).tool), t = await getTranslations("tools");
   const Panel = TOOL_PANELS[key];
   return (
-    <div className="wrap"><PageTitle title={t(`${key}.name`)} lead={t(`${key}.purpose`)} />
+    <div className="wrap"><div className="flex flex-wrap items-center gap-x-6 pt-10 md:flex-nowrap md:pt-14"><ToolGem tool={key} /><div className="[&>div]:pt-4! md:[&>div]:pt-0!"><PageTitle title={t(`${key}.name`)} lead={t(`${key}.purpose`)} /></div></div>
       {env().WORKER_ENABLED || !NEEDS_WORKER.includes(key) ? <Panel /> : <Alert tone="notice"><strong>{t("soon")}.</strong> {t("soonText")}</Alert>}
       <Demo tool={key} />
       <div className="mt-14 grid gap-10 md:grid-cols-[2fr_1fr]">

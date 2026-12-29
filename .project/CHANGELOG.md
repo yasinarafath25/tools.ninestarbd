@@ -7,3 +7,4 @@
 - Staff area: leads, rate cards, exchange rates, rules, templates, job health, usage.
 - Dashboard, retention, OpenAPI description, operations drills and runbook.
 - Palette of ninestarbd.com applied to pages and PDFs (D16).
+- New look: tool card buttons, home page, and graphical reports on web, phone and PDF.

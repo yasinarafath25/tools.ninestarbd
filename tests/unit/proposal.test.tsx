@@ -36,7 +36,7 @@ it("editor form names every field that needs attention", () => {
   expect(readForm({ ...f, milestones: [], lines: [{ label: "a", quantity: "1", unit: "1" }], discountType: "amount", discount: "5" })).toEqual({ bad: ["discount"] });
 });
 it.each(LOCALES)("document renders in %s and escapes what people typed", (l) => {
-  const content: ProposalContent = { ...emptyContent(), problem: "<script>x</script>", scope: ["<b>"], deliverables: ["d"], exclusions: ["e"], milestones: [{ title: "m", weeks: 2 }], pricing: pricing({ discount: { type: "percent", bps: 1000 }, tax: { label: "", bps: 1500 } }), paymentTerms: "p", validUntil: "2026-12-31" };
+  const content: ProposalContent = { ...emptyContent(), problem: "<script>x</script>", scope: ["<mark>typed</mark>"], deliverables: ["d"], exclusions: ["e"], milestones: [{ title: "m", weeks: 2 }], pricing: pricing({ discount: { type: "percent", bps: 1000 }, tax: { label: "", bps: 1500 } }), paymentTerms: "p", validUntil: "2026-12-31" };
   const html = renderToStaticMarkup(<ReportView doc={proposalDoc(makeKit(l, messagesFor(l)), { title: "<i>T</i>", client: { name: "N", company: "" }, revisionNo: 1, publishedAt: null, currency: "IQD", content, totals: totals(content.pricing) })} />);
-  expect(html).not.toMatch(/<script|<b>|<i>/); expect(html).toContain("IQD");
+  expect(html).not.toMatch(/<script|<mark>|<i>/); expect(html).toContain("IQD");
 });

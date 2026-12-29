@@ -90,3 +90,10 @@ it("readHtml ignores svg titles and strips direction overrides", () => {
   const f = readHtml(`<svg><title>icon</title></svg><title>A\u202Eb</title><h1>One <img alt="two"></h1><meta name=robots content="NOINDEX">`);
   expect(f).toMatchObject({ title: "A b", robots: "noindex" }); expect(f.headings[0]!.text).toBe("One two");
 });
+it("charts never show a value that was not measured", async () => {
+  const s = await scan("good", { lab: async () => ({ ok: false, reason: "timeout" }) }), k = makeKit("en", messagesFor("en")), base = { id: "x", kind: "website" as const, title: "t", status: "partial" as const, sourceType: "demo" as const, schemaVersion: 1, engineVersion: "e", createdAt: "2026-01-01T00:00:00.000Z", expiresAt: "2026-01-02T00:00:00.000Z", previousReportId: null, input: {} };
+  const doc = buildDoc(k, { ...base, result: { ...s, findings: findingsFor(s.metrics), limitations: [], cached: false, rulesVersion: "r" } }), charts = doc.sections.flatMap((x) => x.blocks).flatMap((b) => (b.type === "chart" ? [b.chart] : []));
+  const gauges = charts.find((c) => c.type === "gauges")!, meters = charts.find((c) => c.type === "meters")!; if (gauges.type !== "gauges" || meters.type !== "meters") throw new Error("missing charts");
+  expect(gauges.items.map((g) => [g.value, g.text, g.level, g.status])).toEqual(Array(4).fill([null, "–", "none", "Ran out of time"])); expect(meters.rows.filter((r) => r.label !== "Server response time").every((r) => r.value === null && r.level === "none")).toBe(true);
+  if (doc.hero?.type !== "donut") throw new Error("missing hero"); expect(doc.hero.slices.reduce((n, x) => n + x.value, 0)).toBe(findingsFor(s.metrics).length);
+});

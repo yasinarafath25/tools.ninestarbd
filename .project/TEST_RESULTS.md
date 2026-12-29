@@ -24,3 +24,4 @@ Every row is a command that was actually run.
 | 2026-12-29T20:58:36.971Z | `E2E_WORKERS=2 npx playwright test competitor` | 0 | 4 passed, 37 s per comparison; default workers lowered to 4 | b3d0bc8 |
 | 2026-12-29T21:30:43.999Z | `unit, integration, typecheck, lint` | 0 | 159 + 76 passed, including the Supabase setup file run without superuser rights | ff91182 |
 | 2026-12-29T21:30:44.458Z | `E2E_WORKERS=3 npx playwright test` | 0 | 41 passed; pages without a worker also checked with axe and printed | ff91182 |
+| 2026-12-29T23:19:49.781Z | `lint, typecheck, unit, integration, build, e2e` | 0 | 160 + 76 + 41 passed after the redesign; axe clean, no overflow at 360/768/1440; found and fixed a narrow-phone overflow in the proposal preview | 321ab22 |

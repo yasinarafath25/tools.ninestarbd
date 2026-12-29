@@ -6,6 +6,7 @@ const P: Record<ToolKey, string> = {
   competitor: "M16 5v22M10 27h12M6 10h20M6 10l-3 8h6zM26 10l-3 8h6z",
   proposal: "M8 4h12l5 5v19H8zM20 4v5h5M12 14h9M12 18h9M12 23l2 1.5 3-3",
 };
-export const ToolIcon = ({ tool }: { tool: ToolKey }) => (
-  <svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="text-action"><path d={P[tool]} /></svg>
+/** A raised, jewel-colored tile. Each tool keeps its own color everywhere. */
+export const ToolGem = ({ tool }: { tool: ToolKey }) => (
+  <span className={`gem gem-${tool}`} aria-hidden="true"><svg viewBox="0 0 32 32" width="34" height="34" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={P[tool]} /></svg></span>
 );
