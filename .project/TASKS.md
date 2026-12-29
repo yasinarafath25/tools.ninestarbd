@@ -55,8 +55,8 @@ A phase may start only when every task of the phase it depends on is `[x]` and i
 - [x] 09.4 Load, queue recovery, backup and restore — N03 N07
 - [x] 09.5 Dependency and secret scan — N05
 ## 10 Release (depends on 09 and owner approval)
-- [ ] 10.1 Owner approval: hosting, domain, pricing, legal copy, credentials, budget
-- [ ] 10.2 Staging smoke and migration plan
-- [ ] 10.3 Approved production deploy
-- [ ] 10.4 Smoke, monitoring, rollback readiness
-- [ ] 10.5 Runbook and final handoff
+- [!] 10.1 Owner approval: hosting, domain, pricing, legal copy, credentials, budget
+- [!] 10.2 Staging smoke and migration plan
+- [!] 10.3 Approved production deploy
+- [!] 10.4 Smoke, monitoring, rollback readiness
+- [x] 10.5 Runbook and final handoff

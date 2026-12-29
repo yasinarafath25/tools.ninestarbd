@@ -1,10 +1,27 @@
 {
-  "phase": 9,
-  "task": "09.5",
+  "phase": 10,
+  "task": "10.5",
   "status": "done",
-  "lastVerifiedCommit": "8cfd315",
-  "nextAction": "10.1 owner decisions",
-  "blocked": [],
+  "lastVerifiedCommit": "7ce1411",
+  "nextAction": "Owner answers the seven decisions in docs/RUNBOOK.md",
+  "blocked": [
+    {
+      "task": "10.1",
+      "cause": "Awaiting owner approval: hosting, domain, pricing, legal copy, credentials, budget"
+    },
+    {
+      "task": "10.2",
+      "cause": "Awaiting owner approval: hosting, domain, pricing, legal copy, credentials, budget"
+    },
+    {
+      "task": "10.3",
+      "cause": "Awaiting owner approval: hosting, domain, pricing, legal copy, credentials, budget"
+    },
+    {
+      "task": "10.4",
+      "cause": "Awaiting owner approval: hosting, domain, pricing, legal copy, credentials, budget"
+    }
+  ],
   "completed": [
     "00.1",
     "00.2",
@@ -47,7 +64,8 @@
     "09.2",
     "09.3",
     "09.4",
-    "09.5"
+    "09.5",
+    "10.5"
   ],
-  "updatedAt": "2026-12-29T01:13:50.291Z"
+  "updatedAt": "2026-12-29T01:13:52.109Z"
 }

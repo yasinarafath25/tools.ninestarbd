@@ -1,6 +1,8 @@
 # Session handoff
-- Current phase/task: phase 08 gate passed; next is phase 09, QA and security
-- Completed: see PROJECT_STATE.json
-- Unresolved: see BLOCKERS.md
-- Environment: none needed locally; `npm run dev` starts database, web and worker. Verify with `npm run verify`
-- Next action: phase 09, QA and security
+- Phases 00 to 09 passed. Phase 10 is BLOCKED awaiting the owner.
+- Last verified commit: 7ce1411
+- Verify: `npm run verify`, `npx tsx scripts/ops-drill.ts`. Run locally: `npm run dev`.
+- Unverified parts: docs/TRACEABILITY.md, last section.
+- Environment (names only): see .env.example; none needed locally.
+- Existing sites were not touched (D10).
+- Next action: owner decisions in docs/RUNBOOK.md, then 10.2 staging.

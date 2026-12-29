@@ -41,3 +41,8 @@
 - 2026-12-29T01:13:49.886Z **09.3 done** (HEAD 8cfd315): axe WCAG 2.2 AA rules clean on all page types at 360/768/1440; keyboard tests; no assistive-technology session yet
 - 2026-12-29T01:13:50.090Z **09.4 done** (HEAD 8cfd315): Latency, queue recovery, backup and restore drills on this computer; hosted staging does not exist yet (part of 10.2)
 - 2026-12-29T01:13:50.291Z **09.5 done** (HEAD 8cfd315): 0 known vulnerabilities, no secrets found
+- 2026-12-29T01:13:51.191Z **10.1 blocked** (HEAD 7ce1411): Awaiting owner approval: hosting, domain, pricing, legal copy, credentials, budget
+- 2026-12-29T01:13:51.351Z **10.2 blocked** (HEAD 7ce1411): Awaiting owner approval: hosting, domain, pricing, legal copy, credentials, budget
+- 2026-12-29T01:13:51.513Z **10.3 blocked** (HEAD 7ce1411): Awaiting owner approval: hosting, domain, pricing, legal copy, credentials, budget
+- 2026-12-29T01:13:51.943Z **10.4 blocked** (HEAD 7ce1411): Awaiting owner approval: hosting, domain, pricing, legal copy, credentials, budget
+- 2026-12-29T01:13:52.109Z **10.5 done** (HEAD 7ce1411): README, RUNBOOK and handoff written; to be updated with real hosting details after deployment
