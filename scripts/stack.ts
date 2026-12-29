@@ -24,7 +24,7 @@ writeFileSync(`.local/${mode}.json`, JSON.stringify({ admin: pg.admin, url: env.
 if (existsSync("scripts/seed-dev.ts")) await (await import("./seed-dev")).seedDev(pg.admin);
 const children: ChildProcess[] = [];
 const run = (args: string[]) => { const c = spawn(process.execPath, args, { env, stdio: ["ignore", "inherit", "inherit", "ipc"] }); children.push(c); return c; };
-run(["node_modules/next/dist/bin/next", mode === "e2e" ? "start" : "dev", "-p", String(port)]);
+run(["node_modules/next/dist/bin/next", mode === "e2e" ? "start" : "dev", "-p", String(port), "-H", "localhost"]);
 const worker = run(["--import", "tsx", "worker/main.ts"]);
 console.log(`\nNST toolkit (${mode}): ${env.APP_URL}\n`);
 let closing = false;

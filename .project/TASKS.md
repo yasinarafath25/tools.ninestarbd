@@ -12,11 +12,11 @@ A phase may start only when every task of the phase it depends on is `[x]` and i
 - [x] 01.3 Locales, design system, navigation
 - [x] 01.4 Queue and outbox, rate limits, error contracts, CI
 ## 02 Website Auditor (depends on 01) — W01-W06 S04 S05 S06 N03
-- [ ] 02.1 Isolated egress and adversarial SSRF tests — W01
-- [ ] 02.2 HTTP checks — W02 W06
-- [ ] 02.3 Lighthouse adapter and bounded link checks — W02 W03
-- [ ] 02.4 Findings, report UI, PDF — W04 S04 S06
-- [ ] 02.5 Cancel, partial, retry, live authorized smoke — W05 W06
+- [x] 02.1 Isolated egress and adversarial SSRF tests — W01
+- [x] 02.2 HTTP checks — W02 W06
+- [x] 02.3 Lighthouse adapter and bounded link checks — W02 W03
+- [x] 02.4 Findings, report UI, PDF — W04 S04 S06
+- [x] 02.5 Cancel, partial, retry, live authorized smoke — W05 W06
 ## 03 Business Auditor (depends on 02) — B01-B05
 - [ ] 03.1 Versioned questionnaire and rules — B01 B03
 - [ ] 03.2 Scoring and coverage — B02

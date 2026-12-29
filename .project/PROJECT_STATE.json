@@ -1,9 +1,9 @@
 {
-  "phase": 1,
-  "task": "01.4",
+  "phase": 2,
+  "task": "02.5",
   "status": "done",
-  "lastVerifiedCommit": "4a6cca0",
-  "nextAction": "02.1 isolated egress and SSRF tests",
+  "lastVerifiedCommit": "cda9164",
+  "nextAction": "03.1 questionnaire and rules",
   "blocked": [],
   "completed": [
     "00.1",
@@ -12,7 +12,12 @@
     "01.2",
     "01.1",
     "01.3",
-    "01.4"
+    "01.4",
+    "02.1",
+    "02.2",
+    "02.3",
+    "02.4",
+    "02.5"
   ],
-  "updatedAt": "2026-12-28T23:48:25.362Z"
+  "updatedAt": "2026-12-29T00:05:12.158Z"
 }

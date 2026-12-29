@@ -6,3 +6,8 @@
 - 2026-12-28T23:48:25.012Z **01.1 done** (HEAD 4a6cca0): Next.js 16 app, tsx worker and Zod contracts build and typecheck
 - 2026-12-28T23:48:25.182Z **01.3 done** (HEAD 4a6cca0): EN/BN/AR shell: axe WCAG 2.2 AA clean and no overflow at 360/768/1440 on 11 pages per locale
 - 2026-12-28T23:48:25.362Z **01.4 done** (HEAD 4a6cca0): Outbox, atomic claim, fencing, retry, reconcile, cancel, rate limit and error envelope tested on PostgreSQL; CI file written but never executed (no remote). BullMQ transport written, UNVERIFIED (no Redis)
+- 2026-12-29T00:05:11.448Z **02.1 done** (HEAD cda9164): 90 adversarial unit tests: IP/URL policy, rebinding, redirects, proxy, plus a real-browser canary probe that also proves it detects an unsafe browser
+- 2026-12-29T00:05:11.628Z **02.2 done** (HEAD cda9164): HTTP, TLS, HTML and header checks against fixtures: missing title, redirects, 403, 503, robots, non-HTML, size, timeout
+- 2026-12-29T00:05:11.803Z **02.3 done** (HEAD cda9164): Local Lighthouse through verified proxy; PageSpeed adapter contract-tested, no key available; links capped at 20 with concurrency 2
+- 2026-12-29T00:05:11.982Z **02.4 done** (HEAD cda9164): 31 deterministic rules, EN/BN/AR report and tagged PDFs rendered and inspected; hostile text escaped
+- 2026-12-29T00:05:12.158Z **02.5 done** (HEAD cda9164): Cancel, timeout, partial and retry tested in queue, API and browser; live smoke on ninestarbd.com
