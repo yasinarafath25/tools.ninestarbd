@@ -24,3 +24,4 @@ test("a site that cannot be opened ends with a reason", async ({ page }) => {
   await expect(page.getByText("robots.txt asks crawlers")).toBeVisible({ timeout: 125_000 });
 });
 test("someone without the token cannot open a report", async ({ page }) => { await page.goto("/en/reports/00000000-0000-4000-8000-000000000000"); await expect(page.getByRole("alert").filter({ hasText: "It may have expired" })).toBeVisible(); });
+test("an address passed from the main website is filled in but not started", async ({ page }) => { await page.goto("/en/tools/website-auditor?url=https%3A%2F%2Fexample.com"); await expect(page.getByLabel("Web address")).toHaveValue("https://example.com"); await expect(page.getByRole("button", { name: "Start the check" })).toBeVisible(); });

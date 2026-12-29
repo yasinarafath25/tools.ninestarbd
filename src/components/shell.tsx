@@ -1,12 +1,10 @@
 import { getTranslations } from "next-intl/server";
+import Image from "next/image";
 import type { ReactNode } from "react";
 import { Link } from "@/i18n/routing";
 import { AccountNav } from "./account-nav";
 import { LocaleSwitch } from "./locale-switch";
 
-const Mark = () => (
-  <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><path fill="#0b6b4e" d="M20 1l4.3 9.6 9.9-3.7-3.7 9.9L40 20l-9.5 3.2 3.7 9.9-9.9-3.7L20 39l-4.3-9.6-9.9 3.7 3.7-9.9L0 20l9.5-3.2-3.7-9.9 9.9 3.7z" /><circle cx="20" cy="20" r="5" fill="#cf2338" /></svg>
-);
 export async function Shell({ children, portfolio }: { children: ReactNode; portfolio?: string }) {
   const t = await getTranslations();
   return (
@@ -14,7 +12,7 @@ export async function Shell({ children, portfolio }: { children: ReactNode; port
       <a href="#main" className="btn btn-primary sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-10">{t("nav.skip")}</a>
       <header className="border-b border-line bg-paper">
         <div className="wrap flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-3">
-          <Link href="/" className="flex min-h-11 items-center gap-3"><Mark /><span className="leading-tight"><span className="block font-display font-bold">{t("brand.name")}</span><span className="block text-sm text-muted">{t("brand.product")}</span></span></Link>
+          <Link href="/" className="flex min-h-11 items-center gap-3"><Image src="/brand/logo-nav.webp" alt="" width={48} height={48} unoptimized className="size-12 object-contain" /><span className="leading-tight"><span className="block font-display font-bold">{t("brand.name")}</span><span className="block text-sm text-muted">{t("brand.product")}</span></span></Link>
           <nav aria-label={t("nav.main")} className="flex flex-wrap items-center gap-x-2 gap-y-2">
             <Link className="btn btn-quiet" href="/tools">{t("nav.tools")}</Link>
             {portfolio && <a className="btn btn-quiet" href={portfolio}>{t("nav.portfolio")}</a>}

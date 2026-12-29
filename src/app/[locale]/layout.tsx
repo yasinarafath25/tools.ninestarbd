@@ -13,7 +13,7 @@ import "../globals.css";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations();
-  return { metadataBase: new URL(siteUrl()), title: { default: `${t("brand.product")} · ${t("brand.name")}`, template: `%s · ${t("brand.name")}` }, description: t("meta.description"), icons: { icon: "/icon.svg" } };
+  return { metadataBase: new URL(siteUrl()), title: { default: `${t("brand.product")} · ${t("brand.name")}`, template: `%s · ${t("brand.name")}` }, description: t("meta.description"), icons: { icon: "/brand/icon-192.png" } };
 }
 export default async function Layout({ children, params }: { children: ReactNode; params: Promise<{ locale: string }> }) {
   const { locale } = await params;
