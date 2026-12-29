@@ -24,16 +24,17 @@ const env: NodeJS.ProcessEnv = {
 };
 writeFileSync(`.local/${mode}.json`, JSON.stringify({ admin: pg.admin, url: env.APP_URL }));
 if (existsSync("scripts/seed-dev.ts")) await (await import("./seed-dev")).seedDev(pg.admin);
+// WORKER_ENABLED=false copies the hosted setup: no worker process, and the web app scans by itself.
+const solo = process.env.WORKER_ENABLED === "false"; if (solo) delete env.WORKER_DATABASE_URL;
 const children: ChildProcess[] = [];
 const run = (args: string[]) => { const c = spawn(process.execPath, args, { env, stdio: ["ignore", "inherit", "inherit", "ipc"] }); children.push(c); return c; };
 run(["node_modules/next/dist/bin/next", mode === "e2e" ? "start" : "dev", "-p", String(port), "-H", "localhost"]);
-const worker = run(["--import", "tsx", "worker/main.ts"]);
+const worker = solo ? null : run(["--import", "tsx", "worker/main.ts"]);
 console.log(`\nNST toolkit (${mode}): ${env.APP_URL}\n`);
 let closing = false;
 async function close(code = 0) {
   if (closing) return; closing = true;
-  if (worker.connected) worker.send("stop");
-  await Promise.race([new Promise((r) => worker.once("exit", r)), new Promise((r) => setTimeout(r, 5000))]);
+  if (worker) { if (worker.connected) worker.send("stop"); await Promise.race([new Promise((r) => worker.once("exit", r)), new Promise((r) => setTimeout(r, 5000))]); }
   for (const c of children) c.kill();
   await fixtures?.stop(); await pg.stop(); if (mode === "e2e") { clear(dbDir); clear(files); } process.exit(code);
 }

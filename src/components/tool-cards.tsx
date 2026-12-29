@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/routing";
-import { env } from "@/lib/env";
+import { scansOpen } from "@/lib/env";
 import { NEEDS_WORKER, TOOLS } from "@/lib/tools";
 import { ToolGem } from "./tool-icon";
 
@@ -9,7 +9,7 @@ export async function ToolCards({ level }: { level: "h2" | "h3" }) {
   const t = await getTranslations("tools"), H = level;
   return (
     <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-6">{TOOLS.map(({ key, slug }, i) => {
-      const soon = !env().WORKER_ENABLED && NEEDS_WORKER.includes(key);
+      const soon = !scansOpen() && NEEDS_WORKER.includes(key);
       return (
         <li key={key} className={`${i < 2 ? "lg:col-span-3" : "lg:col-span-2"} ${i === 4 ? "sm:col-span-2" : ""}`}>
           <Link href={`/tools/${slug}`} className={`tool-card tool-${key}`}>

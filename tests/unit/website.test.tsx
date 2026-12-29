@@ -10,7 +10,7 @@ import type { ReportView as Data } from "@/lib/report/types";
 import { ReportView } from "@/lib/report/view";
 import { defaultEgress, type Egress } from "@worker/scan/egress";
 import { readHtml } from "@worker/scan/html";
-import { type LabProvider, pageSpeed } from "@worker/scan/lighthouse";
+import { type LabProvider, pageSpeed } from "@worker/scan/pagespeed";
 import { scanSite } from "@worker/scan/scan";
 import { fixtureHost, startFixtures } from "../fixtures/sites";
 

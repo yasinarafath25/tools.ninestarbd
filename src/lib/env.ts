@@ -41,4 +41,5 @@ export function parseEnv(source: Record<string, string | undefined>): Env {
 }
 
 let cached: Env | undefined;
+export const scansOpen = () => env().WORKER_ENABLED || !!env().PAGESPEED_API_KEY;
 export const env = (): Env => (cached ??= parseEnv(process.env));

@@ -19,5 +19,5 @@ export default async function Layout({ children, params }: { children: ReactNode
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   await headers(); // The CSP nonce is per request, so pages are rendered per request.
-  return <html lang={locale} dir={dirOf(locale)}><body><NextIntlClientProvider><FeatureProvider worker={env().WORKER_ENABLED}><Shell portfolio={process.env.PORTFOLIO_URL}>{children}</Shell></FeatureProvider></NextIntlClientProvider></body></html>;
+  return <html lang={locale} dir={dirOf(locale)}><body><NextIntlClientProvider><FeatureProvider worker={env().WORKER_ENABLED}><Shell portfolio={process.env.PORTFOLIO_URL || "https://ninestarbd.com"}>{children}</Shell></FeatureProvider></NextIntlClientProvider></body></html>;
 }

@@ -8,3 +8,4 @@
 - Dashboard, retention, OpenAPI description, operations drills and runbook.
 - Palette of ninestarbd.com applied to pages and PDFs (D16).
 - New look: tool card buttons, home page, and graphical reports on web, phone and PDF.
+- Real scans without a worker, demos removed, real check on the home page.

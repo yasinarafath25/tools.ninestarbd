@@ -22,3 +22,5 @@
 | D19 | The GitHub repository must be private before the first push. | It was public on 2026-12-30; the code, plan and pricing logic are the owner's business. |
 | D20 | The repository is public by owner decision (replaces D19). Commit emails use the GitHub noreply address; see COMMIT_MAP.md. | Owner instruction, 2026-12-30, after being told that code and pricing logic become visible. |
 | D21 | Reports open with a dark green cover and use raised rings, bars, meters and donuts; tools are large card buttons with their own jewel color. Depth is decoration only: every shape keeps its true length from zero, all numbers are also text, and unmeasured values stay empty. | Owner request, 2026-12-30: graphical, colorful, premium, with a 3D feel. |
+| D22 | Without a worker, scans run inside the web app after the reply is sent, and Google PageSpeed does the browser measurement (needs PAGESPEED_API_KEY). Replaces the "opening soon" state of D17. | Free, no extra server, all 33 measurements work. PDFs still come from the browser print until a worker exists. |
+| D23 | No demo examples on the site. The home page starts a real check. | Owner request, 2026-12-30. |

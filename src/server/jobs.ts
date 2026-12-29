@@ -1,6 +1,7 @@
 import type { JobKind } from "@contracts";
 import type { Tx } from "@/lib/db";
 import { asService } from "@/lib/db";
+import { env } from "@/lib/env";
 import { anonymousToken, hashToken, signFile } from "@/lib/security/tokens";
 import { ApiError } from "./errors";
 import type { Ctx } from "./handler";
@@ -30,6 +31,8 @@ export const accessArgs = (id: string, c: Caller) => [id, c.user?.id ?? null, c.
 export const ACCESS_SQL = ACCESS;
 
 export const readJob = (id: string, c: Caller) => asService(async (tx): Promise<JobView> => {
+  // Without a worker nobody else would notice that the function running this job was cut off.
+  if (!env().WORKER_ENABLED) await tx.query("update public.jobs set status='failed', error_code='WORKER_LOST', finished_at=now() where id=$1 and ((status='running' and heartbeat_at < now() - interval '45 seconds') or (status='queued' and updated_at < now() - interval '60 seconds'))", [id]);
   const j = await tx.one<{ id: string; kind: JobKind; status: string; progress_json: { fileId?: string }; error_code: string | null; report_id: string | null }>(
     `select j.id, j.kind, j.status, j.progress_json, j.error_code, (select r.id from public.reports r where r.job_id=j.id) as report_id from public.jobs j where j.id=$1 and ${ACCESS}`, accessArgs(id, c));
   if (!j) throw new ApiError("NOT_FOUND");

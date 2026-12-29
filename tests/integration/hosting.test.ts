@@ -34,3 +34,15 @@ it("closes scans and prints, and nothing else, when there is no worker", async (
     const r = await call<{ id: string; accessToken: string }>(estimate, { body: { projectType: "website", features: [], platforms: ["web"], integrations: 0, extraLanguages: 0, design: "custom", complexity: "standard", maintenance: "none", currency: "BDT", locale: "en" } }); expect(r.status).toBe(201); expect((await call(pdf, { params: { id: r.data.id }, token: r.data.accessToken, body: { locale: "en" } })).error?.code).toBe("NOT_OPEN");
   } finally { env().WORKER_ENABLED = true; }
 });
+it("without a worker but with a Google key, the web app scans by itself, retries and notices a lost run", async () => {
+  const { env } = await import("@/lib/env"), { startFixtures } = await import("../fixtures/sites"), { runInline } = await import("@/server/inline"), { readJob } = await import("@/server/jobs"), { newToken, hashToken } = await import("@/lib/security/tokens");
+  const fx = await startFixtures(), was = { ...env() }, u = await newUser(); Object.assign(env(), { WORKER_ENABLED: false, PAGESPEED_API_KEY: "test-key", SCAN_FIXTURE_MAP: fx.map, WORKER_DATABASE_URL: undefined });
+  const add = (kind: string, input: object) => asService(async (tx) => { const j = await tx.one<{ id: string }>("insert into public.jobs (owner_id, kind, input_json, idempotency_scope, idempotency_key, payload_hash) values ($1,$2,$3,'t',$4,'h') returning id", [u.id, kind, JSON.stringify(input), randomUUID()]); await tx.query("insert into public.job_outbox (job_id) values ($1)", [j!.id]); return j!.id; });
+  const see = (id: string) => readJob(id, { user: { id: u.id, email: "" }, userId: u.id, anonHash: hashToken(newToken()), idempotency: { scope: "", key: "", hash: "" } });
+  try {
+    const one = await add("website_audit", { url: "http://poor.fixture.test/", locale: "en" }); await runInline(one); expect(await see(one)).toMatchObject({ status: "partial", reportId: expect.any(String) });
+    const two = await add("competitor_audit", { primaryUrl: "http://good.fixture.test/", competitorUrls: ["http://norobots.fixture.test/", "http://rival.fixture.test/"], locale: "en" }); await runInline(two); const r = await see(two); expect(r.status).toBe("partial");
+    const sites = await asService((tx) => tx.one<{ s: { role: string; status: string }[] }>("select result_json->'sites' as s from public.reports where id=$1", [r.reportId])); expect(sites!.s.map((x) => [x.role, x.status])).toEqual([["primary", "partial"], ["competitor", "failed"], ["competitor", "partial"]]);
+    const lost = await add("website_audit", { url: "http://good.fixture.test/", locale: "en" }); await asService((tx) => tx.query("update public.jobs set status='running', heartbeat_at=now() - interval '2 minutes' where id=$1", [lost])); expect(await see(lost)).toMatchObject({ status: "failed", errorCode: "WORKER_LOST" });
+  } finally { Object.assign(env(), was); await fx.stop(); }
+});

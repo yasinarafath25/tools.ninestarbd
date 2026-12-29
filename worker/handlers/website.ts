@@ -6,7 +6,7 @@ import type { Metric, SiteScan } from "@contracts";
 import type { Handler } from "../queue/runner";
 import { tx } from "../db";
 import { defaultEgress } from "../scan/egress";
-import { defaultLab } from "../scan/lighthouse";
+import type { LabProvider } from "../scan/pagespeed";
 import { ENGINE_VERSION, PROFILE, SCAN_DEADLINE_MS, scanSite } from "../scan/scan";
 import { normalizeUrl } from "@/lib/security/url-policy";
 import { sha256 } from "@/lib/security/tokens";
@@ -29,11 +29,11 @@ export async function cachedScan(url: URL): Promise<SiteScan | null> {
   const r = await tx((t) => t.one<{ result_json: SiteScan }>("select result_json from public.scan_cache where url_key=$1 and profile=$2 and engine_version=$3 and measured_at > now() - interval '24 hours'", [cacheKey(url), PROFILE, ENGINE_VERSION]));
   return r && { ...r.result_json, url: url.toString() };
 }
-export const websiteHandler: Handler = {
+export const websiteHandler = (lab: LabProvider): Handler => ({
   deadlineMs: () => SCAN_DEADLINE_MS + 10_000,
   async run(job, { signal, progress }) {
     const input = job.input_json as { url: string; locale: string }, url = new URL(input.url);
-    const scan = await scanSite(url, { egress: defaultEgress(), lab: defaultLab, signal, onStep: (step) => progress({ step }) });
+    const scan = await scanSite(url, { egress: defaultEgress(), lab, signal, onStep: (step) => progress({ step }) });
     await cacheScan(url, scan);
     const result = WebsiteResult.parse({ ...scan, cached: false, rulesVersion: WEB_RULES_VERSION, findings: findingsFor(scan.metrics), limitations: [...WEB_LIMITATIONS] });
     const status = isComplete(scan) ? "succeeded" : "partial", demo = scan.metrics.some((m) => m.sourceType === "demo");
@@ -42,4 +42,4 @@ export const websiteHandler: Handler = {
       await saveMetrics(t, id, scan.metrics);
     } };
   },
-};
+});

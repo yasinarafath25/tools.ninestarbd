@@ -6,7 +6,7 @@ import { JobError, TransientError } from "../queue/jobs";
 import { type Egress, EgressError } from "./egress";
 import { type Fetched, safeFetch, USER_AGENT } from "./fetch";
 import { clean, readHtml } from "./html";
-import type { LabOutcome, LabProvider } from "./lighthouse";
+import type { LabOutcome, LabProvider } from "./pagespeed";
 
 export const ENGINE_VERSION = "web-1.0.0";
 export const PROFILE = "mobile-lab-1";

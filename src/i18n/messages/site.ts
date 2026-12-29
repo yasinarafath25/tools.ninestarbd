@@ -2,7 +2,7 @@ import type { Tree } from "./types";
 export const site = {
   brand: { name: ["Nine Star Technologies", "নাইন স্টার টেকনোলজিস", "ناين ستار تكنولوجيز"], product: ["Business Intelligence Toolkit", "বিজনেস ইন্টেলিজেন্স টুলকিট", "أدوات ذكاء الأعمال"] },
   nav: {
-    skip: ["Skip to content", "মূল অংশে যান", "انتقل إلى المحتوى"], tools: ["Tools", "টুলস", "الأدوات"], portfolio: ["Portfolio", "পোর্টফোলিও", "أعمالنا"], contact: ["Contact", "যোগাযোগ", "تواصل معنا"],
+    skip: ["Skip to content", "মূল অংশে যান", "انتقل إلى المحتوى"], tools: ["Tools", "টুলস", "الأدوات"], portfolio: ["Main website", "মূল ওয়েবসাইট", "الموقع الرئيسي"], contact: ["Contact", "যোগাযোগ", "تواصل معنا"],
     signIn: ["Sign in", "সাইন ইন", "تسجيل الدخول"], signOut: ["Sign out", "সাইন আউট", "تسجيل الخروج"], dashboard: ["Dashboard", "ড্যাশবোর্ড", "لوحة التحكم"], admin: ["Admin", "অ্যাডমিন", "الإدارة"],
     language: ["Language", "ভাষা", "اللغة"], menu: ["Menu", "মেনু", "القائمة"], main: ["Main", "প্রধান", "الرئيسية"], privacy: ["Privacy", "গোপনীয়তা", "الخصوصية"], terms: ["Terms", "শর্তাবলি", "الشروط"], home: ["Home", "হোম", "الرئيسية"],
   },
@@ -30,10 +30,9 @@ export const site = {
   },
   tools: {
     indexTitle: ["Tools", "টুলস", "الأدوات"], indexLead: ["Basic results are free and need no account.", "সাধারণ ফলাফল ফ্রি, অ্যাকাউন্ট লাগে না।", "النتائج الأساسية مجانية ولا تتطلب حسابًا."],
-    soon: ["Opening soon", "শিগগিরই চালু হবে", "قريبًا"], soonText: ["We are still setting up the server that opens and measures web pages. The other tools are ready to use.", "যে সার্ভার ওয়েব পেজ খুলে মাপে, সেটি বসানোর কাজ চলছে। অন্য টুলগুলো ব্যবহার করতে পারেন।", "ما زلنا نجهّز الخادم الذي يفتح صفحات الويب ويقيسها. الأدوات الأخرى جاهزة للاستخدام."],
+    soon: ["Opening soon", "শিগগিরই চালু হবে", "قريبًا"], soonText: ["We are still connecting the service that measures web pages. The other tools are ready to use.", "যে সার্ভার ওয়েব পেজ খুলে মাপে, সেটি বসানোর কাজ চলছে। অন্য টুলগুলো ব্যবহার করতে পারেন।", "ما زلنا نجهّز الخادم الذي يفتح صفحات الويب ويقيسها. الأدوات الأخرى جاهزة للاستخدام."],
     open: ["Open tool", "টুল খুলুন", "افتح الأداة"], account: ["Needs an account", "অ্যাকাউন্ট লাগবে", "يتطلب حسابًا"], free: ["Free, no account", "ফ্রি, অ্যাকাউন্ট ছাড়াই", "مجاني دون حساب"],
-    faq: ["Common questions", "সাধারণ প্রশ্ন", "أسئلة شائعة"], related: ["Related tools", "সংশ্লিষ্ট টুল", "أدوات ذات صلة"], privacyTitle: ["Your data", "আপনার তথ্য", "بياناتك"], exampleTitle: ["What a result looks like", "ফলাফল দেখতে যেমন", "كيف تبدو النتيجة"],
-    demo: ["Demo example", "ডেমো উদাহরণ", "مثال توضيحي"], demoNote: ["Invented values that show the layout only.", "শুধু বিন্যাস দেখানোর জন্য বানানো মান।", "قيم مُختلقة لعرض الشكل فقط."],
+    faq: ["Common questions", "সাধারণ প্রশ্ন", "أسئلة شائعة"], related: ["Related tools", "সংশ্লিষ্ট টুল", "أدوات ذات صلة"], privacyTitle: ["Your data", "আপনার তথ্য", "بياناتك"],
     privacyAnon: ["Without an account a report is deleted after 24 hours and only this browser can open it.", "অ্যাকাউন্ট ছাড়া রিপোর্ট ২৪ ঘণ্টা পর মুছে যায় এবং শুধু এই ব্রাউজারেই খোলে।", "بدون حساب يُحذف التقرير بعد 24 ساعة ولا يُفتح إلا من هذا المتصفح."],
     website: {
       name: ["Website Auditor", "ওয়েবসাইট অডিটর", "مدقق المواقع"], short: ["Speed, search basics, broken links and security settings of one page.", "একটি পেজের গতি, সার্চের মূল বিষয়, ভাঙা লিংক ও নিরাপত্তা সেটিং।", "سرعة الصفحة وأساسيات البحث والروابط المعطلة وإعدادات الأمان."],

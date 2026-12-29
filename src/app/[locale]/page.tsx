@@ -1,8 +1,8 @@
 import { getTranslations } from "next-intl/server";
 import { ToolCards } from "@/components/tool-cards";
-import { HeroPreview } from "@/features/demo";
+import { WebsitePanel } from "@/features/website-audit/panel";
 import { Link } from "@/i18n/routing";
-import { env } from "@/lib/env";
+import { scansOpen } from "@/lib/env";
 import { pageMeta } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -10,13 +10,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return pageMeta((await params).locale, "", `${t("brand.product")} · ${t("brand.name")}`, t("meta.description"));
 }
 export default async function Home() {
-  const t = await getTranslations(), scans = env().WORKER_ENABLED;
+  const t = await getTranslations(), scans = scansOpen();
   return (
     <>
       <section className="hero"><div className="wrap grid items-center gap-12 py-14 md:py-20 lg:grid-cols-[1.15fr_1fr]">
         <div><h1 className="text-4xl md:text-5xl">{t("home.title")}</h1><p className="mt-6 max-w-xl text-lg text-[#d5e6dd]">{t("home.lead")}</p>
-          <div className="mt-8 flex flex-wrap gap-3">{scans && <Link className="btn btn-gold" href="/tools/website-auditor">{t("home.ctaPrimary")}</Link>}<Link className={`btn ${scans ? "btn-glass" : "btn-gold"}`} href="/tools">{t("home.ctaSecondary")}</Link></div></div>
-        <HeroPreview />
+          <div className="mt-8"><Link className={`btn ${scans ? "btn-glass" : "btn-gold"}`} href="/tools">{t("home.ctaSecondary")}</Link></div></div>
+        {scans && <div className="w-full"><h2 className="mb-4 text-2xl">{t("home.ctaPrimary")}</h2><WebsitePanel /></div>}
       </div></section>
       <section className="wrap py-16"><h2 className="mb-8 text-2xl md:text-3xl">{t("home.toolsTitle")}</h2><ToolCards level="h3" /></section>
       <section className="border-y border-line bg-paper py-16"><div className="wrap"><h2 className="text-2xl md:text-3xl">{t("home.howTitle")}</h2>

@@ -26,7 +26,7 @@
   :focus-visible { outline: 3px solid var(--color-action); outline-offset: 3px; border-radius: 4px; }
   button, select, summary, label:has(input) { cursor: pointer; }
   button:disabled { cursor: not-allowed; }
-  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 }
 /* Printing a report from the browser: only the document itself. */
 @media print {
@@ -46,8 +46,7 @@
   .btn-gold { color: #2b1d02; background: linear-gradient(180deg, #f6dfa6, #d9ac55 60%, #c4923a); border-color: #b98a35; box-shadow: 0 1px 0 #fff4d6 inset, 0 3px 0 #83601f, 0 14px 22px -12px rgba(0, 0, 0, .6); } .btn-gold:hover:not(:disabled) { background: linear-gradient(180deg, #fae8bb, #e0b665 60%, #cc9c46); }
   .btn-glass { color: #fff; background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .45); } .btn-glass:hover:not(:disabled) { background: rgba(255, 255, 255, .2); }
   .card, .raised { background: linear-gradient(180deg, #ffffff, #fafcfb); border: 1px solid #dde7e2; border-radius: 18px; padding: 24px; box-shadow: 0 3px 0 #dbe5e0, 0 20px 34px -24px rgba(13, 33, 26, .4); }
-  .hero { color: #fff; background: radial-gradient(70% 110% at 85% 0%, #1b6d50 0%, rgba(27, 109, 80, 0) 60%), linear-gradient(150deg, #123f30 0%, #0d2a20 55%, #091c15 100%); } .hero :focus-visible { outline-color: #f1d79a; }
-  .hero-preview { width: 100%; max-width: 440px; margin-inline: auto; }
+  .hero { color: #fff; background: radial-gradient(70% 110% at 85% 0%, #1b6d50 0%, rgba(27, 109, 80, 0) 60%), linear-gradient(150deg, #123f30 0%, #0d2a20 55%, #091c15 100%); } .hero :focus-visible { outline-color: #f1d79a; } .hero .card { color: var(--color-ink); } .hero .card :focus-visible { outline-color: var(--color-action); }
   .gem { flex: none; display: grid; place-items: center; width: 68px; height: 68px; border-radius: 20px; color: #fff; background: linear-gradient(155deg, var(--g1), var(--g2) 55%, var(--g3)); box-shadow: 0 2px 2px rgba(255, 255, 255, .55) inset, 0 -3px 6px rgba(0, 0, 0, .18) inset, 0 5px 0 var(--g4), 0 18px 22px -10px var(--g3); }
   .gem svg { filter: drop-shadow(0 2px 1px rgba(0, 0, 0, .3)); }
   .gem-website { --g1: #3fce9f; --g2: #0c8a62; --g3: #076046; --g4: #054432; } .gem-business { --g1: #7ea6ff; --g2: #3162d0; --g3: #1f459c; --g4: #15316f; } .gem-calculator { --g1: #f3cd77; --g2: #b97d13; --g3: #8a5b08; --g4: #5f3e04; } .gem-competitor { --g1: #d58ad8; --g2: #8f3893; --g3: #682469; --g4: #481749; } .gem-proposal { --g1: #f58695; --g2: #c4233a; --g3: #8f1528; --g4: #650c1a; }
