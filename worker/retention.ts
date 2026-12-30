@@ -1,4 +1,4 @@
-import { env } from "@/lib/env";
+import { settings } from "@/lib/settings";
 import { log } from "@/lib/log";
 import { storage } from "@/lib/storage";
 import { tx } from "./db";
@@ -9,8 +9,8 @@ let suspects = new Set<string>();
  * go only after two sweeps in a row, so a PDF whose row is still being committed is never removed.
  */
 export async function runRetention() {
-  const e = env();
-  const gone = (await tx((t) => t.query<{ run_retention: string }>("select * from public.run_retention($1,$2)", [e.RETENTION_LEAD_DAYS, e.RETENTION_LOG_DAYS]))).map((r) => r.run_retention);
+  const e = await settings(tx);
+  const gone = (await tx((t) => t.query<{ run_retention: string }>("select * from public.run_retention($1,$2)", [e.retentionLeadDays, e.retentionLogDays]))).map((r) => r.run_retention);
   const orphans = new Set<string>();
   for (const key of await storage().list()) {
     const r = await tx((t) => t.one<{ ok: boolean }>("select public.storage_path_exists($1) as ok", [key]));

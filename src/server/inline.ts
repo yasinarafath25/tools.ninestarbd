@@ -1,5 +1,6 @@
 import { after } from "next/server";
 import { env } from "@/lib/env";
+import { settings } from "@/lib/settings";
 import { log } from "@/lib/log";
 import { isFixtureHost } from "@/lib/security/fixtures";
 import { competitorHandler } from "@worker/handlers/competitor";
@@ -9,8 +10,9 @@ import { type Handlers, runJob } from "@worker/queue/runner";
 import { type LabProvider, pageSpeed } from "@worker/scan/pagespeed";
 import { asService } from "@/lib/db";
 
+const labByKey: LabProvider = async (url, o) => { const { pagespeedKey } = await settings(); return pagespeedKey ? pageSpeed(pagespeedKey)(url, o) : { ok: false, reason: "provider_unavailable" }; };
 /** Pages are read here with the same address rules as in the worker; the browser measurement happens at Google. */
-const lab: LabProvider = async (url, o) => (isFixtureHost(url.hostname) ? { ok: false, reason: "provider_unavailable" } : pageSpeed(env().PAGESPEED_API_KEY!)(url, o));
+const lab: LabProvider = async (url, o) => (isFixtureHost(url.hostname) ? { ok: false, reason: "provider_unavailable" } : labByKey(url, o));
 const handlers: Handlers = { website_audit: websiteHandler(lab), competitor_audit: competitorHandler(lab, true) };
 
 export async function runInline(jobId: string) {

@@ -7,17 +7,20 @@ import { env } from "@/lib/env";
 import { log } from "@/lib/log";
 import { hashToken, ipKey, payloadHash } from "@/lib/security/tokens";
 import { ApiError, fromZod } from "./errors";
+import { isOwner, OWNER } from "./owner";
 
 const MAX_BODY = 256 * 1024;
 type Auth = "none" | "optional" | "user" | "staff" | "admin";
 export interface Ctx<B> {
   req: NextRequest; params: Record<string, string>; body: B; requestId: string;
   user: SessionUser | null; userId: string; ip: string;
+  /** The main website's admin, confirmed by that website. `userId` is then OWNER and must never be used as a user id. */
+  owner: boolean;
   /** Hash of the anonymous report token sent by the browser, if any. */
   anonHash: string | null;
   idempotency: { scope: string; key: string; hash: string };
 }
-interface Options<B> { auth: Auth; body?: ZodType<B>; idempotent?: boolean; params?: string[]; limit?: { name: string; max: number; window: number } }
+interface Options<B> { auth: Auth; body?: ZodType<B>; idempotent?: boolean; params?: string[]; /** Also accept the main website's admin on a route that is open to others. */ owner?: boolean; limit?: { name: string; max: number; window: number } }
 type Handler<B> = (ctx: Ctx<B>) => Promise<unknown>;
 
 export class Reply { constructor(readonly data: unknown, readonly status = 200) {} }
@@ -63,8 +66,15 @@ export function route<B = undefined>(opts: Options<B>, fn: Handler<B>) {
       if (req.method !== "GET") checkOrigin(req, session !== null);
       let user: SessionUser | null = null, refreshed: Awaited<ReturnType<ReturnType<typeof authProvider>["resolve"]>> = null;
       if (opts.auth !== "none" && session) { refreshed = await authProvider().resolve(session); user = refreshed?.user ?? null; }
-      if (!user && opts.auth !== "none" && opts.auth !== "optional") throw new ApiError("UNAUTHENTICATED");
-      if (opts.auth === "staff" || opts.auth === "admin") {
+      const staff = opts.auth === "staff" || opts.auth === "admin", bearer = staff || opts.owner ? /^Bearer (\S+)$/.exec(req.headers.get("authorization") ?? "")?.[1] : undefined;
+      let owner = false;
+      if (bearer) {
+        // Counted before the main site is asked, so this cannot be used to guess tokens or to flood it.
+        const from = ipKey(clientIp(req)); await asService((tx) => consume(tx, `owner:${from}`, 1200, 3600));
+        owner = await isOwner(bearer); if (!owner) throw new ApiError("UNAUTHENTICATED");
+      }
+      if (!user && !owner && opts.auth !== "none" && opts.auth !== "optional") throw new ApiError("UNAUTHENTICATED");
+      if (staff && !owner) {
         const r = await asUser(user!.id, (tx) => tx.one<{ role: string | null }>("select public.staff_role() as role"));
         if (!r?.role || (opts.auth === "admin" && r.role !== "admin")) throw new ApiError("FORBIDDEN");
       }
@@ -77,7 +87,7 @@ export function route<B = undefined>(opts: Options<B>, fn: Handler<B>) {
       const key = req.headers.get("idempotency-key") ?? "";
       if (opts.idempotent && !z.uuid().safeParse(key).success) throw new ApiError("VALIDATION", { "idempotency-key": "uuid" });
       const out = await fn({
-        req, params, body, requestId, user, userId: user?.id ?? "", ip,
+        req, params, body, requestId, user, userId: owner ? OWNER : user?.id ?? "", owner, ip,
         anonHash: token && /^[\w-]{40,64}$/.test(token) ? hashToken(token) : null,
         idempotency: { scope: user ? `user:${user.id}` : `ip:${ip}`, key, hash: payloadHash([req.nextUrl.pathname, body]) },
       });

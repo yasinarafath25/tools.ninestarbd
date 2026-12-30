@@ -5,7 +5,7 @@ import { type FormEvent, useState } from "react";
 import type { Me } from "@/components/account-nav";
 import { Field } from "@/components/ui";
 import { buildDoc } from "@/features/docs";
-import { api, type ApiFailure } from "@/lib/client/api";
+import { api, type ApiFailure, download } from "@/lib/client/api";
 import { asFailure, Failure } from "@/lib/client/errors";
 import { useKit } from "@/lib/client/use-kit";
 import { useLoad } from "@/lib/client/use-load";
@@ -16,12 +16,12 @@ type Stage = (typeof LEAD_STATUSES)[number];
 interface Lead { id: string; name: string; email: string; business: string; message: string; status: Stage; assignedTo: string | null; reportId: string | null; createdAt: string }
 interface Person { id: string; name: string }
 export function LeadBoard() {
-  const t = useTranslations("admin"), all = useTranslations(), [stage, setStage] = useState(""), [offset, setOffset] = useState(0), me = useLoad<Me>("/me"), admin = me.data?.role === "admin", staff = useLoad<{ items: Person[] }>(admin ? "/admin/staff" : null);
+  const t = useTranslations("admin"), all = useTranslations(), [stage, setStage] = useState(""), [offset, setOffset] = useState(0), [failed, setFailed] = useState<ApiFailure | null>(null), me = useLoad<Me>("/me"), admin = me.data?.role === "admin", staff = useLoad<{ items: Person[] }>(admin ? "/admin/staff" : null);
   const { data, error, reload } = useLoad<{ items: Lead[]; more: boolean }>(`/admin/leads?limit=25&offset=${offset}${stage ? `&status=${stage}` : ""}`);
-  const people: Person[] = staff.data?.items ?? (me.data?.user ? [{ id: me.data.user.id, name: t("me") }] : []);
-  return <div className="grid gap-6"><div className="flex flex-wrap items-end justify-between gap-4"><h1 className="text-3xl">{t("leads")}</h1>{admin && <div className="text-end"><a className="btn btn-secondary" href="/api/v1/admin/leads/export" download>{t("export")}</a><p className="mt-1 text-sm text-muted">{t("exportNote")}</p></div>}</div>
+  const people: Person[] = staff.data?.items ?? (me.data?.user && me.data.user.id !== "owner" ? [{ id: me.data.user.id, name: t("me") }] : []);
+  return <div className="grid gap-6"><div className="flex flex-wrap items-end justify-between gap-4"><h1 className="text-3xl">{t("leads")}</h1>{admin && <div className="text-end"><button type="button" className="btn btn-secondary" onClick={() => download("/admin/leads/export", "leads.csv").catch((e) => setFailed(asFailure(e)))}>{t("export")}</button><p className="mt-1 text-sm text-muted">{t("exportNote")}</p></div>}</div>
     <Field id="stage" label={t("stage")}>{(a) => <select {...a} className="input max-w-60" value={stage} onChange={(e) => { setStage(e.target.value); setOffset(0); }}><option value="">{t("all")}</option>{LEAD_STATUSES.map((s) => <option key={s} value={s}>{t(`stages.${s}`)}</option>)}</select>}</Field>
-    <Failure error={error} />{data && !data.items.length && <p>{t("noLeads")}</p>}<ul className="grid gap-4">{data?.items.map((l) => <Row key={l.id} lead={l} people={people} reload={reload} />)}</ul>
+    <Failure error={error ?? failed} />{data && !data.items.length && <p>{t("noLeads")}</p>}<ul className="grid gap-4">{data?.items.map((l) => <Row key={l.id} lead={l} people={people} reload={reload} />)}</ul>
     <div className="flex gap-3">{offset > 0 && <button type="button" className="btn btn-secondary" onClick={() => setOffset(offset - 25)}>{all("common.back")}</button>}{data?.more && <button type="button" className="btn btn-secondary" onClick={() => setOffset(offset + 25)}>{all("common.next")}</button>}</div></div>;
 }
 function Row({ lead: l, people, reload }: { lead: Lead; people: Person[]; reload: () => Promise<void> }) {

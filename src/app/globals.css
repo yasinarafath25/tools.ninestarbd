@@ -39,6 +39,7 @@
 html[data-embed] .own-chrome { display: none; } html[data-embed] .shell { min-height: 0; } html[data-embed="ready"] { overflow: hidden; }
 html[data-embed] .shell-head { border: 0; background: transparent; } html[data-embed] .shell-head > div { justify-content: flex-end; padding-block: 0; }
 html[data-embed] .wrap { max-width: 1240px; } html[data-embed] main > .wrap { padding-top: 0; } @media (min-width: 768px) { html[data-embed] .wrap { padding-inline: 2rem; } }
+html[data-owner] .shell-head { display: none; } html[data-owner] main { padding-bottom: 24px; } html[data-owner] main > .wrap { padding-top: 24px; }
 @layer components {
   .wrap { width: 100%; max-width: 1120px; margin-inline: auto; padding-inline: 20px; }
   .btn { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 8px; border-radius: 8px; padding: 10px 20px; font-weight: 600; text-align: center; transition: background-color .15s, border-color .15s; border: 1px solid transparent; }

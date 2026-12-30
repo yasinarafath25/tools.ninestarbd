@@ -1,6 +1,7 @@
 import { fork } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { env } from "@/lib/env";
+import { settings } from "@/lib/settings";
+import { tx } from "../db";
 import { log } from "@/lib/log";
 import { isFixtureHost } from "@/lib/security/fixtures";
 import { isolationVerified, launchIsolated } from "./browser";
@@ -26,4 +27,4 @@ export const localLighthouse: LabProvider = async (url, { egress, signal, timeou
   } finally { await iso.close(); }
 };
 /** PageSpeed when a key is configured, otherwise the isolated local browser. Fixtures never leave this machine. */
-export const defaultLab: LabProvider = (url, o) => (env().PAGESPEED_API_KEY && !isFixtureHost(url.hostname) ? pageSpeed(env().PAGESPEED_API_KEY!) : localLighthouse)(url, o);
+export const defaultLab: LabProvider = async (url, o) => { const key = isFixtureHost(url.hostname) ? null : (await settings(tx)).pagespeedKey; return (key ? pageSpeed(key) : localLighthouse)(url, o); };

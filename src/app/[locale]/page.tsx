@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { ToolCards } from "@/components/tool-cards";
 import { WebsitePanel } from "@/features/website-audit/panel";
 import { Link } from "@/i18n/routing";
-import { scansOpen } from "@/lib/env";
+import { toolState } from "@/lib/settings";
 import { pageMeta } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return pageMeta((await params).locale, "", `${t("brand.product")} · ${t("brand.name")}`, t("meta.description"));
 }
 export default async function Home() {
-  const t = await getTranslations(), scans = scansOpen();
+  const t = await getTranslations(), scans = (await toolState("website")) === "open";
   return (
     <>
       <section className="hero"><div className="wrap grid items-center gap-12 py-14 md:py-20 lg:grid-cols-[1.15fr_1fr]">

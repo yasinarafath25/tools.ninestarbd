@@ -15,6 +15,8 @@ const Base = z.object({
   SCANS_PER_HOUR_ANONYMOUS: int(3, 1, 10_000), SCANS_PER_HOUR_USER: int(10, 1, 10_000),
   /** `false` when the site runs without a worker: scans close and reports are printed by the visitor's browser. */
   WORKER_ENABLED: z.enum(["true", "false", ""]).default("true").transform((v) => v !== "false"),
+  /** The company website: its API confirms its admins, its panel shows our admin pages. Production has built-in values. */
+  MAIN_API_URL: optional, ADMIN_PANEL_URL: optional,
   DATABASE_CA_CERT: optional, CRON_SECRET: optional,
   SCAN_CONCURRENCY: int(2, 1, 16),
   RETENTION_LEAD_DAYS: int(365, 1, 3650), RETENTION_LOG_DAYS: int(30, 1, 3650),
@@ -41,5 +43,4 @@ export function parseEnv(source: Record<string, string | undefined>): Env {
 }
 
 let cached: Env | undefined;
-export const scansOpen = () => env().WORKER_ENABLED || !!env().PAGESPEED_API_KEY;
 export const env = (): Env => (cached ??= parseEnv(process.env));
