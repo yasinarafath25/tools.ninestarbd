@@ -5,8 +5,11 @@ import { useCallback, useEffect, useState } from "react";
 import { PdfButton } from "@/components/pdf-button";
 import { Alert, Field } from "@/components/ui";
 import { useRouter } from "@/i18n/routing";
+import { askConfirm } from "@/lib/client/confirm";
 import { api, type ApiFailure } from "@/lib/client/api";
 import { asFailure, Failure } from "@/lib/client/errors";
+import { useMainSite } from "@/lib/client/features";
+import { toMain } from "@/lib/main-site";
 import { useKit } from "@/lib/client/use-kit";
 import { useLoad } from "@/lib/client/use-load";
 import { formatMoney } from "@/lib/money/format";
@@ -39,7 +42,7 @@ export function ProposalEditor({ id }: { id: string }) {
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-8">
       <div className="flex flex-wrap items-center justify-between gap-3"><div><h1 className="text-3xl">{p.title}</h1><p className="text-muted">{[p.client.name, p.client.company].filter(Boolean).join(", ")} · {t(`status.${p.status}`)}</p></div>
-        <button type="button" className="btn btn-danger" onClick={() => { if (confirm(t("deleteConfirm"))) void act(async () => { await api(`/proposals/${id}`, { method: "DELETE", body: {} }); router.push("/dashboard/proposals"); }); }}>{all("common.delete")}</button></div>
+        <button type="button" className="btn btn-danger" onClick={async () => { if (await askConfirm(t("deleteConfirm"))) void act(async () => { await api(`/proposals/${id}`, { method: "DELETE", body: {} }); router.push("/dashboard/proposals"); }); }}>{all("common.delete")}</button></div>
       <Failure error={error} />{note && <Alert tone="ok">{note}</Alert>}
       {canEdit && preview && "content" in parsed && <div className="min-w-0"><ReportView doc={proposalDoc(kit, { title: shown.title, client: p.client, revisionNo: p.draft?.revisionNo ?? (p.revisions[0]?.revisionNo ?? 0) + 1, publishedAt: null, currency: shown.currency, content: parsed.content, totals: sums! })} /></div>}
       {canEdit && !preview && <div className="grid gap-6">
@@ -53,7 +56,7 @@ export function ProposalEditor({ id }: { id: string }) {
           <div className="grid gap-4 md:grid-cols-4"><Field id="discountType" label={t("discount")}>{(a) => <select {...a} className="input" value={shown.discountType} onChange={(e) => set({ discountType: e.target.value as Form["discountType"], discount: "" })}>{(["none", "percent", "amount"] as const).map((d) => <option key={d} value={d}>{t(`discountType.${d}`)}</option>)}</select>}</Field>{shown.discountType !== "none" && <Field id="discount" label={t("discountValue")} error={flag("discount", all("errors.field"))}>{(a) => <input {...a} inputMode="decimal" dir="ltr" className="input" value={shown.discount} onChange={(e) => set({ discount: e.target.value })} />}</Field>}<Field id="taxLabel" label={t("taxLabel")} optional={all("common.optional")}>{(a) => <input {...a} className="input" maxLength={60} value={shown.taxLabel} onChange={(e) => set({ taxLabel: e.target.value })} />}</Field><Field id="tax" label={t("taxRate")} error={flag("tax", all("errors.field"))}>{(a) => <input {...a} inputMode="decimal" dir="ltr" className="input" value={shown.tax} onChange={(e) => set({ tax: e.target.value })} />}</Field></div><p className="text-sm text-muted">{t("taxNote")}</p>
           <p className="text-lg" aria-live="polite">{t("total")}: <strong>{sums ? money(sums.totalMinor) : all("common.unavailable")}</strong></p></section>
         <section className="card">{area("paymentTerms", 4)}</section></div>}
-      {canEdit ? <div className="sticky bottom-0 flex flex-wrap items-center gap-3 border-t border-line bg-ground py-3"><button type="button" className="btn btn-secondary" disabled={busy} onClick={() => save()}>{t("saveDraft")}</button><button type="button" className="btn btn-secondary" onClick={() => { if ("bad" in parsed) { setBad(parsed.bad); document.getElementById(parsed.bad[0]!)?.focus(); } else setPreview(!preview); }}>{t(preview ? "hidePreview" : "preview")}</button><button type="button" className="btn btn-primary" disabled={busy} onClick={() => { if (confirm(t("publishConfirm"))) void save((v) => api<ProposalView>(`/proposals/${id}/publish`, { body: { lockVersion: v.draft!.lockVersion } }), t("status.published")).then((ok) => { if (ok) { setPreview(false); setEditing(false); } }); }}>{t("publish")}</button>{dirty && <span className="text-sm text-muted">{t("unsaved")}</span>}</div>
+      {canEdit ? <div className="sticky bottom-0 flex flex-wrap items-center gap-3 border-t border-line bg-ground py-3"><button type="button" className="btn btn-secondary" disabled={busy} onClick={() => save()}>{t("saveDraft")}</button><button type="button" className="btn btn-secondary" onClick={() => { if ("bad" in parsed) { setBad(parsed.bad); document.getElementById(parsed.bad[0]!)?.focus(); } else setPreview(!preview); }}>{t(preview ? "hidePreview" : "preview")}</button><button type="button" className="btn btn-primary" disabled={busy} onClick={async () => { if (await askConfirm(t("publishConfirm"))) void save((v) => api<ProposalView>(`/proposals/${id}/publish`, { body: { lockVersion: v.draft!.lockVersion } }), t("status.published")).then((ok) => { if (ok) { setPreview(false); setEditing(false); } }); }}>{t("publish")}</button>{dirty && <span className="text-sm text-muted">{t("unsaved")}</span>}</div>
         : <button type="button" className="btn btn-secondary justify-self-start" onClick={() => setEditing(true)}>{t("newRevision")}</button>}
       {p.revisions.length > 0 && <section><h2 className="text-xl">{t("versions")}</h2><ul className="mt-3 grid gap-4">{p.revisions.map((r) => <Revision key={r.id} r={r} p={p} reload={() => act(() => api<ProposalView>(`/proposals/${id}`))} />)}</ul></section>}
     </div>
@@ -67,8 +70,8 @@ function ImportBox({ onImport, imports, disabled }: { onImport: (id: string, pri
     {imports.length > 0 && <ul className="list-disc ps-5 text-sm">{imports.map((i) => <li key={i.id}>{t("imported")}: {label(i)}</li>)}</ul>}</section>;
 }
 function Revision({ r, p, reload }: { r: RevisionView; p: ProposalView; reload: () => void }) {
-  const t = useTranslations("proposal"), all = useTranslations(), locale = useLocale(), kit = useKit(), [days, setDays] = useState("14"), [link, setLink] = useState<string | null>(null), [copied, setCopied] = useState(false), [error, setError] = useState<ApiFailure | null>(null), [open, setOpen] = useState(false);
-  async function share() { setError(null); try { const s = await api<{ token: string }>(`/revisions/${r.id}/share`, { body: { expiresAt: new Date(Date.now() + Math.max(1, Math.min(180, whole(days) ?? 14)) * 86_400_000).toISOString() } }); setLink(`${location.origin}/${locale}/shared#${s.token}`); setCopied(false); reload(); } catch (e) { setError(asFailure(e)); } }
+  const main = useMainSite(), t = useTranslations("proposal"), all = useTranslations(), locale = useLocale(), kit = useKit(), [days, setDays] = useState("14"), [link, setLink] = useState<string | null>(null), [copied, setCopied] = useState(false), [error, setError] = useState<ApiFailure | null>(null), [open, setOpen] = useState(false);
+  async function share() { setError(null); try { const s = await api<{ token: string }>(`/revisions/${r.id}/share`, { body: { expiresAt: new Date(Date.now() + Math.max(1, Math.min(180, whole(days) ?? 14)) * 86_400_000).toISOString() } }); setLink(`${(main && toMain(main, `/${locale}/shared`)) || `${location.origin}/${locale}/shared`}#${s.token}`); setCopied(false); reload(); } catch (e) { setError(asFailure(e)); } }
   // Compared once per render on purpose: the list is reloaded after every action.
   const state = (s: RevisionView["shares"][number]) => (s.revokedAt ? t("linkRevoked") : t("linkUntil", { date: kit.date(s.expiresAt, true) }));
   return <li className="card grid gap-4"><div className="flex flex-wrap items-center justify-between gap-3"><h3 className="text-lg">{t("versionNo", { n: r.revisionNo })}, {formatMoney(r.totals.totalMinor, r.currency, locale)}</h3><span className="text-muted">{kit.date(r.publishedAt, true)}</span></div>

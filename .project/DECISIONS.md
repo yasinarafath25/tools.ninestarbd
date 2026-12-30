@@ -25,3 +25,4 @@
 | D22 | Without a worker, scans run inside the web app after the reply is sent, and Google PageSpeed does the browser measurement (needs PAGESPEED_API_KEY). Replaces the "opening soon" state of D17. | Free, no extra server, all 33 measurements work. PDFs still come from the browser print until a worker exists. |
 | D23 | No demo examples on the site. The home page starts a real check. | Owner request, 2026-12-30. |
 | D24 | The Tools page of ninestarbd.com lists the five tools and links to tools.ninestarbd.com. Deployed 2026-12-30 (Cloudflare Pages 6f8db716); backup in the site folder. | Owner approval, 2026-12-30. |
+| D25 | The tools run inside ninestarbd.com/tools/... in a frame between its header and footer. tools.ninestarbd.com sends visitors there (Arabic stays, the main site has none). Only the main site may frame the pages; both sides check the sender of every message. | Owner request, 2026-12-30: no jump to another website. |

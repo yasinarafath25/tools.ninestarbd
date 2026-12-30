@@ -2,6 +2,7 @@
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Link } from "@/i18n/routing";
+import { askConfirm } from "@/lib/client/confirm";
 import { api, type ApiFailure } from "@/lib/client/api";
 import { asFailure, Failure } from "@/lib/client/errors";
 import { useKit } from "@/lib/client/use-kit";
@@ -17,6 +18,6 @@ export function ReportTable({ rows, onDelete }: { rows: Item[]; onDelete?: (r: I
 export function ReportHistory({ kind }: { kind?: "estimate" }) {
   const t = useTranslations(), query = `/reports?limit=20${kind ? `&kind=${kind}` : ""}`, { data, setData, error: loadError } = useLoad<{ items: Item[]; nextCursor: string | null }>(query), [error, setError] = useState<ApiFailure | null>(null);
   const more = () => api<{ items: Item[]; nextCursor: string | null }>(`${query}&cursor=${encodeURIComponent(data!.nextCursor!)}`).then((n) => setData((d) => ({ items: [...(d?.items ?? []), ...n.items], nextCursor: n.nextCursor })), (e) => setError(asFailure(e)));
-  const remove = (r: Item) => { if (confirm(t("report.deleteConfirm"))) api(`/reports/${r.id}`, { method: "DELETE", body: {} }).then(() => setData((d) => d && { ...d, items: d.items.filter((x) => x.id !== r.id) }), (e) => setError(asFailure(e))); };
+  const remove = async (r: Item) => { if (await askConfirm(t("report.deleteConfirm"))) api(`/reports/${r.id}`, { method: "DELETE", body: {} }).then(() => setData((d) => d && { ...d, items: d.items.filter((x) => x.id !== r.id) }), (e) => setError(asFailure(e))); };
   return <div className="grid gap-6"><h1 className="text-3xl">{t(kind ? "dash.estimates" : "dash.reports")}</h1><Failure error={loadError ?? error} />{data && (data.items.length ? <ReportTable rows={data.items} onDelete={remove} /> : <><p>{t(kind ? "dash.noEstimates" : "dash.noReports")}</p><Link className="btn btn-primary justify-self-start" href={kind ? "/tools/cost-calculator" : "/tools"}>{t("dash.startTool")}</Link></>)}{data?.nextCursor && <button type="button" className="btn btn-secondary justify-self-start" onClick={more}>{t("common.more")}</button>}</div>;
 }
