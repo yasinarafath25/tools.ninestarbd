@@ -29,3 +29,4 @@ Every row is a command that was actually run.
 | 2026-12-30T00:07:34.734Z | `live check of ninestarbd.com/tools and tools.ninestarbd.com` | 0 | Main site pages answer 200, five tool links work, address is handed over; scans wait for PAGESPEED_API_KEY in Vercel | 99d809e |
 | 2026-12-30T00:40:34.970Z | `unit, integration, e2e; both sites together: scan, report, reload, back, confirm, sign-in, proposal, share, phone` | 0 | 162 + 77 + 42 passed; journey inside the main site passed locally; not published yet | b3c773f |
 | 2026-12-30T01:05:29.993Z | `unit, integration, e2e; admin panel and toolkit together` | 0 | 163 + 87 + 42 passed; panel journey passed locally; not published, migration 0004 not applied to production | 8d4c6fc |
+| 2026-12-30T02:19:36.191Z | `live: migration 0004, toolkit, admin panel` | 0 | Published with owner approval; strangers get 401; panel not opened with the owner's real login | 90b7e25 |
