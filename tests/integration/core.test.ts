@@ -3,9 +3,7 @@ import pg from "pg";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { z } from "zod";
 import { DELETE as deleteMe, GET as me } from "@/app/api/v1/me/route";
-import { POST as signIn } from "@/app/api/v1/auth/sign-in/route";
-import { POST as signOut } from "@/app/api/v1/auth/sign-out/route";
-import { POST as signUp } from "@/app/api/v1/auth/sign-up/route";
+import { POST as guest } from "@/app/api/v1/auth/guest/route";
 import { GET as getJob } from "@/app/api/v1/jobs/[id]/route";
 import { POST as cancel } from "@/app/api/v1/jobs/[id]/cancel/route";
 import { asService, closePool } from "@/lib/db";
@@ -31,32 +29,25 @@ const failing = (e: () => Error): Handlers => ({ website_audit: { deadlineMs: ()
 const hang = (deadline: number): Handlers => ({ website_audit: { deadlineMs: () => deadline, run: () => new Promise(() => undefined) } });
 
 describe("sessions", () => {
-  it("signs up, signs in, reads the profile and signs out", async () => {
-    const body = { email: "Person@Example.test", password: "a long password" };
-    expect((await call(signUp, { body })).status).toBe(201);
-    expect((await call(signUp, { body })).error?.code).toBe("EMAIL_TAKEN");
-    expect((await call(signIn, { body: { ...body, password: "wrong password" } })).error?.code).toBe("INVALID_CREDENTIALS");
-    expect((await call(signIn, { body: { ...body, email: "nobody@example.test" } })).error?.code).toBe("INVALID_CREDENTIALS");
-    const r = await call(signIn, { body }), set = r.res.headers.get("set-cookie")!;
+  it("gives a browser its own space without asking for anything", async () => {
+    const r = await call(guest, { method: "POST" }), set = r.res.headers.get("set-cookie")!; expect(r.status).toBe(201);
     expect(set).toMatch(/HttpOnly/i); expect(set).toMatch(/SameSite=lax/i);
-    const cookie = set.split(";")[0]!;
-    expect((await call<{ user: { email: string } }>(me, { cookie })).data.user.email).toBe("person@example.test");
-    await call(signOut, { cookie, body: {} });
-    expect((await call<{ user: null }>(me, { cookie })).data.user).toBeNull();
+    const cookie = set.split(";")[0]!, mine = (await call<{ user: { id: string } }>(me, { cookie })).data;
+    expect(mine).toEqual({ user: { id: expect.any(String) }, role: null, displayName: "" });
+    const again = await call(guest, { method: "POST", cookie }); expect(again.status).toBe(200); expect(again.res.headers.get("set-cookie")).toBeNull();
+    expect((await call<{ user: null }>(me)).data.user).toBeNull();
   });
-  it("limits password guesses per account", async () => {
-    const body = { email: "target@example.test", password: "guess guess guess" };
-    for (let i = 0; i < 10; i++) expect((await call(signIn, { body })).status).toBe(401);
-    const r = await call(signIn, { body });
-    expect(r.status).toBe(429); expect(r.res.headers.get("retry-after")).toMatch(/^\d+$/);
+  it("limits how many spaces one address can make, and refuses other sites", async () => {
+    expect((await call(guest, { method: "POST", origin: "https://evil.example" })).error?.code).toBe("BAD_ORIGIN");
+    await call(guest, { method: "POST" }); await admin.query("update rate_limits set used=60 where bucket like 'guest:%'"); expect((await call(guest, { method: "POST" })).status).toBe(429);
   });
-  it("deletes an account only with its password, together with its data", async () => {
-    const u = await newUser();
-    const client = (await admin.query("insert into clients (owner_id,name) values ($1,'c') returning id", [u.id])).rows[0].id;
-    await admin.query("insert into proposals (owner_id,client_id,title) values ($1,$2,'p')", [u.id, client]);
-    expect((await call(deleteMe, { method: "DELETE", cookie: u.cookie, body: { password: "nope", confirm: true } })).status).toBe(401);
-    expect((await call(deleteMe, { method: "DELETE", cookie: u.cookie, body: { password: u.password, confirm: true } })).status).toBe(200);
-    expect((await admin.query("select 1 from clients where owner_id=$1", [u.id])).rowCount).toBe(0);
+  it("deletes a space only when confirmed, together with its data and nobody else's", async () => {
+    const u = await newUser(), other = await newUser();
+    for (const o of [u, other]) { const client = (await admin.query("insert into clients (owner_id,name) values ($1,'c') returning id", [o.id])).rows[0].id; await admin.query("insert into proposals (owner_id,client_id,title) values ($1,$2,'p')", [o.id, client]); }
+    expect((await call(deleteMe, { method: "DELETE", cookie: u.cookie, body: { confirm: false } })).status).toBe(400);
+    expect((await call(deleteMe, { method: "DELETE", body: { confirm: true } })).status).toBe(401);
+    expect((await call(deleteMe, { method: "DELETE", cookie: u.cookie, body: { confirm: true } })).status).toBe(200);
+    expect((await admin.query("select 1 from clients where owner_id=$1", [u.id])).rowCount).toBe(0); expect((await admin.query("select 1 from clients where owner_id=$1", [other.id])).rowCount).toBe(1);
   });
 });
 describe("request checks", () => {

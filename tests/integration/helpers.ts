@@ -19,9 +19,6 @@ export async function call<T = Record<string, unknown>>(fn: Route, o: Call = {})
   return { status: res.status, data: json.data, error: "error" in json ? json.error : undefined, res };
 }
 export async function newUser() {
-  const email = `${randomUUID()}@example.test`, password = "correct horse battery";
-  const { session } = await authProvider().signUp(email, password);
-  const cookie = `nst_at=${session!.access}`;
-  const user = (await authProvider().resolve(session!))!.user;
-  return { ...user, password, cookie };
+  const session = await authProvider().createGuest();
+  return { ...(await authProvider().resolve(session))!.user, cookie: `nst_at=${session.access}` };
 }

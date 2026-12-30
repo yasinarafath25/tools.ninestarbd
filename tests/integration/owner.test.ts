@@ -35,7 +35,7 @@ const as = (token: string, o: object = {}) => ({ bearer: token, ...o });
 
 describe("the company website's admin", () => {
   it("runs every staff area with one login, and nobody else does", async () => {
-    for (const t of [STUDENT, "aaa.unknown.sig", "nonsense", ""]) { expect((await call(leads, as(t))).status, t).toBe(401); expect((await call(patchSettings, as(t, { method: "PATCH", body: { scansUser: 5 } }))).status, t).toBe(401); }
+    for (const t of [STUDENT, "aaa.unknown.sig", "nonsense", ""]) { expect((await call(leads, as(t))).status, t).toBe(401); expect((await call(patchSettings, as(t, { method: "PATCH", body: { scansAnonymous: 5 } }))).status, t).toBe(401); }
     expect((await call<{ role: string }>(me, as(ADMIN))).data.role).toBe("admin"); expect((await call(metrics, as(ADMIN))).status).toBe(200);
     const id = (await call<{ id: string }>(addLead, { body: { name: "Rina", email: "r@example.test", consent: true, consentVersion: LEAD_CONSENT_VERSION } })).data.id; expect((await call<{ items: unknown[] }>(leads, as(ADMIN))).data.items).toHaveLength(1);
     expect((await call<{ status: string }>(patchLead, as(ADMIN, { method: "PATCH", params: { id }, body: { status: "QUALIFIED" } }))).data.status).toBe("QUALIFIED"); expect((await call(addNote, as(ADMIN, { params: { id }, body: { note: "n" } }))).status).toBe(201);
@@ -49,9 +49,11 @@ describe("the company website's admin", () => {
 describe("controls", () => {
   const patch = (body: object) => call<{ scansAnonymous: number }>(patchSettings, as(ADMIN, { method: "PATCH", body }));
   it("changes limits at once and keeps what was not sent", async () => {
-    expect((await patch({ scansAnonymous: 1 })).data.scansAnonymous).toBe(1); await patch({ announcement: { en: "Hi", bn: "হাই", ar: "" } }); expect(await settings()).toMatchObject({ scansAnonymous: 1, scansUser: 10, announcement: { bn: "হাই" } });
+    expect((await patch({ scansAnonymous: 1 })).data.scansAnonymous).toBe(1); await patch({ announcement: { en: "Hi", bn: "হাই", ar: "" } }); expect(await settings()).toMatchObject({ scansAnonymous: 1, retentionLeadDays: 365, announcement: { bn: "হাই" } });
+    // A field that an earlier version stored must not throw away the rest.
+    await db.query("update app_settings set value_json = value_json || '{\"scansUser\":10}' where key='general'"); forgetSettings(); expect(await settings()).toMatchObject({ scansAnonymous: 1, announcement: { bn: "হাই" } });
     const scan = () => call(audits, { body: { url: "https://example.com", locale: "en" } }); expect((await scan()).status).toBe(202); expect((await scan()).status).toBe(429);
-    for (const b of [{ scansAnonymous: 0 }, { scansUser: 5000 }, { closedTools: ["x"] }, { closedTools: ["website", "website"] }, { pagespeedKey: "short" }, { other: 1 }]) expect((await patch(b)).status, JSON.stringify(b)).toBe(400);
+    for (const b of [{ scansAnonymous: 0 }, { scansAnonymous: 5000 }, { closedTools: ["x"] }, { closedTools: ["website", "website"] }, { pagespeedKey: "short" }, { other: 1 }]) expect((await patch(b)).status, JSON.stringify(b)).toBe(400);
   });
   it("closes and reopens a tool", async () => { const est = () => call(estimate, { body: { projectType: "website", features: [], platforms: ["web"], integrations: 0, extraLanguages: 0, design: "custom", complexity: "standard", maintenance: "none", currency: "USD", locale: "en" } }); expect((await est()).status).toBe(201); await patch({ closedTools: ["calculator"] }); expect((await est()).error?.code).toBe("NOT_OPEN"); expect(await toolState("calculator")).toBe("closed"); await patch({ closedTools: [] }); expect((await est()).status).toBe(201); });
   it("stores a key encrypted, uses it instead of the hosting one, never returns it, and refuses one Google rejects", async () => {
@@ -59,6 +61,6 @@ describe("controls", () => {
     const everything = JSON.stringify([(await call(getSettings, as(ADMIN))).data, (await db.query("select * from app_settings")).rows, (await db.query("select * from audit_events")).rows]); expect(everything).not.toContain(KEY); expect(everything).toContain("pagespeedKey"); expect((await saveSettings("owner", { pagespeedKey: null }, yes)).pagespeed.source).toBeNull();
   });
   it("recognizes Google's answers", async () => { const say = (status: number, body: string) => keyWorks("k", async () => new Response(body, { status })); expect(await say(400, '{"reason":"required"}')).toBe(true); expect(await say(400, '{"reason":"API_KEY_INVALID"}')).toBe(false); expect(await say(403, "{}")).toBe(false); await expect(keyWorks("k", async () => { throw new Error("offline"); })).rejects.toMatchObject({ code: "UNAVAILABLE" }); });
-  it("notices tampering, and works on a database without the new table", async () => { const s = seal("abc"); expect(unseal(s)).toBe("abc"); expect(unseal(s.slice(0, -2) + "xx")).toBeNull(); expect(unseal(null)).toBeNull(); await db.query("alter table app_settings rename to gone"); forgetSettings(); expect(await settings()).toMatchObject({ scansAnonymous: 3, closedTools: [] }); await db.query("alter table gone rename to app_settings"); });
+  it("notices tampering, and works on a database without the new table", async () => { const s = seal("abc"); expect(unseal(s)).toBe("abc"); expect(unseal(s.slice(0, -2) + "xx")).toBeNull(); expect(unseal(null)).toBeNull(); await db.query("alter table app_settings rename to gone"); forgetSettings(); expect(await settings()).toMatchObject({ scansAnonymous: 10, closedTools: [] }); await db.query("alter table gone rename to app_settings"); });
   it("is out of reach for customers and support staff", async () => { const u = await newUser(); await db.query("insert into staff_members (user_id, role) values ($1,'support')", [u.id]); expect((await call(getSettings, { cookie: u.cookie })).status).toBe(403); await db.query("begin; set local role authenticated"); await expect(db.query("select * from app_settings")).rejects.toMatchObject({ code: "42501" }); await db.query("rollback"); });
 });

@@ -11,8 +11,8 @@ export function EmbedBridge({ main, parents, panel }: { main: string | null; par
   useEffect(() => { now.current = path; if (origin.current) window.parent.postMessage({ type: "nst:path", path }, origin.current); }, [path]);
   useEffect(() => {
     if (window.top === window.self) {
-      // Opened directly: the home page is only a doorstep. A confirmation link from an email carries its token in the fragment, which goes no further.
-      if (main && /^\/(en|bn)\/?$/.test(location.pathname)) { const confirmed = location.hash.includes("access_token"); history.replaceState(null, "", location.pathname); location.replace(toMain(main, location.pathname) + (confirmed ? "/sign-in" : "")); }
+      // Opened directly: the home page is only a doorstep.
+      if (main && /^\/(en|bn)\/?$/.test(location.pathname)) location.replace(toMain(main, location.pathname)!);
       return;
     }
     const size = () => origin.current && window.parent.postMessage({ type: "nst:height", height: Math.ceil(document.body.getBoundingClientRect().height) }, origin.current);

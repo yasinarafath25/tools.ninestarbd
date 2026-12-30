@@ -22,7 +22,7 @@ The short path without a worker is in `SETUP_BN.md`. The steps below are the ful
 4. Set the variables from `.env.example` at each host. The app refuses to start when one is missing. `TRUSTED_IP_HEADER` must name a header that the host sets itself and visitors cannot forge (`x-real-ip` on Vercel).
 5. Load the default drafts with `seedDrafts` from `scripts/seed-dev.ts` (never `seedDev`), review them in Admin and publish. Tick owner approval on the rate card only when it is true.
 6. Build the worker image from `worker/Dockerfile`. Its network must block private, link-local and metadata ranges as a second wall behind the application proxy. The browser's sandbox needs the host to allow user namespaces; do not turn the sandbox off.
-7. Staging smoke: sign-up, each tool with a site you own, PDF in three languages, share and accept, admin roles, `/api/health`. Then repeat the go-live decision with the owner.
+7. Staging smoke: each tool without an account, a proposal kept in the browser with a site you own, PDF in three languages, share and accept, admin roles, `/api/health`. Then repeat the go-live decision with the owner.
 
 ## Rollback
 Redeploy the previous web and worker versions. Migrations only add; fix forward with a new migration. Restore from backup only for data loss.

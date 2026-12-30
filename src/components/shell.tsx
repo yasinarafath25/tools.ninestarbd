@@ -2,7 +2,6 @@ import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { Link } from "@/i18n/routing";
-import { AccountNav } from "./account-nav";
 import { LocaleSwitch } from "./locale-switch";
 
 export async function Shell({ children, portfolio }: { children: ReactNode; portfolio?: string }) {
@@ -16,7 +15,7 @@ export async function Shell({ children, portfolio }: { children: ReactNode; port
           <nav aria-label={t("nav.main")} className="flex flex-wrap items-center gap-x-2 gap-y-2">
             <Link className="own-chrome btn btn-quiet" href="/tools">{t("nav.tools")}</Link>
             {portfolio && <a className="own-chrome btn btn-quiet" href={portfolio}>{t("nav.portfolio")}</a>}
-            <span className="own-chrome"><LocaleSwitch /></span><AccountNav />
+            <span className="own-chrome"><LocaleSwitch /></span><Link className="btn btn-secondary" href="/dashboard">{t("nav.dashboard")}</Link>
           </nav>
         </div>
       </header>

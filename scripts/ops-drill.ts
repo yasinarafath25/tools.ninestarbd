@@ -18,7 +18,7 @@ const post = (path: string, body: unknown, cookie = "") => fetch(`${url}/api/v1$
 try {
   kids.push(run(["node_modules/next/dist/bin/next", "start", "-p", String(port), "-H", "localhost"])); await wait("web", 30_000, () => fetch(`${url}/api/health`).then((r) => r.ok, () => false));
   // 1. Latency of ordinary endpoints, 20 callers at once.
-  const signUp = await post("/auth/sign-up", { email: "drill@example.test", password: "drill password" }), cookie = signUp.headers.get("set-cookie")!.split(";")[0]!, est = { projectType: "website", features: ["cms"], platforms: ["web"], integrations: 1, extraLanguages: 1, design: "custom", complexity: "standard", maintenance: "basic", currency: "BDT", locale: "en" };
+  const guest = await post("/auth/guest", {}), cookie = guest.headers.get("set-cookie")!.split(";")[0]!, est = { projectType: "website", features: ["cms"], platforms: ["web"], integrations: 1, extraLanguages: 1, design: "custom", complexity: "standard", maintenance: "basic", currency: "BDT", locale: "en" };
   const made = (await (await post("/estimates", est, cookie)).json()).data.id as string, get = (p: string) => () => fetch(`${url}/api/v1${p}`, { headers: { cookie } });
   const calls: [string, () => Promise<Response>][] = [["GET /pricing", get("/pricing")], ["GET /reports", get("/reports")], ["GET /reports/:id", get(`/reports/${made}`)], ["GET /proposals", get("/proposals")], ["POST /estimates", () => post("/estimates", est, cookie)]];
   for (const [, f] of calls) await f(); // warm up once, as a running server would be

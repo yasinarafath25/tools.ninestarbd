@@ -12,7 +12,7 @@ const Base = z.object({
   STORAGE_BUCKET: z.string().default("report-files"), LOCAL_STORAGE_DIR: z.string().default(".local/storage"),
   QUEUE_DRIVER: z.enum(["postgres", "bullmq"]).default("postgres"), REDIS_URL: optional,
   PAGESPEED_API_KEY: optional, CHROME_PATH: optional, TRUSTED_IP_HEADER: optional,
-  SCANS_PER_HOUR_ANONYMOUS: int(3, 1, 10_000), SCANS_PER_HOUR_USER: int(10, 1, 10_000),
+  SCANS_PER_HOUR_ANONYMOUS: int(10, 1, 10_000),
   /** `false` when the site runs without a worker: scans close and reports are printed by the visitor's browser. */
   WORKER_ENABLED: z.enum(["true", "false", ""]).default("true").transform((v) => v !== "false"),
   /** The company website: its API confirms its admins, its panel shows our admin pages. Production has built-in values. */

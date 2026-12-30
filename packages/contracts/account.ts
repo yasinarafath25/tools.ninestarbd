@@ -1,9 +1,8 @@
 import { z } from "zod";
 import { LocaleSchema, requiredText, text } from "./common";
 
-export const Credentials = z.strictObject({ email: z.email().max(254).transform((e) => e.toLowerCase()), password: z.string().min(10).max(128) });
 export const ProfilePatch = z.strictObject({ displayName: text(120).optional(), locale: LocaleSchema.optional() });
-export const DeleteAccount = z.strictObject({ password: z.string().min(1).max(128), confirm: z.literal(true) });
+export const DeleteAccount = z.strictObject({ confirm: z.literal(true) });
 export const LEAD_CONSENT_VERSION = "contact-1.0";
 export const LEAD_STATUSES = ["NEW", "CONTACTED", "QUALIFIED", "WON", "LOST"] as const;
 export const LeadRequest = z.strictObject({

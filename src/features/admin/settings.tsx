@@ -10,7 +10,7 @@ import { asFailure, Failure } from "@/lib/client/errors";
 import { useLoad } from "@/lib/client/use-load";
 
 type View = GeneralSettings & { pagespeed: { source: "admin" | "env" | null; ending: string | null } };
-const NUMBERS = ["scansAnonymous", "scansUser", "retentionLeadDays", "retentionLogDays"] as const;
+const NUMBERS = ["scansAnonymous", "retentionLeadDays", "retentionLogDays"] as const;
 export function SiteControls() {
   const t = useTranslations("control"), all = useTranslations(), { data, setData, error } = useLoad<View>("/admin/settings");
   const [done, setDone] = useState(""), [failed, setFailed] = useState<{ part: string; error: ApiFailure } | null>(null), [busy, setBusy] = useState(false);

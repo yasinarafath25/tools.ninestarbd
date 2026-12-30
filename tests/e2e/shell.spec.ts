@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 
-const pages = ["", "/tools", "/tools/website-auditor", "/tools/business-auditor", "/tools/cost-calculator", "/tools/competitor-analyzer", "/tools/proposal-generator", "/sign-in", "/contact", "/privacy", "/terms"];
+const pages = ["", "/tools", "/tools/website-auditor", "/tools/business-auditor", "/tools/cost-calculator", "/tools/competitor-analyzer", "/tools/proposal-generator", "/dashboard", "/contact", "/privacy", "/terms"];
 export const noOverflow = (p: Page) => p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 for (const locale of ["en", "bn", "ar"]) for (const [part, some] of [pages.slice(0, 4), pages.slice(4, 8), pages.slice(8)].entries()) {
   test(`${locale}: pages (${part + 1}/3) are accessible, fit every width and log no errors`, async ({ page }) => {
@@ -30,13 +30,9 @@ test("keyboard users can skip to the content", async ({ page }) => {
   await page.goto("/en"); await page.keyboard.press("Tab"); await expect(page.getByText("Skip to content")).toBeFocused();
   await page.keyboard.press("Enter"); await expect(page.locator("main")).toBeFocused();
 });
-test("sign up, sign out, and a useful message for a wrong password", async ({ page }) => {
-  const email = `e2e-${Date.now()}@example.test`;
-  await page.goto("/en/sign-in"); await page.getByRole("button", { name: "New here?" }).click();
-  await page.getByLabel("Email").fill(email); await page.getByLabel("Password").fill("a long password"); await page.getByRole("button", { name: "Create an account" }).click();
-  await page.getByRole("button", { name: "Sign out" }).click();
-  await page.goto("/en/sign-in"); await page.getByLabel("Email").fill(email); await page.getByLabel("Password").fill("not the password"); await page.locator("form").getByRole("button", { name: "Sign in", exact: true }).click();
-  await expect(page.getByRole("alert").filter({ hasText: "not right" })).toBeVisible(); await expect(page.getByLabel("Email")).toHaveValue(email);
+test("nothing asks for an account, and old sign-in links lead to the tools", async ({ page }) => {
+  for (const p of ["", "/tools", "/tools/website-auditor", "/tools/business-auditor", "/tools/cost-calculator", "/tools/competitor-analyzer", "/tools/proposal-generator", "/dashboard", "/dashboard/proposals", "/dashboard/settings"]) { await page.goto(`/en${p}`); await expect(page.locator("h1")).toBeVisible(); await expect(page.getByText(/sign in|log in|password|create an account/i)).toHaveCount(0); await expect(page.locator('input[type="password"]')).toHaveCount(0); }
+  await page.goto("/bn/sign-in"); await expect(page).toHaveURL(/\/bn\/tools$/);
 });
 test("security headers and unknown pages", async ({ request }) => {
   const r = await request.get("/en"), csp = r.headers()["content-security-policy"]!;

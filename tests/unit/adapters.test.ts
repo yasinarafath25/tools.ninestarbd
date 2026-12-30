@@ -1,6 +1,5 @@
 import { createServer, type IncomingMessage } from "node:http";
 import { afterAll, beforeAll, beforeEach, expect, it } from "vitest";
-import { EmailTaken } from "@/lib/auth/types";
 import { supabaseAuth } from "@/lib/auth/supabase";
 import { parseEnv } from "@/lib/env";
 import { redact } from "@/lib/log";
@@ -17,21 +16,18 @@ afterAll(() => { server.close(); });
 beforeEach(() => { seen.length = 0; });
 const auth = () => supabaseAuth({ url, publicKey: "pub", secretKey: "sec" });
 
-it("supabase auth: sign-in, confirmation-required sign-up and taken email", async () => {
-  reply = () => ({ json: { access_token: "a", refresh_token: "r", user: { id: "u", email: "e" } } });
-  expect(await auth().signIn("e", "p")).toEqual({ access: "a", refresh: "r" });
-  expect(seen[0]).toMatchObject({ url: "/auth/v1/token?grant_type=password", apikey: "pub" });
-  reply = () => ({ json: { id: "u", email: "e" } });
-  expect(await auth().signUp("e", "p")).toEqual({ session: null });
-  reply = () => ({ status: 422, json: { error_code: "user_already_exists" } });
-  await expect(auth().signUp("e", "p")).rejects.toBeInstanceOf(EmailTaken);
-  reply = () => ({ status: 400 }); expect(await auth().signIn("e", "p")).toBeNull();
+it("supabase auth: makes a guest with the secret key and opens its session with the public one", async () => {
+  reply = (r) => ({ json: r.url!.includes("/token") ? { access_token: "a", refresh_token: "r" } : { id: "u" } });
+  expect(await auth().createGuest()).toEqual({ access: "a", refresh: "r" }); const [made, opened] = seen, body = JSON.parse(made!.body);
+  expect(made).toMatchObject({ url: "/auth/v1/admin/users", apikey: "sec" }); expect(body).toMatchObject({ email: expect.stringMatching(/^guest-[\w-]{36}@guest\.invalid$/), email_confirm: true }); expect(body.password.length).toBeGreaterThan(40);
+  expect(opened).toMatchObject({ url: "/auth/v1/token?grant_type=password", apikey: "pub" }); expect(JSON.parse(opened!.body)).toEqual({ email: body.email, password: body.password });
+  reply = () => ({ status: 422 }); await expect(auth().createGuest()).rejects.toThrow();
 });
-it("supabase auth: refreshes an expired session and uses the secret key only for deletion", async () => {
+it("supabase auth: refreshes an expired session and deletes with the secret key", async () => {
   reply = (r) => (r.url!.endsWith("/user") ? { status: 401 } : { json: { access_token: "a2", refresh_token: "r2", user: { id: "u", email: "e" } } });
   expect(await auth().resolve({ access: "a", refresh: "r" })).toEqual({ user: { id: "u", email: "e" }, rotated: { access: "a2", refresh: "r2" } });
   expect(await auth().resolve({ access: "a" })).toBeNull();
-  expect(await auth().deleteUser({ id: "u", email: "e" }, "p")).toBe(true);
+  expect(await auth().deleteUser({ id: "u", email: "e" })).toBe(true);
   expect(seen.filter((s) => s.apikey === "sec").map((s) => `${s.method} ${s.url}`)).toEqual(["DELETE /auth/v1/admin/users/u"]);
 });
 it("supabase storage: private paths, missing files and bad keys", async () => {

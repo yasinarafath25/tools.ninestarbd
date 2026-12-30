@@ -1,4 +1,5 @@
-import { type AuthProvider, EmailTaken, type Session, type SessionUser } from "./types";
+import { randomBytes, randomUUID } from "node:crypto";
+import type { AuthProvider, Session, SessionUser } from "./types";
 
 interface Config { url: string; publicKey: string; secretKey: string }
 interface TokenBody { access_token?: string; refresh_token?: string; user?: { id: string; email?: string }; id?: string; email?: string }
@@ -16,16 +17,14 @@ export function supabaseAuth(cfg: Config, fetcher: typeof fetch = fetch): AuthPr
   };
   const session = (b: TokenBody): Session | null => (b.access_token ? { access: b.access_token, refresh: b.refresh_token } : null);
   const user = (u?: { id?: string; email?: string }): SessionUser | null => (u?.id ? { id: u.id, email: u.email ?? "" } : null);
-  const signIn = async (email: string, password: string) => { const r = await call("/token?grant_type=password", { body: { email, password } }); return r.ok ? session(r.body) : null; };
   return {
-    async signUp(email, password) {
-      const r = await call("/signup", { body: { email, password } });
-      if (r.body.error_code === "user_already_exists") throw new EmailTaken();
-      if (!r.ok) throw new Error("sign-up rejected");
-      return { session: session(r.body) };
+    async createGuest() {
+      const email = `guest-${randomUUID()}@guest.invalid`, password = randomBytes(32).toString("base64url");
+      if (!(await call("/admin/users", { admin: true, body: { email, password, email_confirm: true } })).ok) throw new Error("guest rejected");
+      const s = session((await call("/token?grant_type=password", { body: { email, password } })).body);
+      if (!s) throw new Error("guest session rejected");
+      return s;
     },
-    signIn,
-    async signOut(s) { await call("/logout?scope=local", { bearer: s.access }); },
     async resolve(s) {
       const r = await call("/user", { method: "GET", bearer: s.access });
       const u = r.ok ? user(r.body) : null;
@@ -35,8 +34,7 @@ export function supabaseAuth(cfg: Config, fetcher: typeof fetch = fetch): AuthPr
       const next = f.ok ? session(f.body) : null, fresh = user(f.body.user);
       return next && fresh ? { user: fresh, rotated: next } : null;
     },
-    async deleteUser(u, password) {
-      if (!(await signIn(u.email, password))) return false;
+    async deleteUser(u) {
       return (await call(`/admin/users/${u.id}`, { method: "DELETE", admin: true })).ok;
     },
   };

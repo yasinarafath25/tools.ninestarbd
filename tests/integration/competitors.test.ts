@@ -25,8 +25,10 @@ it("validates every address and rejects duplicates in any spelling (A01)", async
   expect((await call(POST, { body: { primaryUrl: "https://example.com", competitorUrls: ["http://www.example.com/#top"], locale: "en" } })).error?.fieldErrors).toEqual({ "competitorUrls.0": "duplicate" });
 });
 it("charges one unit per address, all or nothing (N04)", async () => {
-  expect((await call(POST, { body: body("good", "rival", "poor", "hop") })).status).toBe(429); expect((await call(POST, { body: body("good", "rival", "poor") })).status).toBe(202); expect((await call(POST, { body: body("good", "rival") })).status).toBe(429);
-  const user = await newUser(); expect((await call(POST, { body: body("good", "rival", "poor", "hop"), cookie: user.cookie })).status).toBe(202);
+  const go = async (cookie: string | undefined, ...sites: string[]) => (await call(POST, { body: body(...(sites as ["good"])), cookie })).status, four = ["good", "rival", "poor", "hop"];
+  expect(await go(undefined, ...four)).toBe(202); expect(await go(undefined, ...four)).toBe(202); expect(await go(undefined, "good", "rival", "poor")).toBe(429);
+  // A new space in the same browser does not bring new checks.
+  const user = await newUser(); expect(await go(user.cookie, "good", "rival", "poor")).toBe(429); expect(await go(user.cookie, "good", "rival")).toBe(202); expect(await go(user.cookie, "good", "rival")).toBe(429);
 });
 it("keeps comparing when one site fails, stores provenance, reuses fresh results and rescans stale ones (A02, A04, A05)", { timeout: 120_000 }, async () => {
   const user = await newUser(), other = await newUser(), a = await run(body("poor", "norobots", "good"), user.cookie); expect(a.job.status).toBe("partial");

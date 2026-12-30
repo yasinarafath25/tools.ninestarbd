@@ -9,10 +9,7 @@ npm run dev
 ```
 This starts a local PostgreSQL server, applies migrations, loads **provisional** rules, prices and exchange rates, and starts the site on http://localhost:3000 with its worker. Data stays in `.local/`.
 
-To open the admin area, create an account on the site, then (with `npm run dev` still running) use the `admin` address from `.local/dev.json`:
-```
-ADMIN_DATABASE_URL=<address> npx tsx scripts/grant-staff.ts you@example.com admin
-```
+The admin area opens only inside the company admin panel. To try both together, set `ADMIN_PANEL_URL` and `MAIN_API_URL`.
 
 ## Check it
 | Command | What it does |

@@ -1,7 +1,6 @@
 import pg from "pg";
 import { afterAll, expect, it, vi } from "vitest";
 import { emptyContent } from "@/features/proposal/totals";
-import { POST as signIn } from "@/app/api/v1/auth/sign-in/route";
 import { POST as client } from "@/app/api/v1/clients/route";
 import { POST as patch } from "@/app/api/v1/proposals/route";
 import { GET as shared } from "@/app/api/v1/shared/[token]/route";
@@ -11,8 +10,8 @@ afterAll(() => closePool());
 
 it("logs neither tokens nor personal data nor passwords", async () => {
   const out: string[] = [], spy = vi.spyOn(process.stdout, "write").mockImplementation((s) => { out.push(String(s)); return true; }), token = "T".repeat(43), u = await newUser();
-  await call(shared, { params: { token }, path: `/api/v1/shared/${token}` }); await call(signIn, { body: { email: "private@example.test", password: "hunter2hunter2" }, path: "/api/v1/auth/sign-in" }); await call(client, { cookie: u.cookie, body: { name: "Private Person", email: "p@example.test" }, path: "/api/v1/clients" }); spy.mockRestore();
-  const text = out.join(""); expect(text).toContain("/shared/:token"); expect(text).not.toMatch(/TTTT|private@|hunter2|Private Person|p@example/); expect(text).not.toContain(u.cookie.split("=")[1]);
+  await call(shared, { params: { token }, path: `/api/v1/shared/${token}` }); await call(client, { cookie: u.cookie, body: { name: "Private Person", email: "p@example.test" }, path: "/api/v1/clients" }); spy.mockRestore();
+  const text = out.join(""); expect(text).toContain("/shared/:token"); expect(text).not.toMatch(/TTTT|Private Person|p@example/); expect(text).not.toContain(u.cookie.split("=")[1]);
 });
 it("treats SQL and markup in input as plain text", async () => {
   const u = await newUser(), evil = `'); drop table clients; -- <img src=x onerror=alert(1)>`, c = await call<{ id: string; name: string }>(client, { cookie: u.cookie, body: { name: evil } }); expect(c.data.name).toBe(evil);

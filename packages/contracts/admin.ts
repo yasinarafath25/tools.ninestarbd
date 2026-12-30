@@ -9,7 +9,7 @@ export const FxCreate = z.strictObject({ base: CurrencySchema, quote: CurrencySc
 export const TOOL_KEYS = ["website", "business", "calculator", "competitor", "proposal"] as const;
 const perHour = z.number().int().min(1).max(1000), days = z.number().int().min(1).max(3650), line = z.string().trim().max(300);
 export const GeneralSettings = z.strictObject({
-  scansAnonymous: perHour, scansUser: perHour, retentionLeadDays: days, retentionLogDays: days,
+  scansAnonymous: perHour, retentionLeadDays: days, retentionLogDays: days,
   closedTools: z.array(z.enum(TOOL_KEYS)).max(5).refine((t) => new Set(t).size === t.length, "duplicate"),
   announcement: z.strictObject({ en: line, bn: line, ar: line }),
 });

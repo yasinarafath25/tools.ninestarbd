@@ -20,7 +20,7 @@ if (mode === "e2e" && existsSync("tests/fixtures/sites.ts")) fixtures = await (a
 const env: NodeJS.ProcessEnv = {
   ...process.env, APP_ENV: "local", APP_URL: `http://localhost:${port}`, PORT: String(port),
   TOKEN_HASH_SECRET: readFileSync(secretFile, "utf8"), DATABASE_URL: pg.web, WORKER_DATABASE_URL: pg.worker, ADMIN_DATABASE_URL: pg.admin,
-  LOCAL_STORAGE_DIR: path.resolve(files), ...(fixtures ? { SCAN_FIXTURE_MAP: fixtures.map, SCANS_PER_HOUR_ANONYMOUS: "200", SCANS_PER_HOUR_USER: "200" } : {}),
+  LOCAL_STORAGE_DIR: path.resolve(files), ...(fixtures ? { SCAN_FIXTURE_MAP: fixtures.map, SCANS_PER_HOUR_ANONYMOUS: "200" } : {}),
 };
 writeFileSync(`.local/${mode}.json`, JSON.stringify({ admin: pg.admin, url: env.APP_URL }));
 if (existsSync("scripts/seed-dev.ts")) await (await import("./seed-dev")).seedDev(pg.admin);

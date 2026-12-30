@@ -10,40 +10,20 @@
     }
   ],
   "paths": {
-    "/auth/sign-up": {
+    "/auth/guest": {
       "post": {
-        "summary": "Create an account",
-        "x-access": "none",
-        "security": [],
+        "summary": "Give this browser its own space",
+        "x-access": "optional",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "reportToken": []
+          },
+          {}
+        ],
         "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "email": {
-                    "type": "string",
-                    "maxLength": 254,
-                    "format": "email",
-                    "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
-                  },
-                  "password": {
-                    "type": "string",
-                    "minLength": 10,
-                    "maxLength": 128
-                  }
-                },
-                "required": [
-                  "email",
-                  "password"
-                ],
-                "additionalProperties": false
-              }
-            }
-          }
-        },
         "responses": {
           "201": {
             "description": "Success: {data, requestId}, or a file for downloads"
@@ -71,103 +51,9 @@
         }
       }
     },
-    "/auth/sign-in": {
-      "post": {
-        "summary": "Sign in",
-        "x-access": "none",
-        "security": [],
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "email": {
-                    "type": "string",
-                    "maxLength": 254,
-                    "format": "email",
-                    "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
-                  },
-                  "password": {
-                    "type": "string",
-                    "minLength": 10,
-                    "maxLength": 128
-                  }
-                },
-                "required": [
-                  "email",
-                  "password"
-                ],
-                "additionalProperties": false
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Success: {data, requestId}, or a file for downloads"
-          },
-          "4XX": {
-            "description": "Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "5XX": {
-            "description": "Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/auth/sign-out": {
-      "post": {
-        "summary": "Sign out",
-        "x-access": "none",
-        "security": [],
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "Success: {data, requestId}, or a file for downloads"
-          },
-          "4XX": {
-            "description": "Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "5XX": {
-            "description": "Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/me": {
       "get": {
-        "summary": "Current account",
+        "summary": "Current browser",
         "x-access": "optional",
         "security": [
           {
@@ -266,7 +152,7 @@
         }
       },
       "delete": {
-        "summary": "Delete account and all its data",
+        "summary": "Delete this browser's space and all its data",
         "x-access": "user",
         "security": [
           {
@@ -281,18 +167,12 @@
               "schema": {
                 "type": "object",
                 "properties": {
-                  "password": {
-                    "type": "string",
-                    "minLength": 1,
-                    "maxLength": 128
-                  },
                   "confirm": {
                     "type": "boolean",
                     "const": true
                   }
                 },
                 "required": [
-                  "password",
                   "confirm"
                 ],
                 "additionalProperties": false
@@ -1135,7 +1015,7 @@
     },
     "/reports/{id}/claim": {
       "post": {
-        "summary": "Move an anonymous report into the account",
+        "summary": "Keep an anonymous report in this browser's space",
         "x-access": "user",
         "security": [
           {
@@ -3436,11 +3316,6 @@
                 "type": "object",
                 "properties": {
                   "scansAnonymous": {
-                    "type": "integer",
-                    "minimum": 1,
-                    "maximum": 1000
-                  },
-                  "scansUser": {
                     "type": "integer",
                     "minimum": 1,
                     "maximum": 1000

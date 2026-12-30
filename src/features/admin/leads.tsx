@@ -2,7 +2,7 @@
 import { LEAD_STATUSES } from "@contracts";
 import { useTranslations } from "next-intl";
 import { type FormEvent, useState } from "react";
-import type { Me } from "@/components/account-nav";
+import type { Me } from "@/lib/client/guest";
 import { Field } from "@/components/ui";
 import { buildDoc } from "@/features/docs";
 import { api, type ApiFailure, download } from "@/lib/client/api";

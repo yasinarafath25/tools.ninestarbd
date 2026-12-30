@@ -7,10 +7,10 @@ export async function checkPage(page: Page) {
   for (const width of [360, 768, 1440]) { await page.setViewportSize({ width, height: 900 }); expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), `overflow at ${width}`).toBeLessThanOrEqual(0); }
   await page.setViewportSize(size);
 }
-export const signUp = async (page: Page, locale = "en") => {
-  const email = `e2e-${crypto.randomUUID()}@example.test`;
-  const r = await page.request.post("/api/v1/auth/sign-up", { data: { email, password: "a long password" }, headers: { origin: "http://localhost:3100" } });
-  expect(r.status()).toBe(201); await page.goto(`/${locale}/dashboard`); return email;
+/** Opens the private area the way a visitor does and returns the id behind it. Nothing is typed. */
+export const ownSpace = async (page: Page, locale = "en"): Promise<string> => {
+  await page.goto(`/${locale}/dashboard`); await expect(page.locator("h1")).toBeVisible();
+  return (await (await page.request.get("/api/v1/me")).json()).data.user.id;
 };
 /** Clicks the PDF button and returns the downloaded bytes. */
 export async function savePdf(page: Page, name: RegExp | string) {

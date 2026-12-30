@@ -18,7 +18,7 @@ export function readSession(req: NextRequest): Session | null {
 const base = () => ({ httpOnly: true, sameSite: "lax" as const, secure: env().APP_URL.startsWith("https://"), path: "/" });
 export function writeSession(res: NextResponse, s: Session) {
   res.cookies.set(ACCESS, s.access, { ...base(), maxAge: 7 * 86400 });
-  if (s.refresh) res.cookies.set(REFRESH, s.refresh, { ...base(), maxAge: 30 * 86400, path: "/api/v1" });
+  if (s.refresh) res.cookies.set(REFRESH, s.refresh, { ...base(), maxAge: 365 * 86400, path: "/api/v1" });
 }
 export function clearSession(res: NextResponse) {
   res.cookies.set(ACCESS, "", { ...base(), maxAge: 0 });
