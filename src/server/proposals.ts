@@ -1,6 +1,7 @@
 import type { AcceptRequest, ClientInput, Currency, EstimateResult, ImportRequest, Locale, ProposalCreate, ProposalPatch, WebsiteResult, BusinessResult, CompetitorResult } from "@contracts";
 import { ACCEPT_TEXT_VERSION, ProposalContent, ProposalTemplate } from "@contracts";
 import type { z } from "zod";
+import { findingTitle } from "@/features/website-audit/doc";
 import { lineLabel } from "@/features/cost-calculator/doc";
 import { emptyContent, totals, TotalsError } from "@/features/proposal/totals";
 import type { ClientView, ProposalView, SharedView } from "@/features/proposal/types";
@@ -91,7 +92,7 @@ export async function importReport(c: Ctx<z.infer<typeof ImportRequest> & { loca
     const row = await findReport(tx, c.body.reportId, c); if (row.owner_id !== c.userId) throw new ApiError("NOT_FOUND");
     const { id: _id, ...snapshot } = toView(row), d = await openDraft(tx, id), content = structuredClone(d.content_json), k = makeKit(c.body.locale, messagesFor(c.body.locale)); let currency = d.currency;
     if (Number((await tx.one<{ n: number }>("select count(*)::int as n from public.proposal_imports where revision_id=$1", [d.id]))!.n) >= 10) throw new ApiError("VALIDATION", { reportId: "too_many" });
-    const points = row.kind === "website" || row.kind === "competitor" ? (row.result_json as WebsiteResult | CompetitorResult).findings.filter((f) => f.severity !== "info").map((f) => k.t(`findings.${f.key}.title`, f.params)) : row.kind === "business" ? (row.result_json as BusinessResult).recommendations.map((r) => k.t(`business.solutions.${r.solution}.t`)) : [];
+    const points = row.kind === "website" || row.kind === "competitor" ? (row.result_json as WebsiteResult | CompetitorResult).findings.filter((f) => f.severity !== "info").map((f) => findingTitle(k, f)) : row.kind === "business" ? (row.result_json as BusinessResult).recommendations.map((r) => k.t(`business.solutions.${r.solution}.t`)) : [];
     if (points.length) content.problem = `${content.problem}${content.problem ? "\n\n" : ""}${points.map((p) => `• ${p}`).join("\n")}`.slice(0, 6000);
     if (row.kind === "estimate") {
       const e = row.result_json as EstimateResult, side = c.body.pricing;

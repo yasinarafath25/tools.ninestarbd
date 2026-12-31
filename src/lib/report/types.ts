@@ -8,6 +8,13 @@ export interface ReportView {
 /** What a report says, independent of where it is drawn. Web page and PDF render the same document. */
 export type Level = "good" | "fair" | "poor" | "none";
 export interface Slice { label: string; value: number; text: string; color: string }
+export type Scene = "lock" | "calendar" | "shield" | "search" | "heading" | "levels" | "headings" | "length" | "frame" | "file" | "leak" | "camera" | "image" | "language" | "phone" | "hops" | "error";
+/** The picture beside a finding: a measured value where there is one, otherwise a drawing of the problem. */
+export type Art =
+  | { type: "ring"; value: number; text: string; level: Level; status: string }
+  | { type: "meter"; value: number; text: string; max: number; good: number; poor: number; level: Level; status: string; hint: string }
+  | { type: "dots"; bad: number; total: number; text: string }
+  | { type: "scene"; scene: Scene; figure?: string };
 /** Charts carry their numbers as text too, so nothing depends on color or on seeing the shape. */
 export type Chart =
   | { type: "gauges"; items: { label: string; value: number | null; text: string; level: Level; status: string }[] }
@@ -29,7 +36,7 @@ export type Block =
   | { type: "chart"; chart: Chart }
   | { type: "text"; text: string } | { type: "list"; items: string[] }
   | { type: "stats"; items: { label: string; value: string; na?: boolean }[] }
-  | { type: "items"; items: { title: string; tag?: { tone: Tone; label: string }; body?: string; evidence?: { label: string; lines: string[] }; action?: { label: string; text: string } }[] }
+  | { type: "items"; items: { title: string; art?: Art; tag?: { tone: Tone; label: string }; body?: string; evidence?: { label: string; lines: string[] }; action?: { label: string; text: string } }[] }
   | { type: "table"; caption: string; head: string[]; rows: { header: string; cells: Cell[] }[]; foot?: { header: string; cells: Cell[] }[] };
 /** The parts of next-intl that builders use; the browser and the worker both provide it. */
 export interface Kit {

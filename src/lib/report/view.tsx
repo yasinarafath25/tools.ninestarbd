@@ -1,4 +1,5 @@
 import { ChartView, HeroView } from "./charts";
+import { FindingArt } from "./finding-art";
 import type { Block, Cell, ReportDoc } from "./types";
 
 const Td = ({ c }: { c: Cell }) => <td className={c.na ? "is-na" : c.best ? "is-best num" : "num"}><bdi>{c.text}</bdi></td>;
@@ -8,10 +9,10 @@ export function BlockView({ b }: { b: Block }) {
     case "text": return <p>{b.text}</p>;
     case "list": return <ul className="rd-panel rd-list">{b.items.map((x, i) => <li key={i}>{x}</li>)}</ul>;
     case "stats": return <dl className="rd-stats">{b.items.map((s) => <div key={s.label} className={`rd-stat${s.na ? " is-na" : ""}`}><dt><span>{s.label}</span></dt><dd><b>{s.value}</b></dd></div>)}</dl>;
-    case "items": return <div>{b.items.map((x, i) => (
-      <article key={i} className={`rd-item${x.tag ? ` tone-${x.tag.tone}` : ""}`}><div className="rd-item-top"><h3><bdi>{x.title}</bdi></h3>{x.tag && <span className={`rd-tag rd-${x.tag.tone}`}>{x.tag.label}</span>}</div>
-        {x.body && <p>{x.body}</p>}{x.action && <p><span className="rd-action">{x.action.label}: </span>{x.action.text}</p>}
-        {!!x.evidence?.lines.length && <div className="rd-evidence"><p>{x.evidence.label}</p><ul>{x.evidence.lines.map((l, j) => <li key={j}><bdi>{l}</bdi></li>)}</ul></div>}</article>))}</div>;
+    case "items": return <div className={b.items.some((x) => x.art) ? "rd-findings" : undefined}>{b.items.map((x, i) => (
+      <article key={i} className={`rd-item${x.art ? " has-art" : ""}${x.tag ? ` tone-${x.tag.tone}` : ""}`}>{x.art && <FindingArt art={x.art} />}<div className="rd-item-text"><div className="rd-item-top"><h3><bdi>{x.title}</bdi></h3>{x.tag && <span className={`rd-tag rd-${x.tag.tone}`}>{x.tag.label}</span>}</div>
+        {x.body && <p>{x.body}</p>}{x.action && <p className="rd-do"><span className="rd-action">{x.action.label}: </span>{x.action.text}</p>}
+        {!!x.evidence?.lines.length && <div className="rd-evidence"><p>{x.evidence.label}</p><ul>{x.evidence.lines.map((l, j) => <li key={j}><bdi>{l}</bdi></li>)}</ul></div>}</div></article>))}</div>;
     case "table": return (
       <div className="rd-scroll rd-panel" tabIndex={0} role="region" aria-label={b.caption}><table>
         <thead><tr>{b.head.map((h, i) => <th key={i} scope="col"><bdi>{h}</bdi></th>)}</tr></thead>

@@ -2,6 +2,7 @@ import { LOCALES, type Metric, type SiteScan } from "@contracts";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { buildDoc } from "@/features/docs";
+import { findingArt, findingTitle } from "@/features/website-audit/doc";
 import { findingsFor, WEB_LIMITATIONS, WEB_RULES } from "@/features/website-audit/rules";
 import { messagesFor, tree } from "@/i18n/messages";
 import { isTri, type Tree } from "@/i18n/messages/types";
@@ -22,6 +23,7 @@ const scan = (site: string, o: { lab?: LabProvider; deadlineMs?: number; signal?
 const m = (s: SiteScan, k: string) => s.metrics.find((x) => x.key === k)!;
 const code = (p: Promise<unknown>) => p.then(() => "resolved", (e) => e.code);
 
+const metric = (key: string, value: Metric["value"], evidence: Metric["evidence"] = {}): Metric => ({ key, value, unit: "count", sourceType: "measured", evidence, measuredAt: "2026-01-01T00:00:00.000Z", unavailableReason: value === null ? "timeout" : null });
 describe("scan (W02, W03, W05, W06)", () => {
   it("measures a healthy page with evidence and labels fixture data as demo", async () => {
     const s = await scan("good");
@@ -58,7 +60,6 @@ it("PageSpeed adapter reports provenance, quota and failure", async () => {
   expect(await run(Response.json({ lighthouseResult: { lighthouseVersion: "13", categories: { performance: { score: 0.5 } }, audits: {} } }))).toMatchObject({ ok: true, lab: { provider: "pagespeed", scores: { performance: 0.5 } } });
 });
 describe("rules (W04)", () => {
-  const metric = (key: string, value: Metric["value"], evidence: Metric["evidence"] = {}): Metric => ({ key, value, unit: "count", sourceType: "measured", evidence, measuredAt: "2026-01-01T00:00:00.000Z", unavailableReason: value === null ? "timeout" : null });
   const sev = (key: string, v: Metric["value"], e = {}) => findingsFor([metric(key, v, e)]).map((f) => f.severity)[0];
   it("applies thresholds exactly at their boundaries", () => {
     expect([49, 50, 89, 90].map((v) => sev("lab.performance", v))).toEqual(["high", "medium", "medium", undefined]);
@@ -80,7 +81,7 @@ describe("report document", () => {
     const html = renderToStaticMarkup(<ReportView doc={buildDoc(makeKit(l, messagesFor(l)), view(s))} />);
     expect(html).toContain("&lt;script&gt;alert(1)"); expect(html).not.toMatch(/<script|<img|onerror=[^&]*>/); expect(html).toContain("{t} &lt;b&gt;");
   });
-  it.each(LOCALES)("has text for every rule in %s", (l) => { const k = makeKit(l, messagesFor(l)); for (const r of WEB_RULES) for (const x of ["title", "why", "action"]) expect(k.t(`findings.${r.key}.${x}`, { status: 1, days: 1, length: 1, count: 2, checked: 3, ms: 1, score: 1, value: 1 })).toBeTruthy(); });
+  it.each(LOCALES)("has text for every rule in %s", (l) => { const k = makeKit(l, messagesFor(l)); for (const r of WEB_RULES) for (const x of ["title", "why", "action"]) expect(k.t(`findings.${r.key}.${x}`, { status: 1, days: 1, length: 1, count: 2, checked: 3, time: "1 s", score: 1, value: 1 })).toBeTruthy(); });
   it("has three non-empty translations everywhere, in the right script", () => {
     const walk = (t: Tree, p = ""): void => { for (const [k, v] of Object.entries(t)) if (isTri(v)) { expect(v, p + k).toHaveLength(3); expect(v.every(Boolean), p + k).toBe(true); expect(/[\u0980-\u09ff]/.test(v[2]) || /[\u0600-\u06ff]/.test(v[1]), p + k).toBe(false); } else walk(v as Tree, `${p}${k}.`); };
     walk(tree);
@@ -96,4 +97,17 @@ it("charts never show a value that was not measured", async () => {
   const gauges = charts.find((c) => c.type === "gauges")!, meters = charts.find((c) => c.type === "meters")!; if (gauges.type !== "gauges" || meters.type !== "meters") throw new Error("missing charts");
   expect(gauges.items.map((g) => [g.value, g.text, g.level, g.status])).toEqual(Array(4).fill([null, "–", "none", "Ran out of time"])); expect(meters.rows.filter((r) => r.label !== "Server response time").every((r) => r.value === null && r.level === "none")).toBe(true);
   if (doc.hero?.type !== "donut") throw new Error("missing hero"); expect(doc.hero.slices.reduce((n, x) => n + x.value, 0)).toBe(findingsFor(s.metrics).length);
+});
+describe("finding pictures", () => {
+  const one = (key: string, value: Metric["value"], evidence = {}) => findingsFor([metric(key, value, evidence)])[0]!;
+  it("draws measured values true to scale, in the reader's digits", () => {
+    const f = one("lab.lcp", 6541), k = makeKit("bn", messagesFor("bn")), a = findingArt(k, f);
+    expect(findingTitle(k, f)).toBe("মূল অংশ দেখা যেতে ৬.৫ সেকেন্ড লেগেছে"); expect(a).toMatchObject({ type: "meter", value: 6541, text: "৬.৫ সেকেন্ড", good: 2500, poor: 4000, level: "poor" });
+    if (a.type === "meter") expect(a.max).toBeGreaterThan(a.value);
+    expect(findingArt(k, one("lab.performance", 74))).toMatchObject({ type: "ring", value: 74, text: "৭৪", level: "fair" }); expect(findingArt(k, one("page.h1", 0))).toEqual({ type: "scene", scene: "heading", figure: undefined });
+  });
+  it("shows one dot per checked link", () => {
+    const f = findingsFor([metric("links.broken", 3), metric("links.checked", 20)])[0]!; expect(findingArt(makeKit("en", messagesFor("en")), f)).toEqual({ type: "dots", bad: 3, total: 20, text: "3 / 20" });
+  });
+  it("has its own picture for every rule", () => { const k = makeKit("en", messagesFor("en")); for (const r of WEB_RULES) if (r.key !== "http_error") { const a = findingArt(k, { key: r.key, metricKey: r.metric, severity: "low", params: {}, evidence: [], recommendation: "", sourceType: "measured" }); if (a.type === "scene" && !/^(lab\.|http\.ttfb|links\.)/.test(r.metric)) expect(a.scene, r.key).not.toBe("error"); } });
 });

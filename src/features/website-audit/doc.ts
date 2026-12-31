@@ -1,5 +1,5 @@
 import type { Finding, Metric, WebsiteResult } from "@contracts";
-import type { Block, Cell, Chart, Hero, Kit, Level, ReportDoc, ReportView, Section } from "@/lib/report/types";
+import type { Art, Block, Cell, Chart, Hero, Kit, Level, ReportDoc, ReportView, Scene, Section } from "@/lib/report/types";
 
 /** Lighthouse's own bands for its 0 to 100 scores. */
 export const scoreLevel = (n: number | null): Level => (n === null ? "none" : n >= 90 ? "good" : n >= 50 ? "fair" : "poor");
@@ -28,8 +28,23 @@ export const header = (k: Kit, r: ReportView, source: [string, string]): Pick<Re
   notices: [...(r.sourceType === "demo" ? [k.t("report.demoNotice")] : []), ...(r.status === "partial" ? [k.t("report.partialNotice")] : [])],
 });
 export const limitations = (k: Kit, keys: string[]): Section => ({ title: k.t("report.limitations"), blocks: [{ type: "list", items: keys.map((x) => k.t(`limitations.${x}`)) }] });
+const SCENE: Record<string, Scene> = {
+  tls_invalid: "lock", no_https: "lock", no_upgrade: "lock", hsts: "lock", tls_expiring: "calendar", http_error: "error", noindex: "search", title_missing: "search", title_length: "length", description_missing: "search", description_length: "length", canonical_missing: "search",
+  h1_missing: "heading", h1_multiple: "headings", heading_skips: "levels", alt_missing: "image", lang_missing: "language", viewport_missing: "phone", redirects: "hops", csp: "shield", frame: "frame", nosniff: "file", referrer: "leak", permissions: "camera",
+};
+const speedOf = (key: string, v: number | null) => { const s = SPEED.find((x) => x[0] === key); return s && { max: Math.max(s[1], (v ?? 0) * 1.1), good: s[2], poor: s[3], level: (v === null ? "none" : v <= s[2] ? "good" : v <= s[3] ? "fair" : "poor") as Level }; };
+const unitOf = (key: string) => (key === "lab.cls" ? null : "ms") as Metric["unit"];
+const timeText = (k: Kit, key: string, value: number) => valueText(k, { key, value, unit: unitOf(key), unavailableReason: null }).text;
+export const findingTitle = (k: Kit, f: Pick<Finding, "key" | "metricKey" | "params">) => k.t(`findings.${f.key}.title`, { ...f.params, ...(typeof f.params.ms === "number" ? { time: timeText(k, f.metricKey, f.params.ms) } : {}) });
+export function findingArt(k: Kit, f: Finding): Art {
+  const p = f.params, n = (x: unknown) => (typeof x === "number" ? x : null), v = n(p.ms) ?? n(p.value), s = speedOf(f.metricKey, v), score = n(p.score), count = n(p.count) ?? n(p.length) ?? n(p.days), checked = n(p.checked);
+  if (s && v !== null) return { type: "meter", value: v, text: timeText(k, f.metricKey, v), ...s, status: statusText(k, s.level), hint: k.t("charts.goodUpTo", { value: timeText(k, f.metricKey, s.good) }) };
+  if (score !== null) return { type: "ring", value: score, text: k.number(score), level: scoreLevel(score), status: statusText(k, scoreLevel(score)) };
+  if (f.key === "broken_links" && count !== null && checked !== null && checked >= count && checked <= 40) return { type: "dots", bad: count, total: checked, text: `${k.number(count)} / ${k.number(checked)}` };
+  return { type: "scene", scene: SCENE[f.key] ?? "error", figure: count !== null ? k.number(count) : n(p.status) !== null ? String(p.status) : undefined };
+}
 export const findingBlock = (k: Kit, fs: Finding[]): Block => (!fs.length ? { type: "text", text: k.t("report.noFindings") } : { type: "items", items: fs.map((f) => ({
-  title: k.t(`findings.${f.key}.title`, f.params), tag: { tone: f.severity, label: k.t(`severity.${f.severity}`) }, body: k.t(`findings.${f.key}.why`),
+  title: findingTitle(k, f), art: findingArt(k, f), tag: { tone: f.severity, label: k.t(`severity.${f.severity}`) }, body: k.t(`findings.${f.key}.why`),
   action: { label: k.t("report.action"), text: k.t(f.recommendation) }, evidence: { label: k.t("report.evidence"), lines: f.evidence } })) });
 
 export function websiteDoc(k: Kit, r: ReportView): ReportDoc {
@@ -38,7 +53,7 @@ export function websiteDoc(k: Kit, r: ReportView): ReportDoc {
   const of = (key: string) => x.metrics.find((m) => m.key === key), num = (m?: Metric) => (typeof m?.value === "number" ? m.value : null);
   const count = (s: Finding["severity"]) => x.findings.filter((f) => f.severity === s).length, severities = (["critical", "high", "medium", "low", "info"] as const).filter((s) => count(s));
   const hero: Hero = { type: "donut", center: k.number(x.findings.length), centerLabel: k.t("charts.findings"), slices: severities.map((s) => ({ label: k.t(`severity.${s}`), value: count(s), text: k.number(count(s)), color: SEVERITY_COLOR[s] })) };
-  const speed: Chart = { type: "meters", rows: SPEED.flatMap(([key, max, good, poor]) => { const m = of(key); if (!m) return []; const v = num(m), level: Level = v === null ? "none" : v <= good ? "good" : v <= poor ? "fair" : "poor"; return [{ label: metricLabel(k, key), value: v, text: valueText(k, m).text, max, good, poor, level, status: statusText(k, level), hint: k.t("charts.goodUpTo", { value: valueText(k, { ...m, value: good, unavailableReason: null }).text }) }]; }) };
+  const speed: Chart = { type: "meters", rows: SPEED.flatMap(([key, , good]) => { const m = of(key); if (!m) return []; const v = num(m), s = speedOf(key, v)!; return [{ label: metricLabel(k, key), value: v, text: valueText(k, m).text, ...s, status: statusText(k, s.level), hint: k.t("charts.goodUpTo", { value: valueText(k, { ...m, value: good, unavailableReason: null }).text }) }]; }) };
   const checks: Chart = { type: "checks", items: CHECKS.flatMap((key) => { const m = of(key); return m ? [{ label: metricLabel(k, key), level: m.value === null ? ("none" as const) : m.value ? ("good" as const) : ("poor" as const), text: valueText(k, m).text }] : []; }) };
   return { ...h, hero, meta: [...h.meta, [k.t("report.coverage"), k.t("report.coverageOf", { measured: k.number(x.coverage.measured), total: k.number(x.coverage.total) })]], sections: [
     { title: k.t("report.scores"), blocks: [{ type: "chart", chart: { type: "gauges", items: lab.map((m) => { const v = num(m), level = scoreLevel(v); return { label: metricLabel(k, m.key), value: v, text: v === null ? "–" : k.number(v), level, status: v === null ? valueText(k, m).text : statusText(k, level) }; }) } }] },

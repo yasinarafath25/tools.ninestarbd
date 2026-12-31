@@ -48,16 +48,21 @@ export function Donut({ slices, children, dark = false }: { slices: Slice[]; chi
 const Track = ({ from = 0, to, style, title }: { from?: number; to: number | null; style: CSSProperties; title: string }) => <div className="rd-track" title={title}>{to !== null && to > 0 && <div className={`rd-tube${from > 0 ? " is-range" : ""}`} style={{ ...style, insetInlineStart: `${from}%`, width: `${Math.max(1.2, to - from)}%` }} />}</div>;
 const pct = (n: number, max: number) => (max > 0 ? Math.max(0, Math.min(100, (n / max) * 100)) : 0);
 
+/** Good, fair and poor zones on one scale from zero, with a marker at the measured value. */
+export function Zones({ value, max, good: g, poor: p, title }: { value: number | null; max: number; good: number; poor: number; title: string }) {
+  const good = pct(g, max), poor = pct(p, max);
+  return <div className="rd-zones" title={title}><i className="is-good" style={{ width: `${good}%` }} /><i className="is-fair" style={{ width: `${poor - good}%` }} /><i className="is-poor" style={{ width: `${100 - poor}%` }} />{value !== null && <em style={{ insetInlineStart: `${Math.max(2, Math.min(98, pct(value, max)))}%` }} />}</div>;
+}
 export function ChartView({ c }: { c: Chart }) {
   switch (c.type) {
     case "gauges": return <ul className="rd-gauges">{c.items.map((g) => <li key={g.label} className="rd-panel"><Ring value={g.value} level={g.level}><b>{g.text}</b></Ring><h3>{g.label}</h3><Status level={g.value === null ? "none" : g.level} text={g.status} /></li>)}</ul>;
     case "donut": return <div className="rd-panel"><Donut slices={c.slices}><b>{c.center}</b><span>{c.centerLabel}</span></Donut></div>;
     case "bars": return <ul className="rd-panel rd-bars">{c.rows.map((r) => <li key={r.label}><div className="rd-bar-top"><span>{r.label}</span><span className="rd-bar-end"><b>{r.text}</b>{r.status && <Status level={r.value === null ? "none" : r.level} text={r.status} />}</span></div><Track to={r.value} style={levelPaint(r.level)} title={`${r.label}: ${r.text}`} /></li>)}</ul>;
     case "ranges": return <ul className="rd-panel rd-bars">{c.rows.map((r) => <li key={r.label}><div className="rd-bar-top"><span>{r.label}</span><b>{r.text}</b></div><Track from={pct(r.low, c.max)} to={pct(r.high, c.max)} style={paint(r.color ?? SERIES[0])} title={`${r.label}: ${r.text}`} /></li>)}</ul>;
-    case "meters": return <ul className="rd-meters">{c.rows.map((m) => { const good = pct(m.good, m.max), poor = pct(m.poor, m.max); return (
+    case "meters": return <ul className="rd-meters">{c.rows.map((m) => (
       <li key={m.label} className="rd-panel"><h3>{m.label}</h3><p className="rd-figure">{m.text}</p>
-        <div className="rd-zones" title={`${m.label}: ${m.text}`}><i className="is-good" style={{ width: `${good}%` }} /><i className="is-fair" style={{ width: `${poor - good}%` }} /><i className="is-poor" style={{ width: `${100 - poor}%` }} />{m.value !== null && <em style={{ insetInlineStart: `${Math.max(2, Math.min(98, pct(m.value, m.max)))}%` }} />}</div>
-        <Status level={m.value === null ? "none" : m.level} text={m.status} /><p className="rd-hint">{m.hint}</p></li>); })}</ul>;
+        <Zones {...m} title={`${m.label}: ${m.text}`} />
+        <Status level={m.value === null ? "none" : m.level} text={m.status} /><p className="rd-hint">{m.hint}</p></li>))}</ul>;
     case "checks": return <ul className="rd-checks">{c.items.map((x) => <li key={x.label} className="rd-panel"><i className={`rd-gem is-${x.level}`} aria-hidden="true">{LEVEL[x.level].mark}</i><span><strong>{x.label}</strong><small>{x.text}</small></span></li>)}</ul>;
     case "compare": return (
       <div><ul className="rd-legend is-row">{c.series.map((s, i) => <li key={s}><i className="rd-bead" style={paint(SERIES[i]!)} aria-hidden="true" /><span><bdi>{s}</bdi></span></li>)}</ul>
